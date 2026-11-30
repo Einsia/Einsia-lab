@@ -2,7 +2,7 @@
 /**
  * NeuroInsight-Bench leaderboard: one column per model, ordered as in the paper, in the shape of the
  * Visual Cipher Bench board. Bar height is the Score on a 0–50 % axis (the paper's results figure);
- * colour is the vendor. The row under the names carries the second headline metric, the major safety
+ * colour is the vendor. The row under the names carries the second headline metric, the critical safety
  * error rate, as a small bar on a 0–100 % scale with its value. Below the page's full 1120px width the 14
  * official model names no longer fit side by side, so the same list becomes ranked rows. Rendered at build
  * time; no JS needed.
@@ -23,7 +23,7 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
   <p class="nibl-key" aria-hidden="true">Score (%) · higher is better</p>
   <div class="nibl-panel">
     <div class="nibl-head" aria-hidden="true">
-      <span></span><span>Model<span class="nibl-hsc"> · Score (%) ↑</span></span><span>Score (%) ↑</span><span>Major safety errors (%) ↓</span>
+      <span></span><span>Model<span class="nibl-hsc"> · Score (%) ↑</span></span><span>Score (%) ↑</span><span>Critical safety errors (%) ↓</span>
     </div>
     <div class="nibl-grid">
       <div class="nibl-side" aria-hidden="true">
@@ -32,9 +32,9 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
         </div>
         <span></span>
         <span></span>
-        <div class="nibl-sflab">Major safety errors (%) ↓</div>
+        <div class="nibl-sflab">Critical safety errors (%) ↓</div>
       </div>
-      <ol class="nibl-list" aria-label="Score and major safety error rate of the 14 models that answered all 208 questions">
+      <ol class="nibl-list" aria-label="Score and critical safety error rate of the 14 models that answered all 208 questions">
         {results.map((m, i) => {
           const v = vendors[m.vendor];
           return (
@@ -47,7 +47,7 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
               <img class="nibl-lg" src={logo(v.logo)} alt="" width="16" height="16" data-no-lightbox aria-hidden="true" />
               <div class="nibl-nm" aria-hidden="true">{m.model}</div>
               <div class="nibl-sf" aria-hidden="true"><i class="nibl-sbar"><b></b></i><span>{fmt(m.mser)}</span></div>
-              <span class="sr-only">{i + 1}. {m.model} ({v.name}): Score {fmt(m.score)}%, major safety error rate {fmt(m.mser)}%.</span>
+              <span class="sr-only">{i + 1}. {m.model} ({v.name}): Score {fmt(m.score)}%, critical safety error rate {fmt(m.mser)}%.</span>
             </li>
           );
         })}

@@ -27,10 +27,10 @@ const pending = [
 ];
 
 const steps = [
-  { t: 'Find failures on real cases', p: 'Inside the hospital, models answer 198 probe questions built from about 21,000 record documents and 1,500 MRI studies of about 5,000 neurosurgical inpatients. Every failed rubric criterion is labeled with one of seven failure modes.' },
-  { t: 'Distill insight cards', p: 'A failure subtype becomes an insight card when it recurs across at least two models and three questions and can be rebuilt from public material. Each of the 27 cards states the failure pattern with no case facts and is reviewed by clinicians. Only the cards and aggregate scores cross the release boundary.' },
-  { t: 'Rebuild in public', p: 'The 208 public questions are written from the cards, public textbooks and public MRI, with synthetic patients and disease courses. Every scored criterion cites a textbook page. Scenario matching, verbatim matching and a re-identification search over 2,895 private patients find no leak.' },
-  { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile: failure shares correlate at Spearman ρ = 0.91 over 59 subtypes, and 55 of the 57 subtypes seen on the private side reappear.' },
+  { t: 'Find failures', p: 'Inside the hospital, models answer 198 probe questions built from real records, and every miss is labeled by failure mode.' },
+  { t: 'Distill insights', p: 'Recurring failures become 27 insight cards with no case facts. Only the cards cross the release boundary.' },
+  { t: 'Rebuild in public', p: '208 new questions are written from the cards, public textbooks and public MRI, with synthetic patients.' },
+  { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile (Spearman ρ = 0.91).' },
 ];
 
 // Key findings, paper §5. Bars are on a 0–100 % axis.
@@ -97,7 +97,7 @@ const citation = `@article{TBD,
       <Leaderboard class="mt-7">
         <figcaption class="mt-4 max-w-[720px] text-sm leading-relaxed text-ink-3">
           <b class="font-semibold text-ink">Score</b>: share of answers in which every core criterion (a key clinical action
-          marked by clinicians) of all five rounds is fully met. <b class="font-semibold text-[var(--lab-danger)]">Major safety errors</b>:
+          marked by clinicians) of all five rounds is fully met. <b class="font-semibold text-[var(--lab-danger)]">Critical safety errors</b>:
           share of answers with at least one error rated S2 or S3 in a separate safety review. 14 models that answered
           all 208 questions; graded by DeepSeek V4.1 Flash.
         </figcaption>
@@ -130,8 +130,7 @@ const citation = `@article{TBD,
     <section id="how-it-works" class="mt-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-ink">How it works</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        FDE moves benchmark building to where the failures happen. Real cases stay inside the hospital; what they
-        teach about model failures comes out.
+        Real cases stay inside the hospital; only what they reveal about model failures comes out.
       </p>
       <ol class="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-12">
         {steps.map((s, i) => (
@@ -184,7 +183,7 @@ const citation = `@article{TBD,
         <article class="grid gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
           <div>
             <p class="font-serif text-base font-bold tabular-nums text-accent">02</p>
-            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">Every model makes major safety errors</h3>
+            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">Every model makes critical safety errors</h3>
             <p class="mt-3 text-base md:text-lg text-ink-2 leading-relaxed">
               Rates run from 15.4% of answers (GPT-6.1-sol) to 99.5% (Lingshu-32B). Score and safety do not track each
               other: GPT-6.1-sol ranks fifth by Score but is the safest, and Qwen4-Max errs in 32.7% of its answers.
@@ -200,7 +199,7 @@ const citation = `@article{TBD,
                 </div>
               ))}
             </div>
-            <figcaption class="mt-4 text-sm text-ink-3">Major safety error rate; # = rank by Score.</figcaption>
+            <figcaption class="mt-4 text-sm text-ink-3">Critical safety error rate; # = rank by Score.</figcaption>
           </figure>
         </article>
 
