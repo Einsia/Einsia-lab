@@ -97,11 +97,8 @@ const citation = `@article{TBD,
         Qwen4-Max leads with 29.8%: even the best model completes every key clinical action in fewer than a third of its answers.
       </p>
       <Leaderboard class="mt-7">
-        <figcaption class="mt-4 max-w-[720px] text-sm leading-relaxed text-ink-3">
-          <b class="font-semibold text-ink">Score</b>: share of answers in which every core criterion (a key clinical action
-          marked by clinicians) of all five rounds is fully met. <b class="font-semibold text-[var(--lab-danger)]">Critical safety errors</b>:
-          share of answers with at least one error rated S2 or S3 in a separate safety review. 14 models that answered
-          all 208 questions; graded by DeepSeek V4.1 Flash.
+        <figcaption class="nib-caption">
+          <b>Figure 1.</b> Score (bars) and critical safety error rate (red) of 14 models on the 208 public questions.
         </figcaption>
       </Leaderboard>
     </section>
@@ -125,7 +122,9 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="mt-3 text-sm text-ink-3">MRI slices in the example question: ReMIND dataset (TCIA, CC BY 4.0).</figcaption>
+        <figcaption class="nib-caption">
+          <b>Figure 2.</b> How private failures become insight cards, then public questions (MRI: ReMIND, CC BY 4.0).
+        </figcaption>
       </figure>
     </section>
 
@@ -152,7 +151,9 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="mt-3 text-sm text-ink-3">An insight card. Only the card crosses the release boundary.</figcaption>
+        <figcaption class="nib-caption">
+          <b>Figure 3.</b> An insight card: only the failure pattern, with no case facts, leaves the hospital.
+        </figcaption>
       </figure>
     </section>
 
@@ -186,7 +187,9 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="mt-3 text-sm text-ink-3">Round 5 of the example question from the overview, translated from Chinese.</figcaption>
+        <figcaption class="nib-caption">
+          <b>Figure 4.</b> Round 5 of the example question with two criteria from its hidden rubric, translated from Chinese.
+        </figcaption>
       </figure>
     </section>
 
@@ -203,6 +206,12 @@ const citation = `@article{TBD,
 </Layout>
 
 <style>
+  /* Figure captions: centered under the figure, numbered, in body-strength ink so readers know what they are seeing. */
+  .nib-caption {
+    margin: 14px auto 0; max-width: 800px; text-align: center;
+    font-size: 15px; line-height: 24px; color: var(--color-ink-2);
+  }
+  .nib-caption b { font-weight: 600; color: var(--color-ink); }
   /* Placeholders for resources and metadata that are not public yet: visible status, not links. */
   .nib-tbd { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-3); }
   .nib-tag {
