@@ -1,0 +1,893 @@
+{
+ "baseUrl": "/programbench-pro/apps/",
+ "files": {
+  "gitea": {
+   "kind": "screenshot",
+   "small": {
+    "file": "gitea.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 20778,
+    "sha256": "5af8267e781012877ec06f692721caca1e2a843b5f08bb622989d048a4f86056"
+   },
+   "wire": {
+    "file": "gitea-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 31024,
+    "sha256": "5fa4cbb30deeea7ac6fa3c61ae9ecc558e3a14ad9e7f675186a55fc85b4493df"
+   },
+   "large": {
+    "file": "large/gitea.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 56270,
+    "sha256": "469c119e0c069a02b6b1a9e34ec4a6b104a877a2be6fa985eb1b81841f1390f2"
+   }
+  },
+  "grocy": {
+   "kind": "screenshot",
+   "small": {
+    "file": "grocy.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 17640,
+    "sha256": "375ff74ab39300a1b757aa3b3415f90e7b1a2f31d904f6095573a461c83803af"
+   },
+   "wire": {
+    "file": "grocy-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 25074,
+    "sha256": "0f3f8a15836134498a71d1211edb2d32c55cc171e8fdcca0d3dcfa4585835d4f"
+   },
+   "large": {
+    "file": "large/grocy.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 48080,
+    "sha256": "be7b5765664a537fad05cfeb62a8e20739320451a9a3ff322b1cf0477524f33f"
+   }
+  },
+  "kanboard": {
+   "kind": "screenshot",
+   "small": {
+    "file": "kanboard.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 5362,
+    "sha256": "6656944b70803f09e93cc79368866bc527453c1725d6b2ee08d50d8e6b3132f7"
+   },
+   "wire": {
+    "file": "kanboard-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 7944,
+    "sha256": "1a70f2efa570fe6bc32e98abd14426f9c052362beebd785e81dce2512a1000c9"
+   },
+   "large": {
+    "file": "large/kanboard.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 14830,
+    "sha256": "3814a2e1e5c66ff2171ecaeaf1b8b99f50240d9b2e75eb1f1f3bfaeafddf30c7"
+   }
+  },
+  "komga": {
+   "kind": "screenshot",
+   "small": {
+    "file": "komga.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 15784,
+    "sha256": "e598681d8c34aab86ae16ea5069bff4d905ad696189fd2ff79fbeb0964f3e4d6"
+   },
+   "wire": {
+    "file": "komga-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 19862,
+    "sha256": "6d40433d8532f2b517afe49dd94c1ca32323f839e120734bc850b9ccfb85467a"
+   },
+   "large": {
+    "file": "large/komga.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 33364,
+    "sha256": "9043b1b4bbdf746607ffc11ea9edd88df3369959f9aa9127c2409c9f796318c8"
+   }
+  },
+  "mealie": {
+   "kind": "screenshot",
+   "small": {
+    "file": "mealie.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 12856,
+    "sha256": "4efe7d8750735bafa345510a9c69e5f736fe8e0303b47268de97eeae11587891"
+   },
+   "wire": {
+    "file": "mealie-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 18338,
+    "sha256": "ec060e224526d0562953774596bc6d94bcbdf284a672b68ac7cd826c75205603"
+   },
+   "large": {
+    "file": "large/mealie.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 32286,
+    "sha256": "3e4c870a2782f1e966d30c196c76bf740452d639d842d1f8b8fd19752cc46c5e"
+   }
+  },
+  "miniflux": {
+   "kind": "screenshot",
+   "small": {
+    "file": "miniflux.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 8612,
+    "sha256": "68c5f7fcbd3236ca8c2213bebd03db74fcede840390dfd082ce1a37159f357aa"
+   },
+   "wire": {
+    "file": "miniflux-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 14480,
+    "sha256": "dce60ba4bb12cc1ebd129a9a32744242d273d3d79491d875ff4437393426da08"
+   },
+   "large": {
+    "file": "large/miniflux.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 35162,
+    "sha256": "bab820fb3ac4e6a1feac0e06f3a968b77354eea550123f7262ba1e2aeb5efcad"
+   }
+  },
+  "navidrome": {
+   "kind": "screenshot",
+   "small": {
+    "file": "navidrome.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 10314,
+    "sha256": "e60bbc0cc6efa7daee460517f84669176dcca034d6e2bef92235b9f61e84e767"
+   },
+   "wire": {
+    "file": "navidrome-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 13506,
+    "sha256": "eb0f8e52b1533bc12eb3a6cb23cf721fd28e4c1b3b31ae523e0c695d8d40ca46"
+   },
+   "large": {
+    "file": "large/navidrome.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 25920,
+    "sha256": "e90207e79d21003330d634c66d2c8a98e2dcd61671e4674fc80e1e61ed9bd034"
+   }
+  },
+  "bentopdf": {
+   "kind": "screenshot",
+   "small": {
+    "file": "bentopdf.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 15352,
+    "sha256": "ec76818cc1a5ef0481057c24c3c0590302f07b4dd119a4dd39acf5f77ef1e0fc"
+   },
+   "wire": {
+    "file": "bentopdf-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 30182,
+    "sha256": "2a18a4a0732f4eae492635145e03df59cd0900310d693444d541b430866273f2"
+   },
+   "large": {
+    "file": "large/bentopdf.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 41974,
+    "sha256": "faf4d6238e1ba4b6e539a24233a73ff9822bd7b42210981ac4420272e6ebf05b"
+   }
+  },
+  "drawdb": {
+   "kind": "screenshot",
+   "small": {
+    "file": "drawdb.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 27348,
+    "sha256": "9a05da424fcf60289a66042491fb150fd8f42df25ce6ef55b871a6d1a2f547fa"
+   },
+   "wire": {
+    "file": "drawdb-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 49584,
+    "sha256": "092ef95c860ce0575ccb6ce7e4c28db85f68f5e0ed55982dd08fa9793d6409af"
+   },
+   "large": {
+    "file": "large/drawdb.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 74936,
+    "sha256": "cf7c484d8dafb83ed8c01bd7a38b490903d2d6426aeebbc7536e830ea2ac53d5"
+   }
+  },
+  "ittools": {
+   "kind": "screenshot",
+   "small": {
+    "file": "ittools.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 28936,
+    "sha256": "9ca7443c475e67ec565d5dfcfdf25d0de337c118fbc29e9260e21a764d4627e9"
+   },
+   "wire": {
+    "file": "ittools-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 47130,
+    "sha256": "865a96cdc56ab6ba0a74d12cf5ac491c7c470464be40efd8023802a700a3abb4"
+   },
+   "large": {
+    "file": "large/ittools.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 80920,
+    "sha256": "6e80c2af1406068b06c1f143ccdd61f104c69b231a52f107e889f2c0ac39b8c7"
+   }
+  },
+  "jsoneditor": {
+   "kind": "screenshot",
+   "small": {
+    "file": "jsoneditor.webp",
+    "width": 660,
+    "height": 412,
+    "bytes": 17196,
+    "sha256": "858949fd688e779f2184e671187e144baa7381f5f47cd289798ac7518e069814"
+   },
+   "wire": {
+    "file": "jsoneditor-wire.webp",
+    "width": 660,
+    "height": 412,
+    "bytes": 20942,
+    "sha256": "1198a4c5840043e1e0aa3ecd7ad2c21683fbdc449862bcf8b77565fab1de0fd3"
+   },
+   "large": {
+    "file": "large/jsoneditor.webp",
+    "width": 660,
+    "height": 412,
+    "bytes": 19774,
+    "sha256": "a6e02de176ee4de1187dd3f4cee0617d84b7d0e582c7c698a82003e3e1a43631"
+   }
+  },
+  "piskel": {
+   "kind": "screenshot",
+   "small": {
+    "file": "piskel.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 12978,
+    "sha256": "bdaf204f8f478a7937f3f3e174c0b833fce05ae99ec28ba396b98ca44cdbb7ac"
+   },
+   "wire": {
+    "file": "piskel-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 32120,
+    "sha256": "a6de2740880f2de9bcd6a5a2c09a8b124731bbafa73fa9df03ba3d51d15c7d64"
+   },
+   "large": {
+    "file": "large/piskel.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 35726,
+    "sha256": "378ae747bc1726475145e7ead78358f591e4fb6e5ee3c381bf5f571cd63c0a45"
+   }
+  },
+  "stackedit": {
+   "kind": "screenshot",
+   "small": {
+    "file": "stackedit.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 16798,
+    "sha256": "81152602c82a8f2e82af357d7e30991d9c39b591d362f892317c2ab9e820d2ec"
+   },
+   "wire": {
+    "file": "stackedit-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 22820,
+    "sha256": "a2c0efec76ee4ba91f43f5d5673d712cff7098a423c1f51632c4774fa7e99cf5"
+   },
+   "large": {
+    "file": "large/stackedit.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 39932,
+    "sha256": "85895e337ff94378266d2161cf5ab0099a5ee49cc3b54cf42b9b555f8e58005f"
+   }
+  },
+  "svgedit": {
+   "kind": "screenshot",
+   "small": {
+    "file": "svgedit.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 13920,
+    "sha256": "ba3a6ee1618d6bb563d3021f4f613e17710322b67c0eee9074d0c366ff7f0dc0"
+   },
+   "wire": {
+    "file": "svgedit-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 19956,
+    "sha256": "b7f19557bde86d6c260a0b85a0514f04398ca4c41a3ce2c4ad27e20e43a2bc1f"
+   },
+   "large": {
+    "file": "large/svgedit.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 29928,
+    "sha256": "352ec4627897650dbae5948645525dfd29168399721a6dcb01364febda83561b"
+   }
+  },
+  "cherrytree": {
+   "kind": "screenshot",
+   "small": {
+    "file": "cherrytree.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 11530,
+    "sha256": "143e755125b5564c66a813a9092d53b94661311368fb6f8946b9cac8c3550178"
+   },
+   "wire": {
+    "file": "cherrytree-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 15692,
+    "sha256": "4b08d40c5a691a533f1e14401568ffbc4f2d2195160179392550e081d6151b3a"
+   },
+   "large": {
+    "file": "large/cherrytree.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 27634,
+    "sha256": "398b7fb5e1b63775a6e53a7c5dc051eaba81fe6d304701c9cd4238523dcc59a1"
+   }
+  },
+  "gnumeric": {
+   "kind": "screenshot",
+   "small": {
+    "file": "gnumeric.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 12492,
+    "sha256": "862463cee2685f2d42f130bf9690fff8e3a7a25cf5cdd83be9ba8c77ce078c44"
+   },
+   "wire": {
+    "file": "gnumeric-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 27288,
+    "sha256": "ece0d957a1a4ffb165bb6a336ff0d7e7b910fb1f5107a3a7a0009e3e953cc8ab"
+   },
+   "large": {
+    "file": "large/gnumeric.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 30722,
+    "sha256": "d24518a1fad2137371c251eb09e32164d7b932af43237c437c1a2b4588f2750c"
+   }
+  },
+  "joplin": {
+   "kind": "screenshot",
+   "small": {
+    "file": "joplin.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 10376,
+    "sha256": "488c24638166cf7b2de2e66dfd29e13dfbf6fa1a9e5853507c751f73bce9c51e"
+   },
+   "wire": {
+    "file": "joplin-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 15458,
+    "sha256": "47446f7e4904937d37e9ba48fbb8a5d1903ab21fc436cafdbe49ffaa6f9f20d8"
+   },
+   "large": {
+    "file": "large/joplin.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 29434,
+    "sha256": "5982f455c3b297975391997712d1ff4d3dab2dc1199a3595c164bf4c98915c0b"
+   }
+  },
+  "marktext": {
+   "kind": "screenshot",
+   "small": {
+    "file": "marktext.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 4232,
+    "sha256": "fa97e2ff73789a7de69980eee1d72b08ed1b83879631d576306eddb8e8c091bb"
+   },
+   "wire": {
+    "file": "marktext-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 6096,
+    "sha256": "4878ffd9a525cb1041f12e77ee87942482945951ef41c03973acf244f59e7e91"
+   },
+   "large": {
+    "file": "large/marktext.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 11804,
+    "sha256": "891dace93410fd142c18c57e6b77449c8776b80e17dc2ec8601abf9f8fcfb781"
+   }
+  },
+  "moneymanagerex": {
+   "kind": "screenshot",
+   "small": {
+    "file": "moneymanagerex.webp",
+    "width": 720,
+    "height": 576,
+    "bytes": 38092,
+    "sha256": "085bf86c5c0207d89f2f462e2d4a2a6559d7b2cc56705a61dc5d9aee6be82e7f"
+   },
+   "wire": {
+    "file": "moneymanagerex-wire.webp",
+    "width": 720,
+    "height": 576,
+    "bytes": 54834,
+    "sha256": "c78c4be72c89ce770748c705e21a8ec289ad296cea74bd027666ddb9a02c0e0c"
+   },
+   "large": {
+    "file": "large/moneymanagerex.webp",
+    "width": 1280,
+    "height": 1024,
+    "bytes": 98450,
+    "sha256": "9b899a233a6d494585b28a98636e61e6898bbe78a28dadd52148305cf0169528"
+   }
+  },
+  "xournal": {
+   "kind": "screenshot",
+   "small": {
+    "file": "xournal.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 17302,
+    "sha256": "e03b6e06d0f6b922628d99943ac432d56a1e2650b94d201952f4ad79432fafec"
+   },
+   "wire": {
+    "file": "xournal-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 37404,
+    "sha256": "0f5df02f91170ccd70c909fac2e71105aea2f60c891b8c79979751d8ed1b5f65"
+   },
+   "large": {
+    "file": "large/xournal.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 39432,
+    "sha256": "701d0ba4a114de47e0d51deaa98b02c78dee19ce5f050a1d4e57e5d2ec43b6bc"
+   }
+  },
+  "zim": {
+   "kind": "screenshot",
+   "small": {
+    "file": "zim.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 13084,
+    "sha256": "90f74679ddfb1d73aac02a256babba73e0c1b30f7d0bd9dfb44b863e865c64e1"
+   },
+   "wire": {
+    "file": "zim-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 18946,
+    "sha256": "23e899aeb9d2db65bf36143ac153d42363f1a94cd5dbc4c9c5e80915f88f9021"
+   },
+   "large": {
+    "file": "large/zim.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 34632,
+    "sha256": "aa8cbc52698682870f67b0b26f61bb5c915fb63f4a2970a6a9bef6e1ee3338b3"
+   }
+  },
+  "zotero": {
+   "kind": "screenshot",
+   "small": {
+    "file": "zotero.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 30790,
+    "sha256": "5441ce0408b15a1043cdfe9c4238b5da27ccc1f87a525e900eaf64d6becefc56"
+   },
+   "wire": {
+    "file": "zotero-wire.webp",
+    "width": 720,
+    "height": 506,
+    "bytes": 51434,
+    "sha256": "eaeb06578ad6e99c04ae1ecbdc852ce91980af9bdf6561280465e22bb09881e1"
+   },
+   "large": {
+    "file": "large/zotero.webp",
+    "width": 1280,
+    "height": 900,
+    "bytes": 85470,
+    "sha256": "0da918c92ed142647764879b6624126620fad4dd7195c29b3f75420cbab4efdb"
+   }
+  },
+  "audacity": {
+   "kind": "screenshot",
+   "small": {
+    "file": "audacity.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 20514,
+    "sha256": "fa1d6f450723892615b5eab296da0a531cacf3f62ffaf1dcd83ae14c8d7b3190"
+   },
+   "wire": {
+    "file": "audacity-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 35848,
+    "sha256": "71270ab9a30894be05ad4d9a373db13500b9f172e5d3d794ca667f435cdb5e4e"
+   },
+   "large": {
+    "file": "large/audacity.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 81948,
+    "sha256": "92ae38716148fab089201ba9e84812a958ffde4a63b42168aab6fd07ce2c51ea"
+   }
+  },
+  "darktable": {
+   "kind": "screenshot",
+   "small": {
+    "file": "darktable.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 21168,
+    "sha256": "05853c60cfa1f1f85c1d04a951ba159e84bd23adf08c426ae97cf025d6247260"
+   },
+   "wire": {
+    "file": "darktable-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 30816,
+    "sha256": "7e3b93875df163ebd609b500de5cd7cc0fdda6e4e984229ee59c2b7fd9c5e4ee"
+   },
+   "large": {
+    "file": "large/darktable.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 78904,
+    "sha256": "145002edc3d88c5975ae72c53e63c39cc6435e2f14080b315dc51e21c72cc7ae"
+   }
+  },
+  "hydrogen": {
+   "kind": "screenshot",
+   "small": {
+    "file": "hydrogen.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 32376,
+    "sha256": "1657ddf8f3b1c702149d0eb6fa7ec0d4fce7df4e823baef8a08dda9a33caf63e"
+   },
+   "wire": {
+    "file": "hydrogen-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 50872,
+    "sha256": "7e3071d0c2329642675fe68fd78737df9fcfeece5c99f487957cbd98b995a7b9"
+   },
+   "large": {
+    "file": "large/hydrogen.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 102102,
+    "sha256": "508054096a96816852c895401707a2d824be7ca119982d2823206236e29d7d6b"
+   }
+  },
+  "lmms": {
+   "kind": "screenshot",
+   "small": {
+    "file": "lmms.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 15736,
+    "sha256": "3ac0195b9d3f46250600562d575fa2c4d56948b383032e329f18041e89e46929"
+   },
+   "wire": {
+    "file": "lmms-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 26760,
+    "sha256": "8a58ff499fd78afc819def9bc7c325c0b4731ad9a21be0e44c7c13ca65e9e39d"
+   },
+   "large": {
+    "file": "large/lmms.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 48280,
+    "sha256": "d1aa02af9824e0273e558f49383f5db7e962221a42f4545adeb8c95efe7c1c18"
+   }
+  },
+  "musescorestudio": {
+   "kind": "screenshot",
+   "small": {
+    "file": "musescorestudio.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 12722,
+    "sha256": "7ee54ade331efc435e2f9f54a5ca92adf14b5aad22b4fd6bdda86f48857a81d3"
+   },
+   "wire": {
+    "file": "musescorestudio-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 21464,
+    "sha256": "8577278deb030c5ba0bd7f7d0bf339611c6de3cac01e214851cd91037c065806"
+   },
+   "large": {
+    "file": "large/musescorestudio.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 34386,
+    "sha256": "19498d3da4f3805a29a010df4d51ea549325c049541787119efd9d3f95ebe35e"
+   }
+  },
+  "musicbrainzpicard": {
+   "kind": "screenshot",
+   "small": {
+    "file": "musicbrainzpicard.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 19438,
+    "sha256": "f4ea7599a3bfb514ce63833841c4a460d47e6a65296097ecfda760b9a95ae700"
+   },
+   "wire": {
+    "file": "musicbrainzpicard-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 29920,
+    "sha256": "949da4601a06948f60dc8107c37973a79dcdfb39ed2899e15145acb102facaf8"
+   },
+   "large": {
+    "file": "large/musicbrainzpicard.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 61002,
+    "sha256": "2ed171de217a5d8029c191f50b15780833644eb9093c8fbdc916c8170f097df1"
+   }
+  },
+  "strawberry": {
+   "kind": "screenshot",
+   "small": {
+    "file": "strawberry.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 16628,
+    "sha256": "ee907f3f1cb06fde939bb617475323eefd642ef626abee4c90b19d11d9456e70"
+   },
+   "wire": {
+    "file": "strawberry-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 28516,
+    "sha256": "786b33483b88e1bda61e142cb4657398870382f90dfd1888d72a61666a771436"
+   },
+   "large": {
+    "file": "large/strawberry.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 63252,
+    "sha256": "87ccde3337c4c7b60421bf662fb9bfadb5c0f848828cce6bf1ac04d31ea4ec56"
+   }
+  },
+  "calcurse": {
+   "kind": "terminal",
+   "small": {
+    "file": "calcurse.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 13894,
+    "sha256": "9e3824928ef14ee3862aec5cc951cac6e7fa5de467b98f3b9db39f966e0cff0c"
+   },
+   "wire": {
+    "file": "calcurse-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 13690,
+    "sha256": "ef8f274b3f720f7988191644289eaeac87da1c340ce3e7a25d019883708945c8"
+   },
+   "large": {
+    "file": "large/calcurse.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 42196,
+    "sha256": "393adc9ea2876c94a02d5765754ff9c719b484ea2ad1c30086296b317430e86f"
+   }
+  },
+  "cmus": {
+   "kind": "terminal",
+   "small": {
+    "file": "cmus.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 17312,
+    "sha256": "df392d5ad9a09c40a47588578c7acdd5452b7f85af5f8a478add6305ed35fc76"
+   },
+   "wire": {
+    "file": "cmus-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 16922,
+    "sha256": "fd908450313159dbd959733cee0f70079d8761d89b09c8422834531e1924408a"
+   },
+   "large": {
+    "file": "large/cmus.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 51762,
+    "sha256": "f29c952049d3b1d24e46d9ab4b9fcbab38551692ab7964c81cad3b2939f749d8"
+   }
+  },
+  "lazygit": {
+   "kind": "terminal",
+   "small": {
+    "file": "lazygit.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 24496,
+    "sha256": "2e77e84684827012ed8017de2bda8d813aa05def5a178f1f55ed444ec5698890"
+   },
+   "wire": {
+    "file": "lazygit-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 24352,
+    "sha256": "1e25b61cc7f15096c0ddc3b1823ec7a538139019f4222bc6a307fc536e7821f3"
+   },
+   "large": {
+    "file": "large/lazygit.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 73392,
+    "sha256": "3b87a794b980612e57cd769448a4076a77d85462914c9a398162ac259d35a73d"
+   }
+  },
+  "micro": {
+   "kind": "terminal",
+   "small": {
+    "file": "micro.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 38594,
+    "sha256": "f5f08a4668d86285a729868aca87b6108bb5939e6f5183b9267ab3c49c6ba5d4"
+   },
+   "wire": {
+    "file": "micro-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 39820,
+    "sha256": "310678f7c07ad7a039e6c9bf121a3b827f24a27598ea55fc3d69feb73a8854eb"
+   },
+   "large": {
+    "file": "large/micro.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 109252,
+    "sha256": "d76cbe3d36da120d303ec49a617eb5164df927f4d0f8342f391781c51e514afb"
+   }
+  },
+  "newsboat": {
+   "kind": "terminal",
+   "small": {
+    "file": "newsboat.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 32644,
+    "sha256": "984b8a63b5dbcc0b02c2c5ffcd4b235e68df590aeebb8648d77f48634cf032c8"
+   },
+   "wire": {
+    "file": "newsboat-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 30430,
+    "sha256": "879803ff3410283ec5d056a6782c7c8b5da290f01300a4509b068b011bb2f9f6"
+   },
+   "large": {
+    "file": "large/newsboat.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 97752,
+    "sha256": "7b499c8c108a048c382dcecdd36ef0eb34993dc766d69aabcc103e51ad9b69e4"
+   }
+  },
+  "taskwarriortui": {
+   "kind": "terminal",
+   "small": {
+    "file": "taskwarriortui.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 31540,
+    "sha256": "99075f06b071577e31760621bb2aa788f1f2c45fe2091e92051a141989ba717e"
+   },
+   "wire": {
+    "file": "taskwarriortui-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 32010,
+    "sha256": "aa9b49ee35c125b93385771aeb1873737264be4b698ea8a16769d48b71b4a126"
+   },
+   "large": {
+    "file": "large/taskwarriortui.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 88824,
+    "sha256": "2ec0ff9e2f401517a6f7518ab24ea3c07554f951ddfdda2ab22ae4224579cdf8"
+   }
+  },
+  "tig": {
+   "kind": "terminal",
+   "small": {
+    "file": "tig.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 30900,
+    "sha256": "8e6718438213794d1d4f1e8c0fa40443d32a59809089a7cc05181d8c86ac27aa"
+   },
+   "wire": {
+    "file": "tig-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 31882,
+    "sha256": "acdf7368fa46a0a614e7ecb96b6f9f6c0d5d57fa0cf4972a8a4fa972040538bc"
+   },
+   "large": {
+    "file": "large/tig.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 100742,
+    "sha256": "356f60d9797f69d89483608971042670f1afc65f8e27e6e705417bcbd580428b"
+   }
+  },
+  "visidata": {
+   "kind": "terminal",
+   "small": {
+    "file": "visidata.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 23540,
+    "sha256": "3b01388f7d7fdc137402912fa2ff9ab4e42cc2b18cdafeb52a8696eab2d1cbc9"
+   },
+   "wire": {
+    "file": "visidata-wire.webp",
+    "width": 720,
+    "height": 450,
+    "bytes": 23912,
+    "sha256": "ea50dea91373d29cacbb87ce4ff51f98348d4a336305bf80e8d0f44915d96404"
+   },
+   "large": {
+    "file": "large/visidata.webp",
+    "width": 1440,
+    "height": 900,
+    "bytes": 71408,
+    "sha256": "6d0f5486481bf42bb89e151b029feca020853538b386111dd1d89030019e1ebe"
+   }
+  }
+ }
+}

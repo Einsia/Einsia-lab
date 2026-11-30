@@ -1,0 +1,83 @@
+---
+/**
+ * The 37 applications (paper Appendix Table 6 and the public task catalogue):
+ * one recorded reference frame each, filterable by category. A card opens a
+ * dialog with the full-size frame, the black-box interfaces and the scale of
+ * its hidden evaluation. Without JavaScript every card is still listed with
+ * its numbers; only the filter and the dialog need the script.
+ */
+import { benchmark, appImage, appSize, categoryColor, categoryLabel, compact } from '@/lib/programbench-pro';
+
+interface Props { class?: string }
+const { class: klass = '' } = Astro.props;
+type Cat = keyof typeof categoryColor;
+const details = Object.fromEntries(benchmark.tasks.map(t => [t.id, {
+  ...t,
+  categoryLabel: categoryLabel[t.category as Cat],
+  color: categoryColor[t.category as Cat],
+  large: appImage(t.id, 'large'),
+  size: appSize(t.id, 'large'),
+}]));
+---
+
+<!-- The catalogue owns its image dialog; exclude its thumbnails from the site lightbox. -->
+<div class:list={['pbp-cat', klass]} data-filter="all" data-no-lightbox>
+  <div class="pbp-chips" role="group" aria-label="Filter applications by category">
+    <button type="button" data-filter-set="all" aria-pressed="true">All <span>{benchmark.tasks.length}</span></button>
+    {benchmark.categories.map(c => (
+      <button type="button" data-filter-set={c.id} aria-pressed="false" style={`--c:${categoryColor[c.id as Cat]}`}>
+        <i aria-hidden="true" />{c.label} <span>{c.tasks}</span>
+      </button>
+    ))}
+  </div>
+  <p class="pbp-cat-blurb" aria-live="polite" hidden>
+    {benchmark.categories.map(c => <span data-blurb={c.id} hidden>{c.blurb}</span>)}
+  </p>
+
+  <ul class="pbp-cards">
+    {benchmark.tasks.map(t => {
+      const size = appSize(t.id);
+      return (
+        <li data-category={t.category} style={`--c:${categoryColor[t.category as Cat]}`}>
+          <button type="button" class="pbp-card" data-task={t.id} aria-haspopup="dialog">
+            <span class="pbp-card-shot">
+              <img src={appImage(t.id)} alt={`${t.name} ${t.version}, a recorded reference frame`} width={size.width} height={size.height} loading="lazy" decoding="async" />
+            </span>
+            <span class="pbp-card-body">
+              <span class="pbp-card-title"><strong>{t.name}</strong><small>{t.version}</small></span>
+              <span class="pbp-card-cat"><i aria-hidden="true" />{categoryLabel[t.category as Cat]}</span>
+              <span class="pbp-card-stats">
+                <span title="GitHub stars">★ {compact(t.stars)}</span>
+                <span title="Upstream code lines">{compact(t.codeLines)} lines</span>
+                <span title="Hidden test episodes">{t.episodes} episodes</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      );
+    })}
+  </ul>
+
+  <dialog class="pbp-dialog" aria-labelledby="pbp-dialog-title" data-no-lightbox>
+    <div class="pbp-dialog-inner">
+      <button type="button" class="pbp-dialog-close" aria-label="Close" data-close>×</button>
+      <div class="pbp-dialog-shot"><img alt="" /></div>
+      <div class="pbp-dialog-info">
+        <p class="pbp-dialog-cat"><i aria-hidden="true" /><span data-field="categoryLabel" /></p>
+        <h3 id="pbp-dialog-title"><span data-field="name" /> <small data-field="version" /></h3>
+        <dl class="pbp-dialog-stats">
+          <div><dt data-field="episodes" /><dd>hidden episodes <small data-field="split" /></dd></div>
+          <div><dt data-field="checkpoints" /><dd>checkpoints <small data-field="points" /></dd></div>
+          <div><dt data-field="stars" /><dd>GitHub stars</dd></div>
+          <div><dt data-field="codeLines" /><dd>upstream code lines</dd></div>
+        </dl>
+        <p class="pbp-dialog-label">Black-box interfaces</p>
+        <ul class="pbp-dialog-ifaces" data-field="interfaces" />
+        <p class="pbp-dialog-foot">
+          <a data-field="repository" target="_blank" rel="noopener">Upstream repository ↗</a>
+        </p>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="pbp-task-data" set:html={JSON.stringify(details)} />
+</div>

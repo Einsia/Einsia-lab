@@ -1,0 +1,336 @@
+---
+/**
+ * ProgramBench Pro — project page. A dark hero built from the 37 reference
+ * applications, then the paper on paper: authors, what the benchmark asks,
+ * the leaderboard and its cost, the applications, how an episode is scored,
+ * the findings and the citation. Results use the paper's 2026-11-18 snapshot;
+ * validation and analysis follow the current manuscript through 2026-11-25.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Navbar from '@/components/navbar/navbar.astro';
+import AppWall from '@/components/programbench-pro/AppWall.astro';
+import Leaderboard from '@/components/programbench-pro/Leaderboard.astro';
+import ScoreCost from '@/components/programbench-pro/ScoreCost.astro';
+import TaskCatalog from '@/components/programbench-pro/TaskCatalog.astro';
+import { projectPath } from '@/lib/project-paths';
+import {
+  benchmark, repoUrl, paperUrl, title, question, description, asset, authors, affiliations, contact,
+  citation, categoryColor, fmt, thousands,
+} from '@/lib/programbench-pro';
+import '@/styles/programbench-pro.css';
+
+type Cat = keyof typeof categoryColor;
+const { totals, configs, categories, ablation, selfAssessment, humanValidation } = benchmark;
+const best = configs.reduce((a, b) => (b.overall > a.overall ? b : a));
+const stats = [
+  { v: String(totals.tasks), k: 'real-world applications' },
+  { v: String(totals.categories), k: 'application categories' },
+  { v: String(totals.hours), unit: 'h', k: 'per task, from scratch' },
+  { v: fmt(best.overall), k: `best score · ${best.model}` },
+];
+
+// Finding 2: the four max-effort leaders (paper §3.3), per category, low to high.
+const leaders = [...configs].sort((a, b) => b.overall - a.overall).slice(0, 4);
+const spread = categories
+  .map(c => {
+    const v = leaders.map(l => l.categories[c.id as Cat]);
+    return { ...c, lo: Math.min(...v), hi: Math.max(...v) };
+  })
+  .sort((a, b) => b.hi - a.hi);
+const bestPerModel = [...new Set(configs.map(c => c.model))].map(m => Math.max(...configs.filter(c => c.model === m).map(c => c.overall)));
+const below35 = bestPerModel.filter(v => v < 35).length;
+
+const pillars = [
+  {
+    n: '01', h: 'Explore a running reference',
+    p: 'The agent gets the application’s name, a runtime contract and a black-box interface: GUI actions, API and CLI calls, restricted file access and state resets. Source code, binaries, feature lists and tests stay hidden, and there is no internet access.',
+  },
+  {
+    n: '02', h: 'Rebuild it from an empty workspace',
+    p: 'Within eight hours the agent designs and implements its own system, then delivers source code and a startup script that must run in a fresh, offline verifier environment.',
+  },
+  {
+    n: '03', h: 'Pass whole usage scenarios',
+    p: 'Hidden episodes replay realistic workflows from a clean state. An agentic verifier checks what appears on screen; deterministic scripts check APIs, CLI output and files. An episode counts only if every checkpoint passes.',
+  },
+];
+
+// The episode diagram: operations (o) and checkpoints (F frontend, B backend).
+const steps = ['o', 'o', 'F', 'o', 'B', 'o', 'o', 'F', 'B', 'o', 'F', 'B'];
+const failAt = 8;
+---
+
+<Layout projectHeader title={title} description={description}>
+  <div class="pbp-page">
+    <header class="pbp-hero" id="top" data-no-lightbox>
+      <AppWall />
+      <Navbar overlay activePath="/research" />
+      <div class="pbp-hero-inner">
+        <a class="pbp-back" href={projectPath('/research/')}>← Research</a>
+        <p class="pbp-eyebrow">Benchmark · Navers Lab · Einsia.AI</p>
+        <h1>ProgramBench <span>Pro</span></h1>
+        <p class="pbp-question">{question}</p>
+        <div class="pbp-actions">
+          {paperUrl
+            ? <a class="pbp-btn pbp-btn-primary" href={paperUrl} target="_blank" rel="noopener">Paper</a>
+            : <span class="pbp-btn pbp-btn-ghost" aria-disabled="true">Paper <small>coming soon</small></span>}
+          <a class="pbp-btn pbp-btn-primary" href={repoUrl} target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="pbp-btn pbp-btn-ghost" href="#leaderboard">Leaderboard</a>
+          <a class="pbp-btn pbp-btn-ghost" href="#applications">The 37 apps</a>
+        </div>
+        <dl class="pbp-stats">
+          {stats.map(s => (
+            <div>
+              <dt>{s.v}{s.unit && <small>{s.unit}</small>}</dt>
+              <dd>{s.k}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div class="pbp-hero-foot">
+        <span>Recorded frames of the reference applications · illustrative animation</span>
+        <button class="pbp-motion" type="button" aria-pressed="true" data-motion>Pause</button>
+      </div>
+    </header>
+
+    <section class="pbp-authors" aria-label="Authors">
+      <p class="pbp-author-list">
+        {authors.map((a, i) => (
+          <Fragment><span>{a.name}{a.marks && <sup>{a.marks}</sup>}</span>{i < authors.length - 1 && ', '}</Fragment>
+        ))}
+      </p>
+      <p class="pbp-affil">{affiliations.join(' · ')}</p>
+      <p class="pbp-marks"><sup>*</sup>Equal contribution <span>·</span> <sup>†</sup>Project lead <span>·</span> <sup>‡</sup>Corresponding authors <span>·</span> {contact}</p>
+    </section>
+
+    <div class="pbp-body">
+      <section class="pbp-section" id="overview" aria-labelledby="overview-title">
+        <p class="pbp-kicker">The task</p>
+        <h2 id="overview-title">Rebuild the application, not a feature</h2>
+        <p class="pbp-intro">
+          Coding agents fix bugs and add features inside codebases someone else designed. ProgramBench Pro
+          asks whether they can build complete software themselves: infer requirements from how a
+          mature application behaves, choose a system structure, and deliver an independent
+          implementation that survives realistic use.
+        </p>
+        <ol class="pbp-pillars">
+          {pillars.map(p => (
+            <li>
+              <span class="pbp-pillar-n">{p.n}</span>
+              <h3>{p.h}</h3>
+              <p>{p.p}</p>
+            </li>
+          ))}
+        </ol>
+        <figure class="pbp-figure">
+          <img src={asset('framework.webp')} width="2000" height="865" loading="lazy" decoding="async"
+            alt="ProgramBench Pro overview: 37 real-world applications in five categories, an agent rebuilding an application within eight hours, and episode evaluation that requires both frontend and backend checks to pass" />
+          <figcaption>Five application categories, one eight-hour build, and episodes that pass only when frontend and backend checks both pass.</figcaption>
+        </figure>
+      </section>
+
+      <section class="pbp-section" id="leaderboard" aria-labelledby="leaderboard-title">
+        <p class="pbp-kicker">Results</p>
+        <h2 id="leaderboard-title">Leaderboard</h2>
+        <p class="pbp-intro">
+          {totals.models} frontier models at {totals.configurations} model–effort configurations, each scored
+          on all {totals.tasks} tasks. {best.model} at max effort leads with {fmt(best.overall)}; {below35} of the
+          {totals.models} models stay below 35 even at their best configuration.
+        </p>
+        <Leaderboard class="pbp-wide" />
+        <h3 class="pbp-subhead">What a point costs</h3>
+        <ScoreCost class="pbp-wide" />
+      </section>
+
+      <section class="pbp-section" id="applications" aria-labelledby="applications-title">
+        <p class="pbp-kicker">The benchmark</p>
+        <h2 id="applications-title">37 applications people actually use</h2>
+        <p class="pbp-intro">
+          Every reference is an unmodified upstream release of mature open-source software, deployed
+          offline in its own container. Most have more than ten years of development behind them; together
+          they carry {thousands(totals.stars)} GitHub stars. Select one to see how the agent can reach it.
+        </p>
+        <TaskCatalog class="pbp-wide" />
+      </section>
+
+      <section class="pbp-section" id="scoring" aria-labelledby="scoring-title">
+        <p class="pbp-kicker">Evaluation</p>
+        <h2 id="scoring-title">An episode passes only if every checkpoint does</h2>
+        <p class="pbp-intro">
+          An episode is one complete usage scenario: a sequence of operations from a fresh instance and a
+          clean state, with checkpoints along the way. Each checkpoint is compared with what the reference
+          application did in the same scenario. A single mismatch can mean a core feature is unusable, so it
+          fails the whole episode.
+        </p>
+        <div class="pbp-episode pbp-wide" data-episode>
+          <div class="pbp-episode-legend" aria-hidden="true">
+            <span><i class="pbp-dot-o" />Operation</span>
+            <span><i class="pbp-dot-f">F</i>Frontend checkpoint</span>
+            <span><i class="pbp-dot-b">B</i>Backend checkpoint</span>
+          </div>
+          {[false, true].map(fails => (
+            <div class="pbp-episode-row is-finished" data-fails={fails ? '' : undefined}>
+              <span class="pbp-episode-start">Clean state</span>
+              <ol class="pbp-episode-steps" aria-hidden="true">
+                {steps.map((s, i) => (
+                  <li class:list={['is-done', s === 'o' ? 'is-op' : 'is-check', s === 'F' ? 'is-f' : s === 'B' ? 'is-b' : '', fails && i === failAt && 'is-miss']} style={`--i:${i}`}>
+                    {s !== 'o' && <span>{s}</span>}
+                  </li>
+                ))}
+              </ol>
+              <span class="pbp-episode-result">{fails ? 'Fails · 0' : 'Passes · 1'}</span>
+            </div>
+          ))}
+          <p class="pbp-sr">Example: an episode with twelve steps and six checkpoints passes when all six match the reference, and scores zero when one backend checkpoint does not.</p>
+          <div class="pbp-episode-how">
+            <div>
+              <h3><i class="pbp-dot-f">F</i>Frontend checkpoints</h3>
+              <p>An agentic verifier operates the candidate through the same black-box interface and compares the screens before and after each operation with the reference recording. It judges functional behavior; pixel-identical appearance is not required.</p>
+            </div>
+            <div>
+              <h3><i class="pbp-dot-b">B</i>Backend checkpoints</h3>
+              <p>Deterministic scripts read results through APIs, CLIs, the clipboard or files, normalize them and compare them item by item with frozen reference results.</p>
+            </div>
+            <div class="pbp-formula">
+              <h3>Score</h3>
+              <p><span>task score</span> = <span class="pbp-frac"><span>episodes passed</span><span>episodes</span></span></p>
+              <p><span>benchmark score</span> = mean over the {totals.tasks} tasks</p>
+            </div>
+          </div>
+        </div>
+        <dl class="pbp-validity pbp-wide">
+          <div><dt>98.4<small>%</small></dt><dd><strong>Oracle score.</strong> The unmodified reference applications, run through the same pipeline; every lost episode traces to a verifier interaction error.</dd></div>
+          <div><dt>{fmt(humanValidation.agreement, 2)}<small>%</small></dt><dd><strong>Agreement with people.</strong> Kimi K3's weighted agreement with final human labels on {humanValidation.episodes} sampled episodes. Two blinded reviewers assess each episode; a third adjudicates their {humanValidation.adjudicatedDisagreements} disagreements.</dd></div>
+          <div><dt>0.9998</dt><dd><strong>Verifier swap.</strong> Pearson correlation of {humanValidation.configurations} configurations’ mean scores when GPT-6.1 Sol (high) replaces Kimi K3 (high) as the verifier; their ranking is unchanged.</dd></div>
+        </dl>
+      </section>
+
+      <section class="pbp-section" id="findings" aria-labelledby="findings-title">
+        <p class="pbp-kicker">Findings</p>
+        <h2 id="findings-title">What the runs reveal</h2>
+        <div class="pbp-findings pbp-wide">
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">01</p>
+            <div class="pbp-finding-text">
+              <h3>Complete software is still out of reach</h3>
+              <p>
+                No configuration reaches 70. The four leading configurations score {fmt(leaders[3].overall)}–{fmt(leaders[0].overall)},
+                averaging episode pass rates equally over tasks; {below35} of {totals.models} models stay below 35 at their best.
+                Models often implement a feature but miss its variants.
+              </p>
+            </div>
+            <div class="pbp-finding-fig">
+              <p class="pbp-big">{fmt(best.overall)}</p>
+              <p class="pbp-big-k">best overall score, {best.model} (max)</p>
+            </div>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">02</p>
+            <div class="pbp-finding-text">
+              <h3>Interaction modality sets the difficulty</h3>
+              <p>
+                Terminal output is a character grid that agents can diff exactly, line by line. Desktop
+                software must be read from screenshots and accessibility trees, and media applications add the
+                numeric output of audio and image processing. Across the four leading configurations, terminal
+                tasks score {fmt(spread[0].lo)}–{fmt(spread[0].hi)}; desktop media only {fmt(spread[spread.length - 1].lo)}–{fmt(spread[spread.length - 1].hi)}.
+              </p>
+            </div>
+            <div class="pbp-finding-fig">
+              <ul class="pbp-range" aria-label="Category score range across the four leading configurations">
+                {spread.map(c => (
+                  <li style={`--c:${categoryColor[c.id as Cat]};--lo:${c.lo}%;--hi:${c.hi}%`}>
+                    <span class="pbp-range-k">{c.label}</span>
+                    <span class="pbp-range-track"><span /></span>
+                    <span class="pbp-range-v">{fmt(c.lo)}–{fmt(c.hi)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="pbp-fig-note">Category scores of the four max-effort leaders</p>
+            </div>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">03</p>
+            <div class="pbp-finding-text">
+              <h3>Subagents widen behavioral coverage</h3>
+              <p>
+                Claude Sonnet 5.5 delegates heavily: subagents in 35 of 37 tasks, 16.7 per task, and 91.8% of
+                its tool calls on full-stack web. With delegation disabled under the same budget it falls from
+                {fmt(ablation.sonnet.with.overall)} to {fmt(ablation.sonnet.without.overall)}, and from
+                {' '}{fmt(ablation.sonnet.with.categories['fullstack-web-app'])} to {fmt(ablation.sonnet.without.categories['fullstack-web-app'])} on full-stack web,
+                where many interface behaviors must match at once. Claude Opus 5.5 drops from {fmt(ablation.opus.with.overall)} to {fmt(ablation.opus.without.overall)}.
+              </p>
+            </div>
+            <div class="pbp-finding-fig">
+              <ul class="pbp-pairs" aria-label="Claude Sonnet 5.5 max, with and without subagents, by category">
+                {categories.map(c => {
+                  const w = ablation.sonnet.with.categories[c.id as Cat];
+                  const wo = ablation.sonnet.without.categories[c.id as Cat];
+                  return (
+                    <li>
+                      <span class="pbp-pairs-k">{c.label}</span>
+                      <span class="pbp-pairs-bars">
+                        <span class="is-with" style={`width:${w}%`}><b>{fmt(w)}</b></span>
+                        <span class="is-without" style={`width:${wo}%`}><b>{fmt(wo)}</b></span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p class="pbp-fig-note"><i class="is-with" />with subagents <i class="is-without" />without · Claude Sonnet 5.5 (max)</p>
+            </div>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">04</p>
+            <div class="pbp-finding-text">
+              <h3>Agents misjudge time and completion</h3>
+              <p>
+                Agents are told the eight-hour limit but get no automatic start time or countdown. Among the last
+                valid time estimates from {selfAssessment.timeRuns} Claude Code runs, those without a system-clock reading
+                in the preceding 15 minutes have a median error of {fmt(selfAssessment.medianErrorWithoutClock)} minutes
+                (estimated minus actual remaining time). Across all {totals.runs} formal runs, {selfAssessment.earlyStops}
+                end voluntarily with at least two hours unused. In {selfAssessment.selfTestRuns} runs reporting explicit
+                test counts, the largest reported self-test suite has a mean pass rate of {fmt(selfAssessment.selfTestPassRate)}%,
+                while the same submissions average {fmt(selfAssessment.actualTaskScore)} on hidden episodes.
+              </p>
+            </div>
+            <div class="pbp-finding-fig">
+              <div class="pbp-claim">
+                <div><span class="pbp-claim-bar" style={`--v:${selfAssessment.selfTestPassRate}%`} /><p><b>{fmt(selfAssessment.selfTestPassRate)}%</b> self-reported test pass rate</p></div>
+                <div><span class="pbp-claim-bar is-real" style={`--v:${selfAssessment.actualTaskScore}%`} /><p><b>{fmt(selfAssessment.actualTaskScore)}</b> actual task score</p></div>
+              </div>
+              <p class="pbp-fig-note">{selfAssessment.selfTestRuns} runs whose final messages report test counts</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pbp-section" id="citation" aria-labelledby="citation-title">
+        <p class="pbp-kicker">Cite</p>
+        <h2 id="citation-title">Citation</h2>
+        <div class="pbp-cite pbp-wide">
+          <button type="button" class="pbp-copy" data-copy hidden>Copy</button>
+          <pre><code id="pbp-bibtex">{citation}</code></pre>
+        </div>
+        <p class="pbp-cite-note">
+          Benchmark code, task recipes and frozen reference data: <a href={repoUrl} target="_blank" rel="noopener">github.com/Einsia/ProgramBench-Pro</a> (Apache-2.0; each reference application keeps its own license).
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    import { initHero, initLeaderboard, initScoreCost, initCatalog, initEpisode, initCopy } from '@/scripts/programbench-pro';
+    initHero();
+    initLeaderboard();
+    initScoreCost();
+    initCatalog();
+    initEpisode();
+    initCopy();
+  </script>
+</Layout>

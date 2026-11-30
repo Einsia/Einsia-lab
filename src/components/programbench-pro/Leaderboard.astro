@@ -1,0 +1,82 @@
+---
+/**
+ * Paper Table 1 as one interactive board. By default each model's best
+ * configuration (11 rows); "All configurations" adds the other efforts (21).
+ * Category cells are shaded like the paper's table, violet in proportion to
+ * the score; the overall column carries a bar. Headers sort the visible rows.
+ * Without JavaScript the best-per-model view stays, ranked by overall score.
+ */
+import { benchmark, logo, fmt, type Config } from '@/lib/programbench-pro';
+
+interface Props { class?: string }
+const { class: klass = '' } = Astro.props;
+
+const bestOf = new Map<string, Config>();
+for (const c of benchmark.configs) {
+  const b = bestOf.get(c.model);
+  if (!b || c.overall > b.overall) bestOf.set(c.model, c);
+}
+const rows = [...benchmark.configs].sort((a, b) => b.overall - a.overall);
+const bestRank = new Map([...bestOf.values()].sort((a, b) => b.overall - a.overall).map((c, i) => [c, i + 1]));
+const efforts = ['low', 'high', 'xhigh', 'max'];
+
+// Mix the paper's category violet into the page paper, as the table does with white.
+const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const [V, P] = [hex('#8064ab'), hex('#f7f3ea')];
+const shade = (v: number) => {
+  const t = Math.max(0, Math.min(1, v / 100)) * 0.92;
+  return `rgb(${V.map((c, i) => Math.round(P[i] + (c - P[i]) * t)).join(',')})`;
+};
+---
+
+<figure class:list={['pbp-lb', klass]} data-view="best" data-sort="overall">
+  <div class="pbp-lb-bar">
+    <div class="pbp-seg" role="group" aria-label="Rows">
+      <button type="button" data-view-set="best" aria-pressed="true">Best per model <span>11</span></button>
+      <button type="button" data-view-set="all" aria-pressed="false">All configurations <span>21</span></button>
+    </div>
+    <p class="pbp-lb-key">Episode pass rate (%) · higher is better · click a column to sort</p>
+  </div>
+  <div class="pbp-lb-scroll" tabindex="0" role="region" aria-label="Leaderboard">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="pbp-lb-rank">#</th>
+          <th scope="col" class="pbp-lb-model">Model</th>
+          <th scope="col">Effort</th>
+          <th scope="col" class="pbp-lb-overall" aria-sort="descending"><button type="button" data-sort-key="overall"><span>Overall</span><small>37 tasks</small></button></th>
+          {benchmark.categories.map(c => (
+            <th scope="col" class="pbp-lb-cat"><button type="button" data-sort-key={c.id}><span>{c.label.replace(/-/g, '\u2011')}</span><small>{c.tasks} tasks</small></button></th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => {
+          const isBest = bestOf.get(r.model) === r;
+          const rank = bestRank.get(r) ?? i + 1;
+          return (
+            <tr data-best={isBest ? '' : undefined} data-overall={r.overall} {...Object.fromEntries(Object.entries(r.categories).map(([k, v]) => [`data-${k}`, v]))}>
+              <td class="pbp-lb-rank">{rank}</td>
+              <td class="pbp-lb-model">
+                <span class="pbp-lb-name"><img src={logo(r.vendor)} alt="" width="18" height="18" loading="lazy" />{r.model}</span>
+              </td>
+              <td><span class="pbp-effort" data-effort={r.effort} style={`--e:${efforts.indexOf(r.effort)}`}>{r.effort}</span></td>
+              <td class="pbp-lb-overall">
+                <span class="pbp-lb-score">{fmt(r.overall)}</span>
+                <span class="pbp-lb-track" aria-hidden="true"><span style={`width:${r.overall}%`} /></span>
+              </td>
+              {benchmark.categories.map(c => {
+                const v = r.categories[c.id as keyof typeof r.categories];
+                return <td class="pbp-lb-cat" style={`background:${shade(v)};color:${v >= 58 ? '#fff' : '#2b2340'}`}>{fmt(v)}</td>;
+              })}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="pbp-lb-caption">
+    GPT-family models run in Codex CLI, all others in Claude Code; frontend checkpoints are judged by
+    Kimi K3 (high).
+  </figcaption>
+</figure>

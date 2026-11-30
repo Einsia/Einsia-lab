@@ -1,0 +1,44 @@
+---
+/**
+ * Hero backdrop: the 37 reference applications as a tilted wall of windows.
+ * Columns drift in alternate directions; each window periodically "rebuilds",
+ * a scan line sweeping its recorded frame in over the edge-line version.
+ * Purely decorative (aria-hidden). Motion stops under prefers-reduced-motion,
+ * off screen, in hidden tabs, or when the hero's pause button is pressed.
+ */
+import { benchmark, appImage, appSize, categoryLabel } from '@/lib/programbench-pro';
+
+const COLUMNS = 6;
+// Round-robin over categories so neighbouring windows differ in kind.
+const byCategory = benchmark.categories.map(c => benchmark.tasks.filter(t => t.category === c.id));
+const order: typeof benchmark.tasks = [];
+for (let i = 0; order.length < benchmark.tasks.length; i++)
+  for (const list of byCategory) if (list[i]) order.push(list[i]);
+const columns = Array.from({ length: COLUMNS }, (_, c) => order.filter((_, i) => i % COLUMNS === c));
+// Rebuild timing: a 15 s cycle, phases spread by a golden-ratio stride.
+const phase = (i: number) => `${(((i * 0.618034) % 1) * -15).toFixed(2)}s`;
+---
+
+<div class="pbp-wall" aria-hidden="true">
+  <div class="pbp-wall-plane">
+    {columns.map((tiles, c) => (
+      <div class="pbp-wall-col" style={`--pbp-col-dur:${88 + ((c * 17) % 40)}s`} data-reverse={c % 2 === 1 ? '' : undefined}>
+        <div class="pbp-wall-track">
+          {[0, 1].map(copy => tiles.map((t, i) => {
+            const size = appSize(t.id);
+            return (
+              <figure class="pbp-tile" style={`--pbp-phase:${phase(c * 7 + i)}`} data-copy={copy || undefined}>
+                <figcaption class="pbp-tile-bar"><i /><i /><i /><span>{t.name}</span><em>{categoryLabel[t.category as keyof typeof categoryLabel]}</em></figcaption>
+                <div class="pbp-tile-screen" style={`aspect-ratio:${size.width}/${size.height}`}>
+                  <img class="pbp-tile-wire" src={appImage(t.id, 'wire')} alt="" width={size.width} height={size.height} decoding="async" fetchpriority={copy ? 'low' : 'auto'} />
+                  <img class="pbp-tile-real" src={appImage(t.id)} alt="" width={size.width} height={size.height} decoding="async" fetchpriority={copy ? 'low' : 'auto'} />
+                  <span class="pbp-tile-scan" />
+                </div>
+              </figure>
+            );
+          }))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

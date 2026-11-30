@@ -1,0 +1,69 @@
+---
+/**
+ * Paper Figure 3: overall score against mean model cost per task (log scale).
+ * Each configuration is its provider's mark; the observed Pareto frontier is
+ * the violet line and its points carry labels. Every point is focusable and
+ * shows its numbers in a tooltip (title text without JavaScript).
+ */
+import { benchmark, logo, fmt } from '@/lib/programbench-pro';
+
+interface Props { class?: string }
+const { class: klass = '' } = Astro.props;
+
+const W = 760, H = 500;
+const m = { l: 56, r: 28, t: 22, b: 52 };
+const [x0, x1] = [Math.log10(0.04), Math.log10(2000)];
+const x = (usd: number) => m.l + ((Math.log10(usd) - x0) / (x1 - x0)) * (W - m.l - m.r);
+const y = (score: number) => H - m.b - (score / 80) * (H - m.t - m.b);
+const xTicks = [0.1, 1, 10, 100, 1000];
+const yTicks = [0, 20, 40, 60, 80];
+const money = (v: number) => (v >= 1000 ? `$${v / 1000}K` : `$${v}`);
+const cost = (v: number) => `$${v.toFixed(v < 1 ? 2 : 1)}`;
+const solMax = benchmark.configs.find(c => c.model === 'GPT-6.1 Sol' && c.effort === 'max')!;
+const sonnetMax = benchmark.configs.find(c => c.model === 'Claude Sonnet 5.5' && c.effort === 'max')!;
+
+const frontier = benchmark.configs.filter(c => c.pareto).sort((a, b) => a.costUsd - b.costUsd);
+// Hand-placed labels for the frontier, where neighbours would otherwise collide.
+const labels: Record<string, { dx: number; dy: number; anchor?: string; text?: string }> = {
+  'GPT-6 Luna|high': { dx: 14, dy: -12, anchor: 'start', text: 'GPT-6 Luna low · high' },
+  'GPT-6 Luna|max': { dx: -14, dy: -12, anchor: 'end' },
+  'GPT-6.1 Sol|low': { dx: -14, dy: 4, anchor: 'end' },
+  'GPT-6 Astra|low': { dx: 14, dy: 16, anchor: 'start' },
+  'GPT-6.1 Sol|max': { dx: -14, dy: -10, anchor: 'end' },
+  'GPT-6 Astra|max': { dx: -6, dy: -18, anchor: 'end', text: 'GPT-6 Astra · Claude Opus 5.5 max' },
+  'Claude Sonnet 5.5|max': { dx: 0, dy: -18, anchor: 'middle' },
+};
+---
+
+<figure class:list={['pbp-sc', klass]}>
+  <div class="pbp-sc-plot">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="pbp-sc-title">
+      <title id="pbp-sc-title">Overall score against mean model cost per task for 21 configurations</title>
+      <g class="pbp-sc-grid" aria-hidden="true">
+        {yTicks.map(t => <g><line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} /><text x={m.l - 12} y={y(t) + 4} text-anchor="end">{t}</text></g>)}
+        {xTicks.map(t => <g><line x1={x(t)} x2={x(t)} y1={m.t} y2={H - m.b} /><text x={x(t)} y={H - m.b + 22} text-anchor="middle">{money(t)}</text></g>)}
+        <text class="pbp-sc-axis" x={(m.l + W - m.r) / 2} y={H - 8} text-anchor="middle">Mean model cost per task (USD, log scale)</text>
+        <text class="pbp-sc-axis" transform={`translate(15 ${(m.t + H - m.b) / 2}) rotate(-90)`} text-anchor="middle">Overall score</text>
+      </g>
+      <polyline class="pbp-sc-frontier" points={frontier.map(c => `${x(c.costUsd).toFixed(1)},${y(c.overall).toFixed(1)}`).join(' ')} />
+      {benchmark.configs.map(c => {
+        const key = `${c.model}|${c.effort}`;
+        const label = labels[key];
+        const tip = `${c.model} · ${c.effort}\nScore ${fmt(c.overall)} · ${cost(c.costUsd)} per task`;
+        return (
+          <g class="pbp-sc-point" data-pareto={c.pareto ? '' : undefined} transform={`translate(${x(c.costUsd).toFixed(1)} ${y(c.overall).toFixed(1)})`} tabindex="0" aria-label={tip.replace('\n', '. ')} data-tip={tip}>
+            <title>{tip}</title>
+            <circle r="9.5" />
+            <image href={logo(c.vendor)} x="-6" y="-6" width="12" height="12" />
+            {label && <text x={label.dx} y={label.dy} text-anchor={label.anchor ?? 'start'}>{label.text ?? `${c.model} ${c.effort}`}</text>}
+          </g>
+        );
+      })}
+    </svg>
+    <div class="pbp-sc-tip" hidden></div>
+  </div>
+  <figcaption class="pbp-sc-caption">
+    Violet: the {frontier.length} observed Pareto-optimal configurations. GPT-6.1 Sol (max) reaches {fmt(solMax.overall)} at {cost(solMax.costUsd)} per task;
+    Claude Sonnet 5.5 (max) tops the board at {cost(sonnetMax.costUsd)}.
+  </figcaption>
+</figure>

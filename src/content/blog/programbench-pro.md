@@ -1,0 +1,28 @@
+---
+draft: false
+title: "ProgramBench Pro"
+snippet: "Can coding agents rebuild real-world applications? Thirty-seven mature apps, rebuilt from black-box observation in eight hours; the best of 21 configurations scores 69.1."
+url: "/programbench-pro/"
+publishDate: "2026-11-26"
+author: "Navers Lab · Einsia.AI"
+category: "Benchmarks"
+tags: [benchmark, coding-agents, software-reconstruction, long-horizon]
+banner:
+  src: "/programbench-pro/framework.webp"
+  alt: "ProgramBench Pro overview: 37 real-world applications in five categories, an agent rebuilding an application within eight hours, and episode evaluation that requires frontend and backend checks to pass"
+links:
+  - label: "Paper"
+    pending: true
+    style: "outline"
+  - label: "Leaderboard"
+    href: "/programbench-pro/#leaderboard"
+    style: "outline"
+  - label: "Applications"
+    href: "/programbench-pro/#applications"
+    style: "outline"
+  - label: "GitHub"
+    href: "https://github.com/Einsia/ProgramBench-Pro"
+    style: "outline"
+---
+
+ProgramBench Pro asks coding agents to rebuild complete applications, from Gitea to Audacity to lazygit, given only a running reference behind a black-box interface, an empty workspace and eight hours.
