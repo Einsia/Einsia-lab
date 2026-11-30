@@ -9,7 +9,7 @@ category: "Benchmarks"
 tags: [benchmark, coding-agents, software-reconstruction, long-horizon]
 banner:
   src: "/programbench-pro/framework.webp"
-  alt: "ProgramBench Pro overview: 37 real-world applications in five categories, an agent rebuilding an application within eight hours, and episode evaluation that requires frontend and backend checks to pass"
+  alt: "ProgramBench Pro overview: 37 applications across five categories; a coding agent explores reference software with hidden source and rebuilds it from scratch; every frontend and backend checkpoint must pass"
 links:
   - label: "Paper"
     pending: true
