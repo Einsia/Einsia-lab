@@ -1,7 +1,7 @@
 {
   "benchmark": "ProgramBench Pro",
   "benchmark_version": "1.0.0",
-  "paper_title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World Applications?",
+  "paper_title": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
   "task_count": 37,
   "model_count": 11,
   "configuration_count": 21,

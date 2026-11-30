@@ -18,7 +18,7 @@ export const INDEX_ROBOTS =
 
 export const LAB_SEO_ROUTES: Record<string, LabSeo> = {
   "/programbench-pro": {
-    title: "ProgramBench Pro | Can Coding Agents Rebuild Real-World Applications?",
+    title: "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
     ogTitle: "ProgramBench Pro",
     description: "Coding agents rebuild 37 mature applications from black-box observation in eight hours. The best of 21 configurations scores 69.1.",
     canonical: `${LAB_SITE_URL}/programbench-pro/`,

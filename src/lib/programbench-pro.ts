@@ -17,7 +17,7 @@ export const repoUrl = 'https://github.com/Einsia/ProgramBench-Pro';
 export const paperUrl: string | null = null;
 
 export const title = 'ProgramBench Pro';
-export const question = 'Can coding agents rebuild real-world applications?';
+export const question = 'Can coding agents rebuild real-world GUI applications?';
 export const description =
   'ProgramBench Pro asks coding agents to rebuild 37 mature applications from black-box observation in eight hours. The best of 21 configurations scores 69.1.';
 
@@ -62,7 +62,7 @@ export const affiliations = ['Navers Lab, Einsia.AI', 'Tsinghua University'];
 export const contact = 'nana@einsia.ai';
 
 export const citation = `@misc{hong2026programbenchpro,
-  title  = {ProgramBench Pro: Can Coding Agents Rebuild Real-World Applications?},
+  title  = {ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},
   author = {Deyao Hong and Yixuan Shi and Yuchun Chen and Jiayi Jiang and
             Wenyi Li and Zheng Jiang and Erle Zhu and Junxiao Yang and
             Bo Zhang and Mingju Gao and Yizhe Chi and Youjie Zheng and

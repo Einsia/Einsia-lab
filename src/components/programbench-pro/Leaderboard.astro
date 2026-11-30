@@ -18,7 +18,6 @@ for (const c of benchmark.configs) {
 }
 const rows = [...benchmark.configs].sort((a, b) => b.overall - a.overall);
 const bestRank = new Map([...bestOf.values()].sort((a, b) => b.overall - a.overall).map((c, i) => [c, i + 1]));
-const efforts = ['low', 'high', 'xhigh', 'max'];
 
 // Mix the paper's category violet into the page paper, as the table does with white.
 const hex = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -35,7 +34,7 @@ const shade = (v: number) => {
       <button type="button" data-view-set="best" aria-pressed="true">Best per model <span>11</span></button>
       <button type="button" data-view-set="all" aria-pressed="false">All configurations <span>21</span></button>
     </div>
-    <p class="pbp-lb-key">Episode pass rate (%) · higher is better · click a column to sort</p>
+    <p class="pbp-lb-key">Episode pass rate (%). Click a column to sort.</p>
   </div>
   <div class="pbp-lb-scroll" tabindex="0" role="region" aria-label="Leaderboard">
     <table>
@@ -60,7 +59,7 @@ const shade = (v: number) => {
               <td class="pbp-lb-model">
                 <span class="pbp-lb-name"><img src={logo(r.vendor)} alt="" width="18" height="18" loading="lazy" />{r.model}</span>
               </td>
-              <td><span class="pbp-effort" data-effort={r.effort} style={`--e:${efforts.indexOf(r.effort)}`}>{r.effort}</span></td>
+              <td><span class="pbp-effort">{r.effort}</span></td>
               <td class="pbp-lb-overall">
                 <span class="pbp-lb-score">{fmt(r.overall)}</span>
                 <span class="pbp-lb-track" aria-hidden="true"><span style={`width:${r.overall}%`} /></span>

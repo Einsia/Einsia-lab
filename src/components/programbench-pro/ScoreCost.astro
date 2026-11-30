@@ -1,21 +1,25 @@
 ---
 /**
  * Paper Figure 3: overall score against mean model cost per task (log scale).
- * Each configuration is its provider's mark; the observed Pareto frontier is
- * the violet line and its points carry labels. Every point is focusable and
- * shows its numbers in a tooltip (title text without JavaScript).
+ * The observed Pareto frontier is drawn as a step (the best score reachable at
+ * or below each cost), with the reachable region lightly shaded; frontier points
+ * carry labels and the rest recede. Every point is focusable; the script adds a
+ * readout and guide lines to the axes (title text without JavaScript).
  */
 import { benchmark, logo, fmt } from '@/lib/programbench-pro';
 
 interface Props { class?: string }
 const { class: klass = '' } = Astro.props;
 
-const W = 760, H = 500;
-const m = { l: 56, r: 28, t: 22, b: 52 };
+const W = 760, H = 480;
+const m = { l: 58, r: 24, t: 30, b: 56 };
 const [x0, x1] = [Math.log10(0.04), Math.log10(2000)];
 const x = (usd: number) => m.l + ((Math.log10(usd) - x0) / (x1 - x0)) * (W - m.l - m.r);
 const y = (score: number) => H - m.b - (score / 80) * (H - m.t - m.b);
 const xTicks = [0.1, 1, 10, 100, 1000];
+const xMinor = [0.04, 0.05, 0.06, 0.07, 0.08, 0.09]
+  .concat(...[0.1, 1, 10, 100, 1000].map(d => [2, 3, 4, 5, 6, 7, 8, 9].map(k => d * k)))
+  .filter(v => v < 2000 && !xTicks.includes(v));
 const yTicks = [0, 20, 40, 60, 80];
 const money = (v: number) => (v >= 1000 ? `$${v / 1000}K` : `$${v}`);
 const cost = (v: number) => `$${v.toFixed(v < 1 ? 2 : 1)}`;
@@ -23,39 +27,61 @@ const solMax = benchmark.configs.find(c => c.model === 'GPT-6.1 Sol' && c.effort
 const sonnetMax = benchmark.configs.find(c => c.model === 'Claude Sonnet 5.5' && c.effort === 'max')!;
 
 const frontier = benchmark.configs.filter(c => c.pareto).sort((a, b) => a.costUsd - b.costUsd);
+// Step path: along each cost at the previous best score, then up to the new one.
+const step = frontier.map((c, i) => {
+  const px = x(c.costUsd).toFixed(1), py = y(c.overall).toFixed(1);
+  return i === 0 ? `M${px},${py}` : `H${px}V${py}`;
+}).join('') + `H${W - m.r}`;
+const area = `${step}V${y(0)}H${x(frontier[0].costUsd).toFixed(1)}Z`;
+
 // Hand-placed labels for the frontier, where neighbours would otherwise collide.
 const labels: Record<string, { dx: number; dy: number; anchor?: string; text?: string }> = {
   'GPT-6 Luna|high': { dx: 14, dy: -12, anchor: 'start', text: 'GPT-6 Luna low · high' },
-  'GPT-6 Luna|max': { dx: -14, dy: -12, anchor: 'end' },
+  'GPT-6 Luna|max': { dx: -14, dy: -10, anchor: 'end' },
   'GPT-6.1 Sol|low': { dx: -14, dy: 4, anchor: 'end' },
-  'GPT-6 Astra|low': { dx: 14, dy: 16, anchor: 'start' },
-  'GPT-6.1 Sol|max': { dx: -14, dy: -10, anchor: 'end' },
-  'GPT-6 Astra|max': { dx: -6, dy: -18, anchor: 'end', text: 'GPT-6 Astra · Claude Opus 5.5 max' },
-  'Claude Sonnet 5.5|max': { dx: 0, dy: -18, anchor: 'middle' },
+  'GPT-6 Astra|low': { dx: 14, dy: 18, anchor: 'start' },
+  'GPT-6.1 Sol|max': { dx: -14, dy: -4, anchor: 'end' },
+  'GPT-6 Astra|max': { dx: -10, dy: -17, anchor: 'end', text: 'GPT-6 Astra · Claude Opus 5.5 max' },
+  'Claude Sonnet 5.5|max': { dx: 0, dy: -19, anchor: 'middle' },
 };
+// Draw recessive points first so the frontier sits on top.
+const points = [...benchmark.configs].sort((a, b) => Number(a.pareto) - Number(b.pareto));
 ---
 
 <figure class:list={['pbp-sc', klass]}>
   <div class="pbp-sc-plot">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="pbp-sc-title">
-      <title id="pbp-sc-title">Overall score against mean model cost per task for 21 configurations</title>
+      <title id="pbp-sc-title">Overall score against mean model cost per task for {benchmark.configs.length} configurations</title>
       <g class="pbp-sc-grid" aria-hidden="true">
-        {yTicks.map(t => <g><line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} /><text x={m.l - 12} y={y(t) + 4} text-anchor="end">{t}</text></g>)}
-        {xTicks.map(t => <g><line x1={x(t)} x2={x(t)} y1={m.t} y2={H - m.b} /><text x={x(t)} y={H - m.b + 22} text-anchor="middle">{money(t)}</text></g>)}
-        <text class="pbp-sc-axis" x={(m.l + W - m.r) / 2} y={H - 8} text-anchor="middle">Mean model cost per task (USD, log scale)</text>
-        <text class="pbp-sc-axis" transform={`translate(15 ${(m.t + H - m.b) / 2}) rotate(-90)`} text-anchor="middle">Overall score</text>
+        {yTicks.map(t => <g><line class:list={[t === 0 && 'is-axis']} x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} /><text x={m.l - 12} y={y(t) + 4} text-anchor="end">{t}</text></g>)}
+        {xTicks.map(t => <g><line x1={x(t)} x2={x(t)} y1={m.t} y2={y(0)} /><line class="is-tick" x1={x(t)} x2={x(t)} y1={y(0)} y2={y(0) + 6} /><text x={x(t)} y={y(0) + 24} text-anchor="middle">{money(t)}</text></g>)}
+        {xMinor.map(t => <line class="is-tick" x1={x(t).toFixed(1)} x2={x(t).toFixed(1)} y1={y(0)} y2={y(0) + 3.5} />)}
+        <line class="is-axis" x1={m.l} x2={m.l} y1={m.t} y2={y(0)} />
+        <text class="pbp-sc-axis" x={(m.l + W - m.r) / 2} y={H - 10} text-anchor="middle">Mean model cost per task (USD, log scale)</text>
+        <text class="pbp-sc-axis" transform={`translate(16 ${(m.t + H - m.b) / 2}) rotate(-90)`} text-anchor="middle">Overall score</text>
       </g>
-      <polyline class="pbp-sc-frontier" points={frontier.map(c => `${x(c.costUsd).toFixed(1)},${y(c.overall).toFixed(1)}`).join(' ')} />
-      {benchmark.configs.map(c => {
+      <path class="pbp-sc-area" d={area} aria-hidden="true" />
+      <path class="pbp-sc-frontier" d={step} aria-hidden="true" />
+      <g class="pbp-sc-legend" aria-hidden="true" transform={`translate(${m.l + 18} ${m.t + 14})`}>
+        <line x1="0" x2="26" y1="0" y2="0" class="pbp-sc-frontier" />
+        <text x="34" y="4.5">Pareto frontier</text>
+        <circle cx="13" cy="24" r="5.5" class="is-other" />
+        <text x="34" y="28.5">Other configurations</text>
+      </g>
+      <g class="pbp-sc-guide" aria-hidden="true">
+        <line data-guide="x" /><line data-guide="y" />
+      </g>
+      {points.map(c => {
         const key = `${c.model}|${c.effort}`;
         const label = labels[key];
         const tip = `${c.model} · ${c.effort}\nScore ${fmt(c.overall)} · ${cost(c.costUsd)} per task`;
+        const px = x(c.costUsd), py = y(c.overall);
         return (
-          <g class="pbp-sc-point" data-pareto={c.pareto ? '' : undefined} transform={`translate(${x(c.costUsd).toFixed(1)} ${y(c.overall).toFixed(1)})`} tabindex="0" aria-label={tip.replace('\n', '. ')} data-tip={tip}>
+          <g class="pbp-sc-point" data-pareto={c.pareto ? '' : undefined} data-x={px.toFixed(1)} data-y={py.toFixed(1)} transform={`translate(${px.toFixed(1)} ${py.toFixed(1)})`} tabindex="0" aria-label={tip.replace('\n', '. ')} data-tip={tip}>
             <title>{tip}</title>
             <circle r="9.5" />
             <image href={logo(c.vendor)} x="-6" y="-6" width="12" height="12" />
-            {label && <text x={label.dx} y={label.dy} text-anchor={label.anchor ?? 'start'}>{label.text ?? `${c.model} ${c.effort}`}</text>}
+            {label && <text class:list={[c === sonnetMax && 'is-lead']} x={label.dx} y={label.dy} text-anchor={label.anchor ?? 'start'}>{label.text ?? `${c.model} ${c.effort}`}</text>}
           </g>
         );
       })}
@@ -63,7 +89,7 @@ const labels: Record<string, { dx: number; dy: number; anchor?: string; text?: s
     <div class="pbp-sc-tip" hidden></div>
   </div>
   <figcaption class="pbp-sc-caption">
-    Violet: the {frontier.length} observed Pareto-optimal configurations. GPT-6.1 Sol (max) reaches {fmt(solMax.overall)} at {cost(solMax.costUsd)} per task;
-    Claude Sonnet 5.5 (max) tops the board at {cost(sonnetMax.costUsd)}.
+    GPT-6.1 Sol (max) reaches {fmt(solMax.overall)} at {cost(solMax.costUsd)} per task; the top score,
+    {' '}{fmt(sonnetMax.overall)} from Claude Sonnet 5.5 (max), costs {Math.round(sonnetMax.costUsd / solMax.costUsd)}× as much.
   </figcaption>
 </figure>
