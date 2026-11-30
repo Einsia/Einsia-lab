@@ -174,3 +174,11 @@ About 的外层已经是统一 1120px 容器，但内部仍有 `max-w-3xl mx-aut
 Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅读栏，并明确 About 是 768px 宽度与 80px 顶部间距的已确认例外；不再要求其标题与 Home / Research 左边缘一致。
 
 实际验收：两个组件与 `fad06bb6` 的文件差异为空；402 页生产构建与内置校验通过。About / Research 在 320/390/768/1024/1440px 的 10 个通用浏览器场景通过。另对 About 五档宽度测量居中与文章尺寸，左右留白相等、顶部内边距 80px；1440px 下恢复为 768px 宽、标题坐标 `(336, 149)`。390/1440px 截图已复核。结果位于 `.local/design-check/restore-about/`，构建日志 `.local/design-check/restore-about-build.log`；环境为本地生产预览、macOS Chrome，未验证线上部署和跨浏览器表现。
+
+## 新增 NeuroInsight-Bench 项目页（2026-11-29）
+
+新增 `/neuroinsight-bench/` 页面，结构参照 Visual Cipher Bench：项目开头（Research 面包屑、H1、摘要、署名、资源、4 个事实指标）→ Leaderboard → Overview → How it works → Key findings → The benchmark → Citation → License and access。数字取自论文，见 `src/data/neuroinsight-bench/results.ts`；作者、arXiv、GitHub、数据下载和 BibTeX 暂未公开，以带 TBD 标记的状态文字显示，不做成链接。Research 列表按其他 benchmark 的做法新增一条（`src/content/blog/neuroinsight-bench.md`），未公开的 Paper、GitHub 用 `pending`。
+
+Leaderboard 组件 `src/components/neuroinsight-bench/Leaderboard.astro` 在构建时渲染，不依赖 JS。1120px 及以上是每个模型一列的柱状图：柱高为 Score，坐标轴 0–50%，与论文结果图一致；柱色和厂商图标沿用论文配色。柱下一行是重大安全错误率，用小红条加数值表示，颜色取自 `--lab-danger`。1120px 以下 14 个官方模型名放不进并排的列（最宽的词 "DeepSeek" 在 12.8px 下约 62px，1024px 时每列只有 53px），所以改为按名次排列的行；768px 以下 Score 条另起一行，占满中间宽度。这是该组件自己的断点，属于局部例外。
+
+实际验收：`npm run build` 通过，生成 403 页，设计 token、WorkflowArena、Visual Cipher Bench 校验通过。在本地生产预览（`dist/`，macOS 内置浏览器）的 320/390/768/1024/1440px 下测量：无页面横向溢出，无元素超出视口，正文没有小于 12px 的文字，模型名不溢出，Score 数值不压到名字或安全列；H1 在 320px 折成 2 行，其余宽度 1 行。在 1024px 下检查了图片预览：点击概览图会打开共享 dialog，四周各留 20px，按 Esc 关闭后焦点回到原图。390/1440px 截图已人工复核。未运行依赖 Playwright 的四个专项脚本（仓库依赖里没有 Playwright），也未验证线上部署、跨浏览器表现和浏览器原生 200% 缩放。

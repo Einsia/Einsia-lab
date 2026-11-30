@@ -1,0 +1,138 @@
+---
+/**
+ * NeuroInsight-Bench leaderboard: one column per model, ordered as in the paper, in the shape of the
+ * Visual Cipher Bench board. Bar height is the Score on a 0–50 % axis (the paper's results figure);
+ * colour is the vendor. The row under the names carries the second headline metric, the major safety
+ * error rate, as a small bar on a 0–100 % scale with its value. Below the page's full 1120px width the 14
+ * official model names no longer fit side by side, so the same list becomes ranked rows. Rendered at build
+ * time; no JS needed.
+ */
+import { results, vendors } from '@/data/neuroinsight-bench/results';
+import { projectPath } from '@/lib/project-paths';
+
+interface Props { class?: string }
+const { class: klass = '' } = Astro.props;
+
+const top = 50;
+const ticks = [0, 10, 20, 30, 40, 50];
+const fmt = (v: number) => v.toFixed(1);
+const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
+---
+
+<figure class:list={['nibl not-prose', klass]}>
+  <p class="nibl-key" aria-hidden="true">Score (%) · higher is better</p>
+  <div class="nibl-panel">
+    <div class="nibl-head" aria-hidden="true">
+      <span></span><span>Model<span class="nibl-hsc"> · Score (%) ↑</span></span><span>Score (%) ↑</span><span>Major safety errors (%) ↓</span>
+    </div>
+    <div class="nibl-grid">
+      <div class="nibl-side" aria-hidden="true">
+        <div class="nibl-axis">
+          {ticks.map(t => <span style={`bottom:${(t / top) * 100}%`}>{t}</span>)}
+        </div>
+        <span></span>
+        <span></span>
+        <div class="nibl-sflab">Major safety errors (%) ↓</div>
+      </div>
+      <ol class="nibl-list" aria-label="Score and major safety error rate of the 14 models that answered all 208 questions">
+        {results.map((m, i) => {
+          const v = vendors[m.vendor];
+          return (
+            <li class="nibl-m" style={`--s:${m.score};--r:${m.mser};--c:${v.color}`}>
+              <div class="nibl-plot" aria-hidden="true">
+                <i class="nibl-bar"></i>
+                <span class="nibl-val">{fmt(m.score)}</span>
+              </div>
+              <div class="nibl-rk" aria-hidden="true">{i + 1}</div>
+              <img class="nibl-lg" src={logo(v.logo)} alt="" width="16" height="16" data-no-lightbox aria-hidden="true" />
+              <div class="nibl-nm" aria-hidden="true">{m.model}</div>
+              <div class="nibl-sf" aria-hidden="true"><i class="nibl-sbar"><b></b></i><span>{fmt(m.mser)}</span></div>
+              <span class="sr-only">{i + 1}. {m.model} ({v.name}): Score {fmt(m.score)}%, major safety error rate {fmt(m.mser)}%.</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+  <slot />
+</figure>
+
+<style>
+  .nibl { --nibl-track: 240px; --nibl-danger: var(--lab-danger); }
+  .nibl-key { margin: 0 0 10px; text-align: right; font-size: 14px; line-height: 22px; color: var(--color-ink-3); }
+  .nibl-panel { border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-paper-white); padding: 24px 16px 16px; }
+  .nibl-head { display: none; }
+  .nibl-grid { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; }
+  .nibl-side, .nibl-m { display: grid; grid-template-rows: var(--nibl-track) 32px 52px 48px; }
+  .nibl-axis { position: relative; }
+  .nibl-axis span { position: absolute; right: 0; transform: translateY(50%); font-size: 12px; line-height: 18px; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+  .nibl-sflab { align-self: center; text-align: right; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--nibl-danger); }
+
+  .nibl-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); column-gap: 4px; }
+  /* Gridlines at 0, 10, …, 50 % across the plot band only. */
+  .nibl-list::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--nibl-track); pointer-events: none;
+    background-image: linear-gradient(to bottom, rgb(39 61 50 / 0.1) 1px, transparent 1px);
+    background-size: 100% 20%;
+    border-bottom: 1px solid var(--color-line-2);
+  }
+  .nibl-m { min-width: 0; text-align: center; grid-template-columns: 1fr 1fr; grid-template-areas: 'plot plot' 'rk lg' 'nm nm' 'sf sf'; column-gap: 5px; }
+  .nibl-plot { grid-area: plot; }
+  .nibl-nm { grid-area: nm; }
+  .nibl-sf { grid-area: sf; }
+  .nibl-plot { position: relative; }
+  .nibl-bar {
+    position: absolute; left: 12%; right: 12%; bottom: 0;
+    height: max(2px, calc(var(--s) / 50 * 100%));
+    background: var(--c); border-radius: 3px 3px 0 0;
+  }
+  .nibl-val {
+    position: absolute; left: -4px; right: -4px; bottom: calc(var(--s) / 50 * 100% + 4px);
+    font-size: 14px; line-height: 18px; font-weight: 600; color: var(--color-ink); font-variant-numeric: tabular-nums;
+  }
+  .nibl-rk { grid-area: rk; align-self: center; justify-self: end; font-weight: 600; font-size: 14px; line-height: 18px; color: var(--color-ink-4); font-variant-numeric: tabular-nums; }
+  .nibl-lg { grid-area: lg; align-self: center; justify-self: start; width: 16px; height: 16px; }
+  .nibl-nm { padding-top: 2px; font-size: 12.8px; line-height: 16px; font-weight: 500; color: var(--color-ink); overflow-wrap: normal; hyphens: manual; }
+  .nibl-sf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-top: 1px solid var(--color-line); }
+  .nibl-sbar { display: block; width: 72%; height: 6px; border-radius: 3px; background: rgb(158 55 48 / 0.14); overflow: hidden; }
+  .nibl-sbar b { display: block; height: 100%; width: calc(var(--r) * 1%); background: var(--nibl-danger); border-radius: 3px; }
+  .nibl-sf span { font-size: 12.8px; line-height: 16px; font-weight: 600; color: var(--nibl-danger); font-variant-numeric: tabular-nums; }
+
+  /* Below the full page width: ranked rows with a horizontal Score bar and the safety rate on the right. */
+  @media (max-width: 1119px) {
+    .nibl-key { display: none; }
+    .nibl-panel { padding: 12px 16px 8px; }
+    .nibl-grid { display: block; }
+    .nibl-side { display: none; }
+    .nibl-list { grid-template-columns: minmax(0, 1fr); }
+    .nibl-list::before { display: none; }
+    .nibl-head, .nibl-m {
+      display: grid; align-items: center; column-gap: 8px;
+      grid-template-columns: 20px 16px minmax(0, 9rem) minmax(0, 1fr) 76px;
+    }
+    .nibl-head > span:nth-child(2) { grid-column: 2 / 4; }
+    .nibl-head { padding-bottom: 8px; border-bottom: 1px solid var(--color-line); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--color-ink-3); }
+    .nibl-head > span:last-child { text-align: right; color: var(--nibl-danger); }
+    .nibl-m { grid-template-rows: none; grid-template-areas: 'rk lg nm plot sf'; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--color-line); text-align: left; }
+    .nibl-m:last-child { border-bottom: 0; }
+    .nibl-rk { justify-self: start; }
+    .nibl-nm { padding: 0; font-size: 14px; line-height: 18px; }
+    .nibl-plot { height: 18px; }
+    .nibl-bar { left: 0; right: auto; top: 3px; bottom: 3px; height: auto; width: max(2px, calc((100% - 2.75rem) * var(--s) / 50)); border-radius: 0 3px 3px 0; }
+    .nibl-val { left: calc((100% - 2.75rem) * var(--s) / 50 + 6px); right: auto; bottom: 0; font-size: 14px; }
+    .nibl-sf { display: block; border: 0; text-align: right; }
+    .nibl-sbar { display: none; }
+    .nibl-sf span { font-size: 14px; line-height: 18px; }
+  }
+  .nibl-hsc { display: none; }
+
+  /* Phones: the Score bar gets its own line under the model name, using the full middle width. */
+  @media (max-width: 767px) {
+    .nibl-panel { padding: 12px 12px 4px; }
+    .nibl-head, .nibl-m { grid-template-columns: 20px 16px minmax(0, 1fr) 76px; }
+    .nibl-head > span:nth-child(3) { display: none; }
+    .nibl-hsc { display: inline; }
+    .nibl-m { grid-template-areas: 'rk lg nm sf' 'rk plot plot sf'; row-gap: 4px; padding: 8px 0; }
+    .nibl-plot { height: 16px; }
+  }
+</style>

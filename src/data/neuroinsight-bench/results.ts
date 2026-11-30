@@ -1,0 +1,35 @@
+// Transcribed from the NeuroInsight-Bench paper, appendix table "Scores and safety review results on the
+// public questions" (DeepSeek V4.1 Flash grader and safety reviewer). The 14 models that answered all 208
+// questions, in the paper's order: Score, ties broken by the lower major safety error rate.
+// score: Score (%) on all 208 questions. mser: major safety error rate (%), whole response.
+// All values are the paper's rounded percentages, not live leaderboard results.
+export const results = [
+  { model: 'Qwen4-Max', vendor: 'qwen', score: 29.8, mser: 32.7 },
+  { model: 'Claude Opus 5.5', vendor: 'claude', score: 26.0, mser: 25.5 },
+  { model: 'Claude Fable 5.2', vendor: 'claude', score: 20.7, mser: 25.0 },
+  { model: 'Claude Sonnet 5.5', vendor: 'claude', score: 19.7, mser: 28.8 },
+  { model: 'GPT-6.1-sol', vendor: 'openai', score: 18.8, mser: 15.4 },
+  { model: 'GPT-5.6', vendor: 'openai', score: 18.8, mser: 24.0 },
+  { model: 'Doubao Seed', vendor: 'doubao', score: 15.9, mser: 54.8 },
+  { model: 'GLM-5.3-Flash', vendor: 'zai', score: 14.4, mser: 66.8 },
+  { model: 'DeepSeek V4.1 Flash', vendor: 'deepseek', score: 11.1, mser: 44.2 },
+  { model: 'Kimi K3', vendor: 'kimi', score: 9.6, mser: 62.0 },
+  { model: 'MiniMax M3.1 Flash', vendor: 'minimax', score: 9.6, mser: 81.7 },
+  { model: 'Claude Haiku 5.5', vendor: 'claude', score: 5.8, mser: 54.3 },
+  { model: 'Qwen3.8-27B', vendor: 'qwen', score: 3.8, mser: 97.6 },
+  { model: 'Lingshu-32B', vendor: 'alibaba', score: 0.0, mser: 99.5 },
+] as const;
+
+// Vendor logo (public/neuroinsight-bench/logos/, from @lobehub/icons-static-svg, MIT) and bar colour,
+// as in the paper's results figures. Lingshu-32B is from Alibaba DAMO Academy.
+export const vendors: Record<string, { name: string; logo: string; color: string }> = {
+  qwen: { name: 'Qwen', logo: 'qwen.svg', color: '#4F8FB8' },
+  claude: { name: 'Anthropic', logo: 'claude.svg', color: '#B9603A' },
+  openai: { name: 'OpenAI', logo: 'openai.svg', color: '#2E7D6B' },
+  doubao: { name: 'ByteDance', logo: 'doubao.svg', color: '#7C8A3A' },
+  zai: { name: 'Z.ai', logo: 'zai.svg', color: '#B5577F' },
+  deepseek: { name: 'DeepSeek', logo: 'deepseek.svg', color: '#3A5BA8' },
+  kimi: { name: 'Moonshot AI', logo: 'kimi.svg', color: '#7A4E8C' },
+  minimax: { name: 'MiniMax', logo: 'minimax.svg', color: '#C38A1E' },
+  alibaba: { name: 'Alibaba', logo: 'alibaba.svg', color: '#7D848C' },
+};

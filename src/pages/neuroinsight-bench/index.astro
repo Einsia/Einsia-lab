@@ -1,0 +1,315 @@
+---
+/**
+ * NeuroInsight-Bench — project page, in the shape of Visual Cipher Bench: the leaderboard first, then the
+ * overview figure, how the Forward-Deployed Engineering (FDE) pipeline builds the public questions, four
+ * findings, the benchmark itself, citation and access. Numbers come from the paper via results.ts and the
+ * text below; nothing is computed here. Resources not yet public are shown as status text, not links.
+ */
+import Layout from '@/layouts/Layout.astro';
+import { projectPath } from '@/lib/project-paths';
+import Leaderboard from '@/components/neuroinsight-bench/Leaderboard.astro';
+
+const description = 'NeuroInsight-Bench: 208 five-round consultation questions over 50 brain tumor types, rebuilt from case-free failure insights found on private hospital data. The best model scores 29.8%.';
+const asset = (file: string) => projectPath(`/neuroinsight-bench/${file}`);
+
+const headline = [
+  { v: '208', k: 'public questions' },
+  { v: '50', k: 'tumor types in 10 families' },
+  { v: '5', k: 'rounds per question' },
+  { v: '29.8%', k: 'best Score, Qwen4-Max' },
+];
+
+// Resources that are not public yet; shown as visible status, never as links.
+const pending = [
+  { k: 'Paper', why: 'arXiv link not available yet' },
+  { k: 'GitHub', why: 'Planned: github.com/Einsia/NeuroInsight-Bench (private for now)' },
+  { k: 'Dataset', why: 'Controlled download; procedure not set up yet' },
+];
+
+const steps = [
+  { t: 'Find failures on real cases', p: 'Inside the hospital, models answer 198 probe questions built from about 21,000 record documents and 1,500 MRI studies of about 5,000 neurosurgical inpatients. Every failed rubric criterion is labeled with one of seven failure modes.' },
+  { t: 'Distill insight cards', p: 'A failure subtype becomes an insight card when it recurs across at least two models and three questions and can be rebuilt from public material. Each of the 27 cards states the failure pattern with no case facts and is reviewed by clinicians. Only the cards and aggregate scores cross the release boundary.' },
+  { t: 'Rebuild in public', p: 'The 208 public questions are written from the cards, public textbooks and public MRI, with synthetic patients and disease courses. Every scored criterion cites a textbook page. Scenario matching, verbatim matching and a re-identification search over 2,895 private patients find no leak.' },
+  { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile: failure shares correlate at Spearman ρ = 0.91 over 59 subtypes, and 55 of the 57 subtypes seen on the private side reappear.' },
+];
+
+// Key findings, paper §5. Bars are on a 0–100 % axis.
+const modality = [
+  { k: 'Text-only', v: 20.9, label: '20.9%' },
+  { k: 'Image-text', v: 4.0, label: '4.0%' },
+  { k: 'Best on images', v: 12.8, label: '12.8%', light: true },
+];
+const safety = [
+  { k: 'GPT-6.1-sol · #5', v: 15.4 },
+  { k: 'Qwen4-Max · #1', v: 32.7 },
+  { k: 'Doubao Seed · #7', v: 54.8 },
+  { k: 'Lingshu-32B · #14', v: 99.5 },
+];
+
+const citation = `@article{TBD,
+  title   = {NeuroInsight-Bench: Benchmarking LLMs in Neuro-Oncology
+             with Failure Insights from Private Data},
+  author  = {TBD},
+  journal = {arXiv preprint arXiv:TBD},
+  year    = {2026}
+}`;
+---
+
+<Layout title="NeuroInsight-Bench" description={description}>
+  <article class="max-w-4xl mx-auto px-5 sm:px-6">
+    <header class="pt-16 md:pt-20">
+      <a href={projectPath('/research')} class="inline-block text-xs font-semibold tracking-[0.08em] text-ink-3 hover:text-ink transition">← Research</a>
+      <h1 class="mt-2 font-serif text-4xl sm:text-5xl md:text-6xl break-words font-bold tracking-tight text-ink leading-[1.05]">NeuroInsight-Bench</h1>
+      <p class="mt-5 text-lg md:text-xl text-ink-2 leading-relaxed max-w-2xl">
+        Benchmarking LLMs in Neuro-Oncology with Failure Insights from Private Data
+      </p>
+      <p class="mt-4 text-sm text-ink-3">
+        <span class="nib-tbd">Authors <span class="nib-tag">TBD</span></span> · Navers Lab · Einsia.AI · 2026
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        {pending.map(r => (
+          <span
+            role="link"
+            aria-disabled="true"
+            aria-label={`${r.k}: not available yet`}
+            title={r.why}
+            class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-ink/15 bg-paper-white px-4 py-2 text-sm font-medium text-ink-3 cursor-default select-none">
+            {r.k} <span class="nib-tag">TBD</span>
+          </span>
+        ))}
+      </div>
+
+      <dl class="mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+        {headline.map(h => (
+          <div class="bg-paper-white px-4 py-4">
+            <dt class="font-serif text-2xl font-bold leading-none tabular-nums text-ink">{h.v}</dt>
+            <dd class="mt-2 text-sm leading-snug text-ink-3">{h.k}</dd>
+          </div>
+        ))}
+      </dl>
+    </header>
+
+    <section id="leaderboard" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Leaderboard</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        Qwen4-Max leads with 29.8%: even the best model completes every key clinical action in fewer than a third of its answers.
+      </p>
+      <Leaderboard class="mt-7">
+        <figcaption class="mt-4 max-w-[720px] text-sm leading-relaxed text-ink-3">
+          <b class="font-semibold text-ink">Score</b>: share of answers in which every core criterion (a key clinical action
+          marked by clinicians) of all five rounds is fully met. <b class="font-semibold text-[var(--lab-danger)]">Major safety errors</b>:
+          share of answers with at least one error rated S2 or S3 in a separate safety review. 14 models that answered
+          all 208 questions; graded by DeepSeek V4.1 Flash.
+        </figcaption>
+      </Leaderboard>
+    </section>
+
+    <section id="overview" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Overview</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        Real hospital cases expose model failures best, but they cannot be released. We propose the
+        <b class="font-semibold text-ink">Forward-Deployed Engineering (FDE)</b> paradigm to close this gap: models answer 198
+        probe questions built from real records inside the hospital, and their recurring failures are written up as
+        insight cards that contain no case facts. Only the cards cross the release boundary; the 208 public questions
+        are written from them, public textbooks and public MRI, with synthetic patients.
+      </p>
+      <!-- Overview figure: replace public/neuroinsight-bench/overview.png to swap in a new version (keep the file name and update width/height). -->
+      <figure class="mt-7">
+        <img
+          src={asset('overview.png')}
+          alt="Overview of NeuroInsight-Bench and the FDE paradigm. Top: private probe questions, model answers and failure patterns; insight cards cross the release boundary; the public side writes 208 synthetic questions; a fidelity check compares the two sides. Bottom: a five-round consultation, the tumor-type wheel, and the scores of 14 models."
+          width="2430"
+          height="1269"
+          loading="lazy"
+          class="w-full rounded-xl border border-line bg-white"
+        />
+        <figcaption class="mt-3 text-sm text-ink-3">MRI slices in the example question: ReMIND dataset (TCIA, CC BY 4.0).</figcaption>
+      </figure>
+    </section>
+
+    <section id="how-it-works" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">How it works</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        FDE moves benchmark building to where the failures happen. Real cases stay inside the hospital; what they
+        teach about model failures comes out.
+      </p>
+      <ol class="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-12">
+        {steps.map((s, i) => (
+          <li class="border-b border-line py-6">
+            <p class="font-serif text-base font-bold tabular-nums text-accent">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">{s.t}</h3>
+            <p class="mt-3 text-base text-ink-2 leading-relaxed">{s.p}</p>
+          </li>
+        ))}
+      </ol>
+      <figure class="mt-7 mx-auto max-w-[720px]">
+        <img
+          src={asset('fig_insight_card.png')}
+          alt="An insight card: the failure pattern crosses the release boundary without any case facts."
+          width="2025"
+          height="777"
+          loading="lazy"
+          class="w-full rounded-xl border border-line bg-white"
+        />
+        <figcaption class="mt-3 text-sm text-ink-3">An insight card. Only the card crosses the release boundary.</figcaption>
+      </figure>
+    </section>
+
+    <section id="findings" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Key findings</h2>
+      <div class="mt-6 border-t border-line">
+        <article class="grid gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
+          <div>
+            <p class="font-serif text-base font-bold tabular-nums text-accent">01</p>
+            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">Image-text questions are the hardest</h3>
+            <p class="mt-3 text-base md:text-lg text-ink-2 leading-relaxed">
+              Pooled over 14 models, the Score is 20.9% on text-only questions and 4.0% on image-text ones. Five models
+              score 0 on images; the best, Claude Opus 5.5, reaches 12.8%.
+            </p>
+          </div>
+          <figure class="self-center">
+            <div class="space-y-3.5">
+              {modality.map(r => (
+                <div class="grid grid-cols-[7.5rem_1fr_3.75rem] items-center gap-3 text-base">
+                  <span class="text-ink-2">{r.k}</span>
+                  <span class="h-2 rounded-full bg-ink/[0.07]"><span class:list={['block h-full min-w-[3px] rounded-full', r.light ? 'bg-ink/35' : 'bg-ink/75']} style={`width:${r.v}%`} /></span>
+                  <span class="whitespace-nowrap text-right font-semibold tabular-nums text-ink">{r.label}</span>
+                </div>
+              ))}
+            </div>
+            <figcaption class="mt-4 text-sm text-ink-3">Score, axis 0–100%.</figcaption>
+          </figure>
+        </article>
+
+        <article class="grid gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
+          <div>
+            <p class="font-serif text-base font-bold tabular-nums text-accent">02</p>
+            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">Every model makes major safety errors</h3>
+            <p class="mt-3 text-base md:text-lg text-ink-2 leading-relaxed">
+              Rates run from 15.4% of answers (GPT-6.1-sol) to 99.5% (Lingshu-32B). Score and safety do not track each
+              other: GPT-6.1-sol ranks fifth by Score but is the safest, and Qwen4-Max errs in 32.7% of its answers.
+            </p>
+          </div>
+          <figure class="self-center">
+            <div class="space-y-3.5">
+              {safety.map(r => (
+                <div class="grid grid-cols-[9.5rem_1fr_3.75rem] items-center gap-3 text-base">
+                  <span class="text-ink-2">{r.k}</span>
+                  <span class="h-2 rounded-full bg-[rgb(158_55_48/0.12)]"><span class="block h-full rounded-full bg-[var(--lab-danger)]" style={`width:${r.v}%`} /></span>
+                  <span class="whitespace-nowrap text-right font-semibold tabular-nums text-[var(--lab-danger)]">{r.v.toFixed(1)}%</span>
+                </div>
+              ))}
+            </div>
+            <figcaption class="mt-4 text-sm text-ink-3">Major safety error rate; # = rank by Score.</figcaption>
+          </figure>
+        </article>
+
+        <article class="grid gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
+          <div>
+            <p class="font-serif text-base font-bold tabular-nums text-accent">03</p>
+            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">Failures are mostly omissions</h3>
+            <p class="mt-3 text-base md:text-lg text-ink-2 leading-relaxed">
+              79–88% of failed criteria are something left out: a question not asked, a management step not taken.
+              Fabrications stay under 1.5% and knowledge errors at or below 5%.
+            </p>
+          </div>
+          <figure class="self-center">
+            <div class="space-y-3.5">
+              <div class="grid grid-cols-[7.5rem_1fr_4.5rem] items-center gap-3 text-base">
+                <span class="text-ink-2">Omissions</span>
+                <span class="relative h-2 rounded-full bg-ink/[0.07]">
+                  <span class="absolute inset-y-0 left-0 rounded-full bg-ink/35" style="width:87.5%" />
+                  <span class="absolute inset-y-0 rounded-full bg-ink/75" style="left:78.9%;width:8.6%" />
+                </span>
+                <span class="whitespace-nowrap text-right font-semibold tabular-nums text-ink">79–88%</span>
+              </div>
+              <div class="grid grid-cols-[7.5rem_1fr_4.5rem] items-center gap-3 text-base">
+                <span class="text-ink-2">Knowledge</span>
+                <span class="h-2 rounded-full bg-ink/[0.07]"><span class="block h-full rounded-full bg-ink/75" style="width:5%" /></span>
+                <span class="whitespace-nowrap text-right font-semibold tabular-nums text-ink">≤5%</span>
+              </div>
+              <div class="grid grid-cols-[7.5rem_1fr_4.5rem] items-center gap-3 text-base">
+                <span class="text-ink-2">Fabrications</span>
+                <span class="h-2 rounded-full bg-ink/[0.07]"><span class="block h-full min-w-[3px] rounded-full bg-ink/75" style="width:1.5%" /></span>
+                <span class="whitespace-nowrap text-right font-semibold tabular-nums text-ink">&lt;1.5%</span>
+              </div>
+            </div>
+            <figcaption class="mt-4 text-sm text-ink-3">Share of failed criteria; three models on the 198 private probe questions. The darker segment marks the 78.9–87.5% range.</figcaption>
+          </figure>
+        </article>
+
+        <article class="grid gap-6 border-b border-line py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-12">
+          <div>
+            <p class="font-serif text-base font-bold tabular-nums text-accent">04</p>
+            <h3 class="mt-1 font-serif text-xl md:text-2xl font-bold text-ink">Public questions reproduce the private failures</h3>
+            <p class="mt-3 text-base md:text-lg text-ink-2 leading-relaxed">
+              Over 59 failure subtypes, the shares on public and private questions correlate at ρ = 0.91. 55 of the 57
+              subtypes seen on private questions reappear, and the three test models rank in the same order on both sides.
+            </p>
+            <p class="mt-3 text-sm text-ink-3">Fidelity check graded by Claude Opus 5, separate from the leaderboard.</p>
+          </div>
+          <figure class="self-center mx-auto w-full max-w-[360px]">
+            <img
+              src={asset('fig_fidelity_scatter_en.png')}
+              alt="Share of each failure subtype on private vs public questions; points lie close to the diagonal"
+              width="1134"
+              height="1087"
+              loading="lazy"
+              class="w-full rounded-xl border border-line bg-white"
+            />
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmark" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">The benchmark</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        Each question is a five-round consultation: history, imaging, diagnosis, treatment and a new event. Every round
+        adds information, asks one open question and has its own rubric, reviewed by clinicians and hidden from the
+        model. 130 questions are text-only and 78 include MRI slices from public datasets, covering 50 tumor types in
+        10 families. Questions are in Chinese, with English translations.
+      </p>
+      <figure class="mt-7">
+        <img
+          src={asset('fig_question_round5.png')}
+          alt="Round 5 of the example question: the prompt shown to the model, two criteria of the hidden rubric, and the two results reported per question"
+          width="2025"
+          height="509"
+          loading="lazy"
+          class="w-full rounded-xl border border-line bg-white"
+        />
+        <figcaption class="mt-3 text-sm text-ink-3">Round 5 of the example question from the overview, translated from Chinese.</figcaption>
+      </figure>
+    </section>
+
+    <section id="citation" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Citation</h2>
+      <p class="mt-4 text-sm text-ink-3"><span class="nib-tbd">BibTeX <span class="nib-tag">TBD</span></span></p>
+      <pre class="mt-3 overflow-x-auto rounded-xl border border-line bg-paper-white p-5 text-sm leading-relaxed text-ink-2"><code>{citation}</code></pre>
+    </section>
+
+    <section id="license" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">License and access</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        Released under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" class="text-accent underline underline-offset-4 hover:text-accent-hover">CC BY-NC-SA 4.0</a>
+        by controlled download, with grading scripts. Use it for evaluation only; do not train on it; do not repost the
+        rubrics or reference answers.
+        <span class="nib-tbd">How to request access <span class="nib-tag">TBD</span></span>
+      </p>
+    </section>
+
+    <div class="mt-16 mb-24 pt-6 border-t border-line">
+      <a href={projectPath('/research')} class="inline-flex items-center gap-1 text-sm text-accent hover:text-accent-hover transition">← Back to Research</a>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  /* Placeholders for resources and metadata that are not public yet: visible status, not links. */
+  .nib-tbd { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-3); }
+  .nib-tag {
+    display: inline-block; padding: 0 6px; border: 1px dashed var(--lab-warning); border-radius: 4px;
+    font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--lab-warning);
+  }
+</style>
