@@ -20,16 +20,17 @@ export const results = [
   { model: 'Lingshu-32B', vendor: 'alibaba', score: 0.0, mser: 99.5 },
 ] as const;
 
-// Vendor logo (public/neuroinsight-bench/logos/, from @lobehub/icons-static-svg, MIT) and bar colour,
+// Vendor logo (public/neuroinsight-bench/logos/: each vendor's official mark as used in the paper figures; Doubao keeps
+// the icon of the paper's main results figure) and bar colour,
 // as in the paper's results figures. Lingshu-32B is from Alibaba DAMO Academy.
 export const vendors: Record<string, { name: string; logo: string; color: string }> = {
-  qwen: { name: 'Qwen', logo: 'qwen.svg', color: '#4F8FB8' },
-  claude: { name: 'Anthropic', logo: 'claude.svg', color: '#B9603A' },
-  openai: { name: 'OpenAI', logo: 'openai.svg', color: '#2E7D6B' },
-  doubao: { name: 'ByteDance', logo: 'doubao.svg', color: '#7C8A3A' },
-  zai: { name: 'Z.ai', logo: 'zai.svg', color: '#B5577F' },
-  deepseek: { name: 'DeepSeek', logo: 'deepseek.svg', color: '#3A5BA8' },
-  kimi: { name: 'Moonshot AI', logo: 'kimi.svg', color: '#7A4E8C' },
-  minimax: { name: 'MiniMax', logo: 'minimax.svg', color: '#C38A1E' },
-  alibaba: { name: 'Alibaba', logo: 'alibaba.svg', color: '#7D848C' },
+  qwen: { name: 'Qwen', logo: 'qwen.png', color: '#4F8FB8' },
+  claude: { name: 'Anthropic', logo: 'claude.png', color: '#B9603A' },
+  openai: { name: 'OpenAI', logo: 'openai.png', color: '#2E7D6B' },
+  doubao: { name: 'ByteDance', logo: 'doubao.png', color: '#7C8A3A' },
+  zai: { name: 'Z.ai', logo: 'zai.png', color: '#B5577F' },
+  deepseek: { name: 'DeepSeek', logo: 'deepseek.png', color: '#3A5BA8' },
+  kimi: { name: 'Moonshot AI', logo: 'kimi.png', color: '#7A4E8C' },
+  minimax: { name: 'MiniMax', logo: 'minimax.png', color: '#C38A1E' },
+  alibaba: { name: 'Alibaba', logo: 'alibaba.png', color: '#7D848C' },
 };
