@@ -4,19 +4,19 @@
 // score: Score (%) on all 208 questions. mser: major safety error rate (%), whole response.
 // All values are the paper's rounded percentages, not live leaderboard results.
 export const results = [
-  { model: 'Qwen4-Max', vendor: 'qwen', score: 29.8, mser: 32.7 },
-  { model: 'Claude Opus 5.5', vendor: 'claude', score: 26.0, mser: 25.5 },
-  { model: 'Claude Fable 5.2', vendor: 'claude', score: 20.7, mser: 25.0 },
-  { model: 'Claude Sonnet 5.5', vendor: 'claude', score: 19.7, mser: 28.8 },
-  { model: 'GPT-6.1-sol', vendor: 'openai', score: 18.8, mser: 15.4 },
-  { model: 'GPT-5.6', vendor: 'openai', score: 18.8, mser: 24.0 },
-  { model: 'Doubao Seed', vendor: 'doubao', score: 15.9, mser: 54.8 },
-  { model: 'GLM-5.3-Flash', vendor: 'zai', score: 14.4, mser: 66.8 },
-  { model: 'DeepSeek V4.1 Flash', vendor: 'deepseek', score: 11.1, mser: 44.2 },
-  { model: 'Kimi K3', vendor: 'kimi', score: 9.6, mser: 62.0 },
-  { model: 'MiniMax M3.1 Flash', vendor: 'minimax', score: 9.6, mser: 81.7 },
+  { model: 'Qwen4-Max', vendor: 'qwen', score: 28.8, mser: 32.7 },
+  { model: 'Claude Opus 5.5', vendor: 'claude', score: 26.4, mser: 25.5 },
+  { model: 'Claude Fable 5.2', vendor: 'claude', score: 21.2, mser: 25.0 },
+  { model: 'GPT-5.6', vendor: 'openai', score: 19.2, mser: 24.0 },
+  { model: 'Claude Sonnet 5.5', vendor: 'claude', score: 17.3, mser: 28.8 },
+  { model: 'GPT-6.1-sol', vendor: 'openai', score: 16.3, mser: 15.4 },
+  { model: 'Doubao Seed', vendor: 'doubao', score: 13.9, mser: 54.8 },
+  { model: 'DeepSeek V4.1 Flash', vendor: 'deepseek', score: 11.5, mser: 44.2 },
+  { model: 'GLM-5.3-Flash', vendor: 'zai', score: 11.1, mser: 66.8 },
+  { model: 'Kimi K3', vendor: 'kimi', score: 10.6, mser: 62.0 },
+  { model: 'MiniMax M3.1 Flash', vendor: 'minimax', score: 6.7, mser: 81.7 },
   { model: 'Claude Haiku 5.5', vendor: 'claude', score: 5.8, mser: 54.3 },
-  { model: 'Qwen3.8-27B', vendor: 'qwen', score: 3.8, mser: 97.6 },
+  { model: 'Qwen3.8-27B', vendor: 'qwen', score: 1.9, mser: 97.6 },
   { model: 'Lingshu-32B', vendor: 'alibaba', score: 0.0, mser: 99.5 },
 ] as const;
 

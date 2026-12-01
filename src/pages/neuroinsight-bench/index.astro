@@ -9,14 +9,14 @@ import Layout from '@/layouts/Layout.astro';
 import { projectPath } from '@/lib/project-paths';
 import Leaderboard from '@/components/neuroinsight-bench/Leaderboard.astro';
 
-const description = 'NeuroInsight-Bench: 208 five-round consultation questions over 50 brain tumor types, rebuilt from case-free failure insights found on private hospital data. The best model scores 29.8%.';
+const description = 'NeuroInsight-Bench: 208 five-round consultation questions over 50 brain tumor types, rebuilt from case-free failure insights found on private hospital data. The best model scores 28.8%.';
 const asset = (file: string) => projectPath(`/neuroinsight-bench/${file}`);
 
 const headline = [
   { v: '208', k: 'public questions' },
   { v: '50', k: 'tumor types in 10 families' },
   { v: '5', k: 'rounds per question' },
-  { v: '29.8%', k: 'best Score, Qwen4-Max' },
+  { v: '28.8%', k: 'best Score, Qwen4-Max' },
 ];
 
 // Resources that are not public yet; shown as visible status, never as links.
@@ -27,7 +27,7 @@ const pending = [
 const datasetUrl = 'https://huggingface.co/datasets/Einsia/NeuroInsight-Bench';
 
 const steps = [
-  { t: 'Find failures', p: 'Inside the hospital, models answer 198 probe questions built from real records, and every miss is labeled by failure mode.' },
+  { t: 'Find failures', p: 'Models answer 198 probe questions built from de-identified real records, and every miss is labeled by failure mode.' },
   { t: 'Distill insights', p: 'Recurring failures become 27 insight cards with no case facts. Only the cards cross the release boundary.' },
   { t: 'Rebuild in public', p: '208 new questions are written from the cards, public textbooks and public MRI, with synthetic patients.' },
   { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile (Spearman ρ = 0.91).' },
@@ -35,7 +35,7 @@ const steps = [
 
 // Key findings, paper §5: one headline number, a title and one sentence each.
 const findings = [
-  { v: '4.0%', t: 'Image-text questions are the hardest', p: 'Pooled Score on image-text questions, against 20.9% on text-only ones. The best model on images reaches 12.8%.' },
+  { v: '4.3%', t: 'Image-text questions are the hardest', p: 'Pooled Score on image-text questions, against 19.2% on text-only ones. The best model on images reaches 12.8%.' },
   { v: '15.4–99.5%', t: 'Every model makes critical safety errors', p: 'Share of answers with a critical safety error, by model. A higher Score does not mean safer answers.', danger: true },
   { v: '79–88%', t: 'Failures are mostly omissions', p: 'Most failed criteria are a question not asked or a step not taken. Fabrications stay under 1.5%.' },
   { v: 'ρ = 0.91', t: 'Public questions reproduce the private failures', p: 'Failure-subtype shares match across public and private questions; 55 of 57 private subtypes reappear.' },
@@ -94,7 +94,7 @@ const citation = `@article{TBD,
     <section id="leaderboard" class="mt-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-ink">Leaderboard</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        Qwen4-Max leads with 29.8%: even the best model completes every key clinical action in fewer than a third of its answers.
+        Qwen4-Max leads with 28.8%: even the best model completes every key clinical action in fewer than three in ten of its answers.
       </p>
       <Leaderboard class="mt-7">
         <figcaption class="nib-caption">
@@ -107,9 +107,10 @@ const citation = `@article{TBD,
       <h2 class="font-serif text-3xl font-bold text-ink">Overview</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
         Real hospital cases expose model failures best, but they cannot be released. We propose the
-        <b class="font-semibold text-ink">Forward-Deployed Engineering (FDE)</b> paradigm to bridge this gap: models answer 198
-        probe questions built from real records inside the hospital, and their recurring failures are written up as
-        insight cards that contain no case facts. Only the cards cross the release boundary; the 208 public questions
+        <b class="font-semibold text-ink">Forward-Deployed Engineering (FDE)</b> paradigm to bridge this gap: raw records never leave the hospital; they
+        are de-identified and strictly anonymized before being turned into 198 probe questions. Models answer them, and
+        their recurring failures are written up as insight cards that contain no case facts. Only the cards cross the
+        release boundary; the 208 public questions
         are written from them, public textbooks and public MRI, with synthetic patients.
       </p>
       <!-- Overview figure: replace public/neuroinsight-bench/overview.png to swap in a new version (keep the file name and update width/height). -->
@@ -131,7 +132,7 @@ const citation = `@article{TBD,
     <section id="how-it-works" class="mt-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-ink">How it works</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        Real cases stay inside the hospital; only what they reveal about model failures comes out.
+        Raw records never leave the hospital; only what they reveal about model failures reaches the public questions.
       </p>
       <ol class="mt-6 grid border-t border-line md:grid-cols-2 md:gap-x-12">
         {steps.map((s, i) => (
@@ -152,7 +153,7 @@ const citation = `@article{TBD,
           class="w-full rounded-xl border border-line bg-white"
         />
         <figcaption class="nib-caption">
-          <b>Figure 3.</b> An insight card: only the failure pattern, with no case facts, leaves the hospital.
+          <b>Figure 3.</b> An insight card: the failure pattern crosses the release boundary without any case facts.
         </figcaption>
       </figure>
     </section>
