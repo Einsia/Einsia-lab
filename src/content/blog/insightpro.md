@@ -12,7 +12,7 @@ banner:
   alt: "InsightPro at a glance: papers distilled into domains of condensed knowledge, the open resources, the ideation steps from problem to Research Blueprint, and the evaluation results."
 links:
   - label: "Paper"
-    pending: true
+    href: "https://github.com/Einsia/InsightPro/blob/main/paper/InsightPro.pdf"
     style: "outline"
   - label: "GitHub"
     href: "https://github.com/Einsia/InsightPro"
@@ -21,7 +21,7 @@ links:
     href: "https://huggingface.co/datasets/Einsia/InsightPro"
     style: "outline"
   - label: "Demo"
-    href: "https://insightpro-demo.xiaoaojianghu.fun/"
+    href: "https://insightpro-demo.einsia.ai/"
     style: "outline"
 ---
 
