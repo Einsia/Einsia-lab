@@ -12,7 +12,7 @@ banner:
   alt: "InsightPro at a glance: papers distilled into domains of condensed knowledge, the open resources, the ideation steps from problem to Research Blueprint, and the evaluation results."
 links:
   - label: "Paper"
-    href: "https://github.com/Einsia/InsightPro/blob/main/paper/InsightPro.pdf"
+    href: "https://arxiv.org/abs/2611.40962"
     style: "outline"
   - label: "GitHub"
     href: "https://github.com/Einsia/InsightPro"
