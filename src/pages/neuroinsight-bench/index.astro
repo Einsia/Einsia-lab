@@ -28,7 +28,7 @@ const datasetUrl = 'https://huggingface.co/datasets/Einsia/NeuroInsight-Bench';
 
 const steps = [
   { t: 'Find failures', p: 'Models answer 198 probe questions built from de-identified real records, and every miss is labeled by failure mode.' },
-  { t: 'Distill insights', p: 'Recurring failures become 27 insight cards with no case facts. Only the cards cross the release boundary.' },
+  { t: 'Distill insights', p: 'Repeated errors become 27 insight cards with no case facts. Only the cards cross the release boundary.' },
   { t: 'Rebuild in public', p: '208 new questions are written from the cards, public textbooks and public MRI, with synthetic patients.' },
   { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile (Spearman ρ = 0.91).' },
 ];
@@ -107,11 +107,10 @@ const citation = `@article{TBD,
       <h2 class="font-serif text-3xl font-bold text-ink">Overview</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
         Real hospital cases expose model failures best, but they cannot be released. We propose the
-        <b class="font-semibold text-ink">Forward-Deployed Engineering (FDE)</b> paradigm to bridge this gap: raw records never leave the hospital; they
-        are de-identified and strictly anonymized before being turned into 198 probe questions. Models answer them, and
-        their recurring failures are written up as insight cards that contain no case facts. Only the cards cross the
-        release boundary; the 208 public questions
-        are written from them, public textbooks and public MRI, with synthetic patients.
+        <b class="font-semibold text-ink">Forward-Deployed Engineering (FDE)</b> paradigm to bridge this gap: models answer
+        198 probe questions built from de-identified hospital records, and their repeated errors become insight cards
+        with no case facts. Only the cards cross the release boundary; the 208 public questions are rebuilt from them
+        with public textbooks, public MRI and synthetic patients.
       </p>
       <!-- Overview figure: replace public/neuroinsight-bench/overview.png to swap in a new version (keep the file name and update width/height). -->
       <figure class="mt-7">
@@ -174,10 +173,10 @@ const citation = `@article{TBD,
     <section id="benchmark" class="mt-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-ink">The benchmark</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        Each question is a five-round consultation: history, imaging, diagnosis, treatment and an emergency. Every round
-        adds information, asks one open question and has its own rubric, reviewed by clinicians and hidden from the
-        model. 130 questions are text-only and 78 include MRI slices from public datasets, covering 50 tumor types in
-        10 families. Questions are in Chinese, with English translations.
+        Each question is a five-round consultation: history, imaging, diagnosis, treatment and an emergency. Each round
+        adds information and asks one open question, graded against a rubric hidden from the model. 130 questions are
+        text-only and 78 include public MRI slices, covering 50 tumor types in 10 families; all are in Chinese with
+        English translations.
       </p>
       <figure class="mt-7">
         <img
