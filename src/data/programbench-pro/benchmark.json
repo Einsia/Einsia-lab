@@ -7,7 +7,9 @@
   "score_cost_20261118.json": "c31fafb689a0c6562bef15107d4a257da3906295b4d408e3f93c36d0b25793ec",
   "multi_agent_ablation_20261117.json": "15bf94ad327257a09445c36083116416c9ac31525bf794444a606c62261d1945",
   "self_assessment_corrected_20261125.json": "8c14541a2f5541e35c4fee42edacdf3ce8ed1a776b98b9bac5abacb0345afe6d",
-  "human_validation_20261124/metrics.json": "828d503dfca32a36ac61c311f003c975cebdc029eaf4a0516676089d7ebc3cc6"
+  "human_validation_20261124/metrics.json": "828d503dfca32a36ac61c311f003c975cebdc029eaf4a0516676089d7ebc3cc6",
+  "behavior_analysis_20261203/analysis.json": "dc8ef28bb2c863ab04c1d172a2636837c45cbd910a480733b858c0e74e80973c",
+  "behavior_analysis_20261203/differential_counts.json": "db8c3f0eed1296aab1cacc27588d58f455eac0548321fbd0406adab47b1e52f7"
  },
  "totals": {
   "tasks": 37,
@@ -1160,6 +1162,179 @@
    },
    "without": {
     "overall": 60.28115951426909
+   }
+  }
+ },
+ "behavior": {
+  "models": [
+   {
+    "model": "Claude Sonnet 5.5",
+    "actions": 6415.945945945946,
+    "actionsPerMinute": 14.156939355137206,
+    "minutes": 453.2014855045456,
+    "shares": {
+     "explore": 33.10535397326712,
+     "edit": 10.127767854165286,
+     "test": 25.160579182834656,
+     "other": 31.60629898973294
+    },
+    "counts": {
+     "explore": 2164.0720720720724,
+     "edit": 630.3153153153155,
+     "test": 1602.0720720720722,
+     "other": 2019.4864864864865
+    }
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "actions": 1706.2432432432433,
+    "actionsPerMinute": 4.153401305231185,
+    "minutes": 410.8062568127572,
+    "shares": {
+     "explore": 26.73898147597892,
+     "edit": 15.12707930922897,
+     "test": 33.84466550462483,
+     "other": 24.289273710167272
+    },
+    "counts": {
+     "explore": 491.8558558558558,
+     "edit": 228.81531531531536,
+     "test": 543.1126126126127,
+     "other": 442.4594594594595
+    }
+   },
+   {
+    "model": "GPT-6 Astra",
+    "actions": 1511.8918918918919,
+    "actionsPerMinute": 3.3710747612884906,
+    "minutes": 448.48957645603133,
+    "shares": {
+     "explore": 38.68322397174687,
+     "edit": 14.674596083817601,
+     "test": 21.514631046674054,
+     "other": 25.127548897761482
+    },
+    "counts": {
+     "explore": 588.1801801801801,
+     "edit": 221.2342342342342,
+     "test": 320.5585585585586,
+     "other": 381.9189189189189
+    }
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "actions": 1727.3513513513512,
+    "actionsPerMinute": 3.7993210859784843,
+    "minutes": 454.6473731125797,
+    "shares": {
+     "explore": 36.00917722262806,
+     "edit": 13.522624148399512,
+     "test": 21.90193793213468,
+     "other": 28.566260696837734
+    },
+    "counts": {
+     "explore": 629.3153153153153,
+     "edit": 233.80180180180184,
+     "test": 370.77477477477476,
+     "other": 493.4594594594595
+    }
+   }
+  ],
+  "summary": {
+   "editShare": [
+    10.1,
+    15.1
+   ],
+   "exploreTestShare": [
+    57.9,
+    60.5
+   ],
+   "exploreTestToEdit": [
+    4.004979794324335,
+    5.75308735301812
+   ],
+   "actionRate": {
+    "top": 14.156939355137206,
+    "rest": [
+     3.3710747612884906,
+     4.153401305231185
+    ]
+   },
+   "minutes": [
+    410.8062568127572,
+    454.6473731125797
+   ],
+   "countCorrelation": [
+    0.3491450634307777,
+    0.4480319245419917
+   ],
+   "withinModelTest": {
+    "rho": 0.26250987926519176,
+    "low": 0.08078484712256279,
+    "high": 0.44660403182376274
+   },
+   "subagentShare": 88.18105227684403
+  },
+  "delegation": {
+   "sonnet": {
+    "model": "Claude Sonnet 5.5",
+    "ratios": {
+     "explore": 7.620697312902511,
+     "edit": 4.0987111892208565,
+     "test": 5.153596475975194,
+     "other": 9.243072736269173,
+     "all": 6.634155884079032
+    },
+    "subagentShare": 88.18105227684403,
+    "exploreShareOfGrowth": 51.54009532982638,
+    "web": {
+     "exploreWith": 3476.5238095238096,
+     "exploreWithout": 263.54761904761904,
+     "exploreRatio": 13.191254855903876,
+     "scoreWith": 84.87093341719508,
+     "scoreWithout": 61.048185680119694
+    },
+    "terminal": {
+     "exploreWith": 1233.6874999999998,
+     "exploreWithout": 204.375,
+     "exploreRatio": 6.036391437308867,
+     "scoreWith": 84.69761930500817,
+     "scoreWithout": 76.41652862191872
+    },
+    "checks": {
+     "authorWith": 374.35135135135135,
+     "authorWithout": 45.027027027027025,
+     "authorRatio": 8.313925570228092,
+     "executeWith": 1027.5405405405406,
+     "executeWithout": 266.7837837837838,
+     "executeRatio": 3.851585452335123
+    }
+   },
+   "opus": {
+    "model": "Claude Opus 5.5",
+    "ratios": {
+     "explore": 2.9168425270468803,
+     "edit": 1.5871582565224185,
+     "test": 1.774146556798117,
+     "other": 2.479327578373467,
+     "all": 2.1398162898688273
+    },
+    "subagentShare": 56.86746606263167,
+    "exploreShareOfGrowth": 50.123637887678115,
+    "web": {
+     "exploreWith": 1150.2380952380952,
+     "exploreWithout": 211.88095238095238,
+     "exploreRatio": 5.42869985391617,
+     "scoreWith": 70.91406734875572,
+     "scoreWithout": 64.49079122957973
+    },
+    "terminal": {
+     "exploreWith": 132.64583333333331,
+     "exploreWithout": 90.85416666666666,
+     "exploreRatio": 1.4599862416876863,
+     "scoreWith": 80.60872824779156,
+     "scoreWithout": 80.45344874468597
+    }
    }
   }
  },

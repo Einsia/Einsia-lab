@@ -1,6 +1,6 @@
 # ProgramBench Pro 项目页
 
-路由 `/programbench-pro/`（论文首页地址 `https://lab.einsia.ai/programbench-pro`）。页面为英文，所有数值以当前论文为准。主结果、成本与应用统计来自 2026-11-18 快照；人工验证与自我评估分析采用论文后续数据（截至 2026-11-25）。
+路由 `/programbench-pro/`（论文首页地址 `https://lab.einsia.ai/programbench-pro`）。页面为英文，所有数值以当前论文为准。主结果、成本与应用统计来自 2026-11-18 快照；人工验证与自我评估分析采用论文后续数据（截至 2026-11-25），行为构成与多智能体分析采用 2026-12-03 的分析（论文 §3.3.2–§3.3.3）。
 
 ## 页面结构
 
@@ -13,7 +13,7 @@
 | 成本–分数 | `src/components/programbench-pro/ScoreCost.astro` | 论文 Figure 3（每任务平均模型成本，对数坐标；Pareto 前沿） |
 | 37 个应用 | `src/components/programbench-pro/TaskCatalog.astro` | 附录 Table 6（stars、代码行、episode、frontend/backend points）+ 发布仓库 `docs/tasks.md`（黑盒接口） |
 | Episode 判定 | `index.astro` | 论文 §2.3；有效性数字来自 §3.4（oracle 98.4%、人工一致 92.80%、换 verifier r=0.9998） |
-| 主要发现 | `index.astro` | 论文 §3.3（模态差异、subagent 消融、时间与完成度误判） |
+| 主要发现 | `index.astro` | 论文 §3.3（模态差异、动作构成、subagent 消融、时间与完成度误判） |
 
 只展示论文中出现过的数字。逐任务分数未在论文中公开，页面不展示。
 
@@ -36,7 +36,7 @@ npm run validate:programbench-pro
 - `resources/programbench-pro/media-selection.json`：每个任务选用的一帧参考画面（发布仓库内路径 + SHA-256；JSON Editor 有裁剪）。
 - `resources/programbench-pro/terminal-frames/`：8 个终端任务的录制屏幕（字符网格 + 样式），由 `scripts/programbench-pro/terminal-frame.mjs` 渲染成终端窗口。渲染需要 DejaVu Sans Mono、Noto Sans SC、Noto Emoji 字体。
 - 以下输入不提交，放在 Git 忽略的 `.local/programbench-pro/`：
-  - `paper/`：论文 `Tables/data/` 的快照 JSON（含集群内部路径，不能公开），供 `build-data.mjs` 读取；包括 formal_rollout、benchmark_composition、score_cost、multi_agent_ablation、self_assessment_corrected 与 `human_validation_20261124/metrics.json`；
+  - `paper/`：论文 `Tables/data/` 的快照 JSON（含集群内部路径，不能公开），供 `build-data.mjs` 读取；包括 formal_rollout、benchmark_composition、score_cost、multi_agent_ablation、self_assessment_corrected、`human_validation_20261124/metrics.json` 与 `behavior_analysis_20261203/analysis.json`；
   - `candidates/tasks/<category>/<task>/tests/data/reference/...`：发布仓库参考截图的本地副本，供 `build-media.mjs` 读取并校验 SHA-256。
 
 每个任务三种图片：`<task>.webp`（≤720 px，卡片与开头）、`<task>-wire.webp`（边缘线稿，开头“重建”动画）、`large/<task>.webp`（原尺寸，弹窗）。37 个任务合计约 3.8 MB。`og.jpg` 是开头画面的 1200×630 截图（减少动态效果模式下截取，全部窗口显示真实界面）。

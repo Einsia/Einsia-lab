@@ -4,7 +4,7 @@
  * applications, then the paper on paper: authors, what the benchmark asks,
  * the leaderboard and its cost, the applications, how an episode is scored,
  * the findings and the citation. Results use the paper's 2026-11-18 snapshot;
- * validation and analysis follow the current manuscript through 2026-11-25.
+ * validation and analysis follow the current manuscript through 2026-12-03.
  */
 import Layout from '@/layouts/Layout.astro';
 import Navbar from '@/components/navbar/navbar.astro';
@@ -20,7 +20,8 @@ import {
 import '@/styles/programbench-pro.css';
 
 type Cat = keyof typeof categoryColor;
-const { totals, configs, categories, ablation, selfAssessment, humanValidation } = benchmark;
+const { totals, configs, categories, ablation, behavior, selfAssessment, humanValidation } = benchmark;
+const { models: behaviorModels, summary: behaviorSummary, delegation } = behavior;
 const best = configs.reduce((a, b) => (b.overall > a.overall ? b : a));
 const stats = [
   { v: String(totals.tasks), k: 'real-world applications' },
@@ -45,6 +46,28 @@ const below35 = bestPerModel.filter(m => m.v < 35).length;
 // The episode diagram: operations (o) and checkpoints (F frontend, B backend).
 const steps = ['o', 'o', 'F', 'o', 'B', 'o', 'o', 'F', 'B', 'o', 'F', 'B'];
 const failAt = 8;
+
+// Finding 4: scores with and without delegation, overall and where it matters most.
+const delegationScores = [
+  {
+    model: delegation.sonnet.model,
+    rows: [
+      { label: 'Overall', with: ablation.sonnet.with.overall, without: ablation.sonnet.without.overall },
+      { label: 'Full-stack web', with: delegation.sonnet.web.scoreWith, without: delegation.sonnet.web.scoreWithout },
+      { label: 'Terminal TUI', with: delegation.sonnet.terminal.scoreWith, without: delegation.sonnet.terminal.scoreWithout },
+    ],
+  },
+  {
+    model: delegation.opus.model,
+    rows: [
+      { label: 'Overall', with: ablation.opus.with.overall, without: ablation.opus.without.overall },
+      { label: 'Full-stack web', with: delegation.opus.web.scoreWith, without: delegation.opus.web.scoreWithout },
+      { label: 'Terminal TUI', with: delegation.opus.terminal.scoreWith, without: delegation.opus.terminal.scoreWithout },
+    ],
+  },
+];
+// Action counts are means; show them as whole actions, as the paper does.
+const count = (v: number) => thousands(Math.round(v));
 ---
 
 <Layout projectHeader title={title} description={description}>
@@ -223,40 +246,84 @@ const failAt = 8;
           <article class="pbp-finding">
             <p class="pbp-finding-n">3</p>
             <div class="pbp-finding-text">
-              <h3>Subagents widen behavioral coverage</h3>
+              <h3>Most of the work is looking and checking</h3>
               <p>
-                Claude Sonnet 5.5 calls subagents in 35 of 37 tasks. Without them, under the same budget, it falls
-                from {fmt(ablation.sonnet.with.overall)} to {fmt(ablation.sonnet.without.overall)}, and from
-                {' '}{fmt(ablation.sonnet.with.categories['fullstack-web-app'])} to {fmt(ablation.sonnet.without.categories['fullstack-web-app'])} on full-stack web.
+                Implementation is the smallest share of the work: {fmt(behaviorSummary.editShare[0])}–{fmt(behaviorSummary.editShare[1])}%
+                of tool actions, against {fmt(behaviorSummary.exploreTestToEdit[0])} to {fmt(behaviorSummary.exploreTestToEdit[1])}
+                times as many for exploration and testing. What tracks score is how much work a run does, not how it divides it.
               </p>
             </div>
             <figure class="pbp-finding-fig">
-              <ul class="pbp-pairs" aria-label="Claude Sonnet 5.5 max, with and without subagents, by category">
-                {categories.map(c => {
-                  const w = ablation.sonnet.with.categories[c.id as Cat];
-                  const wo = ablation.sonnet.without.categories[c.id as Cat];
-                  return (
-                    <li>
-                      <span class="pbp-pairs-k">{c.label}</span>
-                      <span class="pbp-pairs-bars">
-                        <span class="is-with" style={`width:${w}%`}><b>{fmt(w)}</b></span>
-                        <span class="is-without" style={`width:${wo}%`}><b>{fmt(wo)}</b></span>
-                      </span>
-                    </li>
-                  );
-                })}
+              <ul class="pbp-compose">
+                {behaviorModels.map(m => (
+                  <li aria-label={`${m.model}: exploration ${fmt(m.shares.explore)}%, implementation ${fmt(m.shares.edit)}%, testing ${fmt(m.shares.test)}%, other ${fmt(m.shares.other)}%; ${count(m.actions)} actions per task`}>
+                    <span class="pbp-compose-k">{m.model}</span>
+                    <span class="pbp-compose-bar" aria-hidden="true">
+                      <i class="is-explore" style={`width:${fmt(m.shares.explore, 1)}%`} />
+                      <i class="is-edit" style={`width:${fmt(m.shares.edit, 1)}%`} />
+                      <i class="is-test" style={`width:${fmt(m.shares.test, 1)}%`} />
+                      <i class="is-other" style={`width:${fmt(m.shares.other, 1)}%`} />
+                    </span>
+                    <span class="pbp-compose-total" aria-hidden="true">{count(m.actions)}</span>
+                  </li>
+                ))}
               </ul>
-              <figcaption class="pbp-fig-note"><i class="is-with" />with subagents <i class="is-without" />without</figcaption>
+              <p class="pbp-legend" aria-hidden="true">
+                <span><i class="is-explore" />Explore</span>
+                <span><i class="is-edit" />Implement</span>
+                <span><i class="is-test" />Test</span>
+                <span><i class="is-other" />Other</span>
+              </p>
+              <figcaption class="pbp-fig-note">Share of tool actions, per task · right: actions per task</figcaption>
             </figure>
           </article>
 
           <article class="pbp-finding">
             <p class="pbp-finding-n">4</p>
             <div class="pbp-finding-text">
+              <h3>Subagents expand observation and verification</h3>
+              <p>
+                Delegation carries Sonnet's lead: without it, under the same budget, it falls
+                from {fmt(ablation.sonnet.with.overall)} to {fmt(ablation.sonnet.without.overall)}, and Opus
+                from {fmt(ablation.opus.with.overall)} to {fmt(ablation.opus.without.overall)}. What they add is
+                observation and verification: {fmt(delegation.sonnet.ratios.explore)} times the exploration actions,
+                and {fmt(delegation.sonnet.checks.authorRatio)} times the new checks.
+              </p>
+            </div>
+            <figure class="pbp-finding-fig">
+              <div class="pbp-scores">
+                {delegationScores.map(group => (
+                  <section>
+                    <p class="pbp-scores-model">{group.model}</p>
+                    <ul>
+                      {group.rows.map(row => (
+                        <li aria-label={`${group.model}, ${row.label}: ${fmt(row.with)} with subagents, ${fmt(row.without)} without`}>
+                          <span class="pbp-scores-k">{row.label}</span>
+                          <span class="pbp-scores-bars" aria-hidden="true">
+                            <span class="is-with" style={`width:${fmt(row.with, 1)}%`}><b>{fmt(row.with)}</b></span>
+                            <span class="is-without" style={`width:${fmt(row.without, 1)}%`}><b>{fmt(row.without)}</b></span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+              <p class="pbp-legend" aria-hidden="true">
+                <span><i class="is-with" />with subagents</span>
+                <span><i class="is-without" />without</span>
+              </p>
+              <figcaption class="pbp-fig-note">Scores at the same eight-hour budget</figcaption>
+            </figure>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">5</p>
+            <div class="pbp-finding-text">
               <h3>Agents misjudge time and completion</h3>
               <p>
                 Without a recent clock reading, agents {selfAssessment.medianErrorWithoutClock < 0 ? 'underestimate' : 'overestimate'} the
-                time left by a median of {fmt(Math.abs(selfAssessment.medianErrorWithoutClock), 0)} minutes, and
+                time left by a median of {fmt(Math.abs(selfAssessment.medianErrorWithoutClock), 1)} minutes, and
                 {' '}{selfAssessment.earlyStops} of {totals.runs} runs end with two or more hours unused. Their own tests pass
                 at {fmt(selfAssessment.selfTestPassRate)}%; hidden episodes give {fmt(selfAssessment.actualTaskScore)}.
               </p>

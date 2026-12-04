@@ -80,6 +80,51 @@ if (values['paper-dir']) {
     for (const category of data.categories) assert.equal(data.ablation.sonnet[field].categories[category.id], source.category_scores[category.id].mean_score_percent);
   }
   assert.equal(data.ablation.opus.without.overall.toFixed(1), '60.3', 'Full-benchmark Opus ablation in paper §3.3');
+  // §3.3.2–§3.3.3: action composition and delegation multiples (2026-12-03 analysis).
+  const behavior = paperJson('behavior_analysis_20261203/analysis.json');
+  assert.equal(data.behavior.models.length, behavior.model_order.length);
+  behavior.model_order.forEach((slug, i) => {
+    const source = behavior.models[slug];
+    const model = data.behavior.models[i];
+    assert.equal(model.actions, source.mean_total);
+    assert.equal(model.actionsPerMinute, source.mean_actions_per_min);
+    assert.equal(model.minutes, source.mean_duration_min);
+    ['explore', 'edit', 'test', 'other'].forEach((k, j) => {
+      assert.equal(model.shares[k], source.mean_share[j], `Behavior share differs: ${slug}/${k}`);
+      assert.equal(model.counts[k], source.mean_count[j], `Behavior count differs: ${slug}/${k}`);
+    });
+  });
+  for (const [key, slug] of [['sonnet', 'claude-sonnet-5-5--max'], ['opus', 'claude-opus-5-5--max']]) {
+    const paired = behavior.paired[slug];
+    const delegation = data.behavior.delegation[key];
+    ['explore', 'edit', 'test', 'other'].forEach((k, j) => assert.equal(delegation.ratios[k], paired.ratio_of_means[j]));
+    assert.equal(delegation.ratios.all, paired.base.mean_total / paired.disabled.mean_total);
+    const web = paired.by_category['fullstack-web-app'];
+    assert.equal(delegation.web.exploreWith, web.base.mean_count[0]);
+    assert.equal(delegation.web.exploreWithout, web.disabled.mean_count[0]);
+    const terminal = paired.by_category['terminal-tui-app'];
+    assert.equal(delegation.terminal.scoreWith, terminal.base.score);
+    assert.equal(delegation.terminal.scoreWithout, terminal.disabled.score);
+  }
+  assert.equal(data.behavior.summary.subagentShare.toFixed(1), '88.2', 'Sonnet subagent share of tool calls in paper §3.3.2');
+  assert.equal(data.behavior.delegation.sonnet.exploreShareOfGrowth.toFixed(1), '51.5', 'Exploration share of added work in paper §3.3.3');
+  assert.equal(data.behavior.delegation.opus.exploreShareOfGrowth.toFixed(1), '50.1');
+  const checkCounts = paperJson('behavior_analysis_20261203/differential_counts.json');
+  const checkMeans = prefix => {
+    const rows = checkCounts.filter(r => r.id.startsWith(`${prefix}__`));
+    const mean = key => rows.reduce((s, r) =>
+      s + Object.values(r.roles).reduce((t, role) => t + (role[key] ?? 0), 0), 0) / rows.length;
+    return { author: mean('prepare'), execute: mean('self_exec') + mean('differential_exec') };
+  };
+  const checks = data.behavior.delegation.sonnet.checks;
+  const checksWith = checkMeans('claude-sonnet-5-5--max');
+  const checksWithout = checkMeans('claude-sonnet-5-5--max--no-subagent');
+  const close = (actual, expected, label) => assert(Math.abs(actual - expected) < 1e-9, `${label}: ${actual} != ${expected}`);
+  close(checks.authorWith, checksWith.author, 'Check authoring mean');
+  close(checks.executeWith, checksWith.execute, 'Check execution mean');
+  close(checks.authorRatio, checksWith.author / checksWithout.author, 'Check authoring ratio');
+  close(checks.executeRatio, checksWith.execute / checksWithout.execute, 'Check execution ratio');
+  assert.equal(checks.authorRatio.toFixed(1), '8.3', 'Check-writing multiple in paper §3.3.3');
   const assessment = paperJson('self_assessment_corrected_20261125.json');
   assert.equal(data.selfAssessment.timeRuns, assessment.time_runs.length);
   assert.equal(data.selfAssessment.medianErrorWithoutClock, assessment.time_summary.no_recent_clock_check.median_error_min);
