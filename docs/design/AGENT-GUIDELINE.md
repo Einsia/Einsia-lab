@@ -195,6 +195,12 @@ in either direction. Zero is a real value. Best scores may be bold, not reordere
 Research uses consistent project rows with real optional thumbnails, one sentence, category,
 date and independent resource links. Avoid nested anchors and alternating oversized cards.
 
+Research-list preview frames are 280px wide at 768–1023px and 320px at 1024px and above.
+Center each frame vertically within its row, including when the text is long; retain the
+8:5 frame and full-image containment. Below 768px, stack the full-width image above the
+text. Keep image `sizes` aligned with the rendered image area after padding and borders,
+and check centering with both short and long summaries as well as image loading/failure.
+
 Paginate large sortable collections; preserve query, sort and page in one model. Filtering
 or sorting returns to page one without losing other conditions. Reset restores documented
 defaults; Back restores state. Keep existing rows while refreshing. Distinguish no data,
