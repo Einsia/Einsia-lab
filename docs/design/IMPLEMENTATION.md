@@ -174,3 +174,17 @@ About 的外层已经是统一 1120px 容器，但内部仍有 `max-w-3xl mx-aut
 Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅读栏，并明确 About 是 768px 宽度与 80px 顶部间距的已确认例外；不再要求其标题与 Home / Research 左边缘一致。
 
 实际验收：两个组件与 `fad06bb6` 的文件差异为空；402 页生产构建与内置校验通过。About / Research 在 320/390/768/1024/1440px 的 10 个通用浏览器场景通过。另对 About 五档宽度测量居中与文章尺寸，左右留白相等、顶部内边距 80px；1440px 下恢复为 768px 宽、标题坐标 `(336, 149)`。390/1440px 截图已复核。结果位于 `.local/design-check/restore-about/`，构建日志 `.local/design-check/restore-about-build.log`；环境为本地生产预览、macOS Chrome，未验证线上部署和跨浏览器表现。
+
+## Research 图片区域加宽与垂直居中（2026-12-06）
+
+基于当时最新 `origin/main`（`709bba88`）开发。Research 列表此前在 768px 以上统一使用 240px 图片列，并设置 `align-self: start`，长摘要旁的配图偏小且靠上。
+
+- 图片列改为平板（768–1023px）280px、桌面（1024px 起）320px，并使用 `align-self: center` 在整行内容区垂直居中。手机继续使用上图下文的单列布局。
+- 保留 8:5 外框、12px 内边距及 `object-fit: contain`。图片 `sizes` 同步为桌面 294px、平板 254px、手机 `calc(100vw - 66px)`，对应去除边框和内边距后的实际图像区域。
+- Guideline 第 8 节补充列表配图尺寸、居中、长短摘要与加载／失败状态的检查要求。
+
+实际验收：402 页生产构建及内置设计／集合校验通过；Research 通用浏览器检查在 320/390/768/1024/1440px 的 5 个场景通过。既有 `validate-research-images.mjs` 验证全部 14 张预览在这五档宽度下，延迟加载、加载成功和 404 失败时行与外框几何尺寸稳定；无 JS 的失败占位、项目链接、粗指针目标和键盘导航通过。
+
+另对 320/390/768/1024/1440px 与 720 CSS px / DPR 2 分别检查实际内容和加长中英标题／摘要，共 12 个布局场景，14 张图片均保持完整比例、桌面／平板垂直居中偏差小于 1px，手机上下排列且无整页横向溢出。1440px 无 JS 的图片居中和项目链接也通过。390/768/1440px 截图已人工复核。无 JS 场景的测量不使用 `requestAnimationFrame` 等待，避免禁用脚本时无法完成等待。
+
+坐标与截图：`.local/design-check/research-preview-layout/`；加载状态检查：`.local/design-check/research-images/`；通用检查：`.local/design-check/research-preview-layout-responsive/`；构建日志：`.local/design-check/research-preview-layout-build.log`。环境为本地生产预览、macOS Chrome；720px / DPR 2 是 200% 桌面重排等效检查，未验证原生缩放、跨浏览器或生产网络表现。构建仍保留既有 Three.js 大 chunk 提示。

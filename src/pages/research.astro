@@ -66,7 +66,7 @@ const thumbnails: Record<string, Thumbnail[]> = JSON.parse(
                         <img
                           src={localHref(image.src)}
                           srcset={variants!.map(image => `${localHref(image.src)} ${image.width}w`).join(', ')}
-                          sizes="(min-width: 768px) 214px, calc(100vw - 66px)"
+                          sizes="(min-width: 1024px) 294px, (min-width: 768px) 254px, calc(100vw - 66px)"
                           width={image.width}
                           height={image.height}
                           alt={banner.alt}
