@@ -13,7 +13,7 @@ export type Config = (typeof benchmark.configs)[number];
 export type CategoryId = (typeof benchmark.categories)[number]['id'];
 
 export const repoUrl = 'https://github.com/Einsia/ProgramBench-Pro';
-/** No public paper yet; the hero and Research card show it as forthcoming. */
+/** No public paper yet; the hero and Research card show it as coming soon. */
 export const paperUrl: string | null = null;
 
 export const title = 'ProgramBench Pro';
@@ -41,32 +41,61 @@ export const categoryColor: Record<CategoryId, string> = {
 export const categoryLabel = Object.fromEntries(benchmark.categories.map(c => [c.id, c.label])) as Record<CategoryId, string>;
 
 /** Paper author list (approved 2026-11-19, amended 2026-11-20). */
-export const authors: { name: string; marks?: string }[] = [
-  { name: 'Deyao Hong', marks: '*†' },
-  { name: 'Yixuan Shi', marks: '*' },
-  { name: 'Yuchun Chen' },
-  { name: 'Jiayi Jiang' },
-  { name: 'Wenyi Li' },
-  { name: 'Zheng Jiang' },
-  { name: 'Erle Zhu' },
-  { name: 'Junxiao Yang' },
-  { name: 'Bo Zhang' },
-  { name: 'Mingju Gao' },
-  { name: 'Yizhe Chi' },
-  { name: 'Youjie Zheng' },
-  { name: 'Calvin Xiao', marks: '‡' },
-  { name: 'Kaisen Yang', marks: '‡' },
-  { name: 'Huan-ang Gao', marks: '‡' },
+/** Author order, marks and affiliation numbers follow the manuscript's title page. */
+export const authors: { name: string; marks?: string; affiliations: number[] }[] = [
+  { name: 'Deyao Hong', marks: '*†', affiliations: [1, 10] },
+  { name: 'Yixuan Shi', marks: '*', affiliations: [1, 10] },
+  { name: 'Yuchun Chen', marks: '*', affiliations: [1, 10] },
+  { name: 'Jiayi Jiang', marks: '*', affiliations: [1, 10] },
+  { name: 'Chengxing Xie', marks: '*', affiliations: [1] },
+  { name: 'Wenyi Li', affiliations: [10] },
+  { name: 'Zheng Jiang', affiliations: [1, 10] },
+  { name: 'Erle Zhu', affiliations: [1] },
+  { name: 'Junxiao Yang', affiliations: [1] },
+  { name: 'Bo Zhang', affiliations: [1] },
+  { name: 'Mingyu Su', affiliations: [1] },
+  { name: 'Mingju Gao', affiliations: [2, 10] },
+  { name: 'Yizhe Chi', affiliations: [10] },
+  { name: 'Xiangyang Wang', affiliations: [1, 10] },
+  { name: 'Youjie Zheng', affiliations: [1, 10] },
+  { name: 'Hengchang Liu', affiliations: [3] },
+  { name: 'Junhao Wang', affiliations: [4] },
+  { name: 'Yuchen Fan', affiliations: [5] },
+  { name: 'Sitian Tu', affiliations: [6] },
+  { name: 'Haonian Ji', affiliations: [8] },
+  { name: 'Huichi Zhou', affiliations: [6] },
+  { name: 'Mengyue Yang', affiliations: [7] },
+  { name: 'Lingrui Mei', affiliations: [9] },
+  { name: 'Huaxiu Yao', affiliations: [8] },
+  { name: 'Hongning Wang', marks: '‡', affiliations: [1] },
+  { name: 'Calvin Xiao', marks: '‡', affiliations: [10] },
+  { name: 'Kaisen Yang', marks: '‡', affiliations: [1, 10] },
+  { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 10] },
 ];
-export const affiliations = ['Navers Lab, Einsia.AI', 'Tsinghua University'];
+/** Numbered as in the manuscript: an author's affiliation n is affiliations[n - 1]. */
+export const affiliations = [
+  'Tsinghua University',
+  'Peking University',
+  'Renmin University of China',
+  'The Chinese University of Hong Kong',
+  'Shanghai Jiao Tong University',
+  'University College London',
+  'University of Bristol',
+  'University of North Carolina at Chapel Hill',
+  'University of Chinese Academy of Sciences',
+  'Einsia.AI',
+];
 export const contact = 'nana@einsia.ai';
 
 export const citation = `@misc{hong2026programbenchpro,
   title  = {ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},
   author = {Deyao Hong and Yixuan Shi and Yuchun Chen and Jiayi Jiang and
-            Wenyi Li and Zheng Jiang and Erle Zhu and Junxiao Yang and
-            Bo Zhang and Mingju Gao and Yizhe Chi and Youjie Zheng and
-            Calvin Xiao and Kaisen Yang and Huan-ang Gao},
+            Chengxing Xie and Wenyi Li and Zheng Jiang and Erle Zhu and
+            Junxiao Yang and Bo Zhang and Mingyu Su and Mingju Gao and
+            Yizhe Chi and Xiangyang Wang and Youjie Zheng and Hengchang Liu and
+            Junhao Wang and Yuchen Fan and Sitian Tu and Haonian Ji and
+            Huichi Zhou and Mengyue Yang and Lingrui Mei and Huaxiu Yao and
+            Hongning Wang and Calvin Xiao and Kaisen Yang and Huan-ang Gao},
   year   = {2026}
 }`;
 
