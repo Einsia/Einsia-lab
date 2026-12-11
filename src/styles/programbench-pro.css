@@ -276,6 +276,9 @@
 .pbp-author-list sup { margin-left: 2px; font-size: 0.64em; font-weight: 500; color: var(--color-ink-3); }
 .pbp-marks { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; color: var(--color-ink-3); }
 .pbp-marks sup { margin-right: 3px; font-size: 0.8em; font-weight: 600; color: var(--pbp-violet); }
+.pbp-contact { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.pbp-contact a { color: var(--color-ink-2); overflow-wrap: anywhere; }
+.pbp-contact a:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .pbp-inst { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 38px; }
 .pbp-inst li { display: flex; align-items: center; gap: 8px; }

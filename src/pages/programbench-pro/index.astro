@@ -14,7 +14,7 @@ import ScoreCost from '@/components/programbench-pro/ScoreCost.astro';
 import TaskCatalog from '@/components/programbench-pro/TaskCatalog.astro';
 import { projectPath } from '@/lib/project-paths';
 import {
-  benchmark, repoUrl, paperUrl, title, question, description, asset, authors, affiliations, contact,
+  benchmark, repoUrl, paperUrl, title, question, description, asset, authors, affiliations, contacts,
   citation, categoryColor, fmt, thousands,
 } from '@/lib/programbench-pro';
 import '@/styles/programbench-pro.css';
@@ -112,7 +112,8 @@ const count = (v: number) => thousands(Math.round(v));
                 <Fragment><span>{a.name}<sup>{[...(a.marks ?? ''), ...a.affiliations].join(',')}</sup></span>{i < authors.length - 1 && ', '}</Fragment>
               ))}
             </p>
-            <p class="pbp-marks"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Project lead</span><span><sup>‡</sup>Corresponding authors</span><span>{contact}</span></p>
+            <p class="pbp-marks"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Project lead</span><span><sup>‡</sup>Corresponding authors</span></p>
+            <p class="pbp-contact">{contacts.map(email => <a href={`mailto:${email}`}>{email}</a>)}</p>
           </dd>
         </div>
         <div class="pbp-credit-row">
