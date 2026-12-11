@@ -9,7 +9,7 @@ import {
   LAB_SITE_URL,
   type LabSeo,
 } from "@/lib/seo";
-import "@fontsource-variable/inter";
+import DesignAssets from '@/components/DesignAssets.astro';
 import "../styles/global.css";
 
 export interface Props {
@@ -73,26 +73,15 @@ const structuredData = getLabStructuredData(seo);
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     />
+    <DesignAssets />
   </head>
-  <body class="min-h-screen flex flex-col overflow-x-hidden">
+  <body class="min-h-screen flex flex-col">
+    <a class="lab-skip" href="#main-content">Skip to content</a>
     {!projectHeader && <Navbar />}
-    <main class="flex-1">
+    <main id="main-content" class="flex-1" tabindex="-1">
       <slot />
     </main>
     <Footer />
-
-    <!-- Lightbox: click any non-linked image to zoom -->
-    <div
-      id="lightbox"
-      class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4 sm:p-8 cursor-zoom-out"
-      aria-hidden="true">
-      <img
-        id="lightbox-img"
-        src=""
-        alt=""
-        class="max-w-full max-h-full object-contain rounded-lg bg-white"
-      />
-    </div>
 
     <style is:global>
       img {
@@ -100,41 +89,5 @@ const structuredData = getLabStructuredData(seo);
       }
     </style>
 
-    <script>
-      (function () {
-        const box = document.getElementById("lightbox");
-        const boxImg = document.getElementById(
-          "lightbox-img"
-        ) as HTMLImageElement | null;
-        if (!box || !boxImg) return;
-
-        const open = (src: string, alt: string) => {
-          boxImg.src = src;
-          boxImg.alt = alt;
-          box.classList.remove("hidden");
-          box.classList.add("flex");
-          document.body.style.overflow = "hidden";
-        };
-        const close = () => {
-          box.classList.add("hidden");
-          box.classList.remove("flex");
-          boxImg.removeAttribute("src");
-          document.body.style.overflow = "";
-        };
-
-        document.querySelectorAll<HTMLImageElement>("main img").forEach((img) => {
-          if (img.closest("a, [data-no-lightbox]")) return;
-          img.style.cursor = "zoom-in";
-          img.addEventListener("click", () =>
-            open(img.currentSrc || img.src, img.alt)
-          );
-        });
-
-        box.addEventListener("click", close);
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") close();
-        });
-      })();
-    </script>
   </body>
 </html>

@@ -40,7 +40,7 @@ const SEC_PER_CARD = 6;
           <button
             type="button"
             class="vcbm-card"
-            data-full={media(card.name)}
+            data-lab-preview={media(card.name)}
             data-alt={`${card.task.title}, puzzle image ${card.page} of ${card.pages}`}
             tabindex={copy === 0 ? 0 : -1}
             aria-hidden={copy === 1 ? 'true' : undefined}
@@ -57,31 +57,11 @@ const SEC_PER_CARD = 6;
   ))}
 </div>
 
-<script>
-  // Reuse the site-wide lightbox (Layout.astro), but show the full-size original
-  // rather than the thumbnail the card displays. Closing is handled there.
-  document.querySelectorAll<HTMLButtonElement>('.vcbm-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const box = document.getElementById('lightbox');
-      const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
-      if (!box || !img) return;
-      img.src = card.dataset.full!;
-      img.alt = card.dataset.alt!;
-      box.classList.remove('hidden');
-      box.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-</script>
-
 <style>
   .vcbm {
-    --vcbm-fade: 6%;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--vcbm-fade), #000 calc(100% - var(--vcbm-fade)), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 var(--vcbm-fade), #000 calc(100% - var(--vcbm-fade)), transparent 100%);
   }
   .vcbm-lane {
     overflow: hidden;
