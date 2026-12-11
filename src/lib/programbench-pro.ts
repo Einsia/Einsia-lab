@@ -72,18 +72,23 @@ export const authors: { name: string; marks?: string; affiliations: number[] }[]
   { name: 'Kaisen Yang', marks: '‡', affiliations: [1, 10] },
   { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 10] },
 ];
-/** Numbered as in the manuscript: an author's affiliation n is affiliations[n - 1]. */
-export const affiliations = [
-  'Tsinghua University',
-  'Peking University',
-  'Renmin University of China',
-  'The Chinese University of Hong Kong',
-  'Shanghai Jiao Tong University',
-  'University College London',
-  'University of Bristol',
-  'University of North Carolina at Chapel Hill',
-  'University of Chinese Academy of Sciences',
-  'Einsia.AI',
+/**
+ * Numbered as in the manuscript: an author's affiliation n is affiliations[n - 1].
+ * Marks live in public/programbench-pro/institutions/ (sources in SOURCES.md there);
+ * width × height is the file's intrinsic size. Each mark is the institution's own artwork;
+ * where no official name lockup was found, the emblem stands alone.
+ */
+export const affiliations: { name: string; logo: string; width: number; height: number }[] = [
+  { name: 'Tsinghua University', logo: 'thu.webp', width: 535, height: 168 },
+  { name: 'Peking University', logo: 'pku.webp', width: 595, height: 168 },
+  { name: 'Renmin University of China', logo: 'ruc.webp', width: 155, height: 155 },
+  { name: 'The Chinese University of Hong Kong', logo: 'cuhk.webp', width: 941, height: 168 },
+  { name: 'Shanghai Jiao Tong University', logo: 'sjtu.webp', width: 634, height: 168 },
+  { name: 'University College London', logo: 'ucl.svg', width: 1394, height: 391 },
+  { name: 'University of Bristol', logo: 'bristol.svg', width: 740, height: 216 },
+  { name: 'University of North Carolina at Chapel Hill', logo: 'unc.svg', width: 232, height: 72 },
+  { name: 'University of Chinese Academy of Sciences', logo: 'ucas.webp', width: 801, height: 168 },
+  { name: 'Einsia.AI', logo: 'einsia.svg', width: 89, height: 24 },
 ];
 export const contact = 'nana@einsia.ai';
 
