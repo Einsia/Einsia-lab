@@ -89,7 +89,7 @@ export const affiliations: { name: string; logo: string; width: number; height: 
   { name: 'University of Chinese Academy of Sciences', logo: 'ucas.webp', width: 801, height: 168 },
   { name: 'Einsia.AI', logo: 'einsia.svg', width: 89, height: 24 },
 ];
-export const contact = 'nana@einsia.ai';
+export const contacts = ['hongdy22@mails.tsinghua.edu.cn', 'nana@einsia.ai'];
 
 export const citation = `@misc{hong2026programbenchpro,
   title  = {ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},
