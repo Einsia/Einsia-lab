@@ -204,7 +204,10 @@ if (fs.existsSync(dist)) {
   assert(/@misc\{hong2026programbenchpro,/.test(html), 'Citation entry missing');
   assert(html.includes('69.1'), 'Best score missing');
   const research = read('dist/research/index.html');
-  assert(research.includes('programbench-pro/framework.webp'), 'Research card should use the framework figure');
+  // Research cards show thumbnails derived from each entry's banner (scripts/build-research-images.mjs).
+  const thumbnails = JSON.parse(fs.readFileSync(path.join(dist, 'research/thumbnails/manifest.json'), 'utf8'));
+  const card = thumbnails['/programbench-pro/framework.webp'] ?? [];
+  assert(card.length && card.some(v => research.includes(v.src)), 'Research card should use the framework figure');
   assert(!fs.existsSync(path.join(dist, 'programbench-pro/paper.pdf')), 'Manuscript leaked into dist/');
 }
 console.log(`PASS ProgramBench Pro: 37 tasks, 21 configurations, ${Object.keys(media.files).length * 3} application images (${(bytes / 1e6).toFixed(2)} MB).`);
