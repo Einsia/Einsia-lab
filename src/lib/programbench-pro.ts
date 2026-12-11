@@ -67,9 +67,9 @@ export const authors: { name: string; marks?: string; affiliations: number[] }[]
   { name: 'Mengyue Yang', affiliations: [7] },
   { name: 'Lingrui Mei', affiliations: [9] },
   { name: 'Huaxiu Yao', affiliations: [8] },
-  { name: 'Hongning Wang', marks: '‡', affiliations: [1] },
+  { name: 'Kaisen Yang', affiliations: [1, 10] },
   { name: 'Calvin Xiao', marks: '‡', affiliations: [10] },
-  { name: 'Kaisen Yang', marks: '‡', affiliations: [1, 10] },
+  { name: 'Hongning Wang', marks: '‡', affiliations: [1] },
   { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 10] },
 ];
 /**
@@ -99,7 +99,7 @@ export const citation = `@misc{hong2026programbenchpro,
             Yizhe Chi and Xiangyang Wang and Youjie Zheng and Hengchang Liu and
             Junhao Wang and Yuchen Fan and Sitian Tu and Haonian Ji and
             Huichi Zhou and Mengyue Yang and Lingrui Mei and Huaxiu Yao and
-            Hongning Wang and Calvin Xiao and Kaisen Yang and Huan-ang Gao},
+            Kaisen Yang and Calvin Xiao and Hongning Wang and Huan-ang Gao},
   year   = {2026}
 }`;
 
