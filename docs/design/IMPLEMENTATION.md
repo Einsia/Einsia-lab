@@ -188,3 +188,13 @@ Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅�
 另对 320/390/768/1024/1440px 与 720 CSS px / DPR 2 分别检查实际内容和加长中英标题／摘要，共 12 个布局场景，14 张图片均保持完整比例、桌面／平板垂直居中偏差小于 1px，手机上下排列且无整页横向溢出。1440px 无 JS 的图片居中和项目链接也通过。390/768/1440px 截图已人工复核。无 JS 场景的测量不使用 `requestAnimationFrame` 等待，避免禁用脚本时无法完成等待。
 
 坐标与截图：`.local/design-check/research-preview-layout/`；加载状态检查：`.local/design-check/research-images/`；通用检查：`.local/design-check/research-preview-layout-responsive/`；构建日志：`.local/design-check/research-preview-layout-build.log`。环境为本地生产预览、macOS Chrome；720px / DPR 2 是 200% 桌面重排等效检查，未验证原生缩放、跨浏览器或生产网络表现。构建仍保留既有 Three.js 大 chunk 提示。
+
+
+## SWE-sweep-GUI standalone page (2026-12-11)
+
+- Added the reviewed English project page at `/SWE-sweep-GUI/`, including six paper-derived WebP figures, the interactive results table, diagnostic conditions, figure preview, and citation copy.
+- Scoped design exception: this page retains the standalone typography, layout, and interactions explicitly reviewed and approved by the user, including their requested text removals. This exception applies only to `public/SWE-sweep-GUI/`.
+- All eight paper controls remain disabled arXiv placeholders. Set `ARXIV_URL` in the page's `script.js` when the real abstract URL is available. The payload contains ten regular files, approximately 670 kB; the local draft PDF and development notes are not included.
+- Validation: `node scripts/design-tokens.mjs --check` and the complete `npm run build` passed on the repository's locked dependencies (403 Astro pages). Site-output, WorkflowArena, Visual Cipher Bench, and ProgramBench Pro validators passed. All ten generated page files match their source bytes. Vite retains the existing large-chunk advisory.
+- The reviewed standalone page passed Chromium checks at 320, 390, 768, and 1440 pixels, with no page overflow or script errors; model filtering, domain sorting, diagnostic conditions, figure preview, and clipboard behavior were checked during implementation. Browser-native 200% zoom, cross-browser rendering, and production HTTP behavior were not tested.
+- Delivery is a separate `SWE-sweep-GUI` branch. Production deployment remains controlled by the existing main-branch workflow.
