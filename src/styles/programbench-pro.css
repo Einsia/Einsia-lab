@@ -284,7 +284,7 @@
 /* Even out optical weight: heavy block wordmarks sit lower, fine-print ones higher. */
 .pbp-inst .is-ucl img { height: 30px; }
 .pbp-inst .is-einsia img { height: 32px; }
-.pbp-inst .is-unc img, .pbp-inst .is-thu img, .pbp-inst .is-pku img, .pbp-inst .is-ruc img { height: 46px; }
+.pbp-inst .is-unc img, .pbp-inst .is-thu img, .pbp-inst .is-pku img { height: 46px; }
 
 @media (max-width: 760px) {
   .pbp-credit-row { grid-template-columns: 1fr; }
@@ -294,7 +294,7 @@
   .pbp-inst img { height: 34px; }
   .pbp-inst .is-ucl img { height: 24px; }
   .pbp-inst .is-einsia img { height: 26px; }
-  .pbp-inst .is-unc img, .pbp-inst .is-thu img, .pbp-inst .is-pku img, .pbp-inst .is-ruc img { height: 38px; }
+  .pbp-inst .is-unc img, .pbp-inst .is-thu img, .pbp-inst .is-pku img { height: 38px; }
 }
 
 /* ── Sections ─────────────────────────────────────────────────────────── */

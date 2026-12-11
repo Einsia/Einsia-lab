@@ -11,10 +11,14 @@ Reused from public/robouniverse/institutions/ (see SOURCES.md there):
 
 Downloaded on 2026-12-11 from the institutions' own sites:
 
-3. ruc.webp: Renmin University of China, the emblem from the university's English site,
-   https://en.ruc.edu.cn/att/26.files/images/share_logo.png (156 px). No official colour
-   lockup with the university's name was found (its sites carry only white versions for
-   dark headers), so the emblem stands alone.
+3. ruc.webp: Renmin University of China, "中英文标准组合(左右)" (emblem with the Chinese and
+   English names, horizontal) from the university's visual identity download on its
+   学校标识 page, https://www.ruc.edu.cn/xuexiaobiaozhi1924747550510977025.html
+   (中国人民大学视觉识别系统.zip). The package gives this lockup as EPS (colour) and as a
+   reversed white PSD; with no EPS renderer here, the PSD's shapes are filled with the
+   university red, rgb(174,12,42), the solid ink of the colour sample of the same lockup
+   on that page (https://www.ruc.edu.cn/template/1/out/imgs/VI/6.png). At that sample's
+   size the two match in shape and colour.
 5. sjtu.webp: Shanghai Jiao Tong University, "校标-标志中英文横版.png" (emblem with the Chinese
    and English names, horizontal) from the university's visual identity site,
    https://vi.sjtu.edu.cn/index.php/downloads/attachments/137
@@ -27,6 +31,6 @@ English Wikipedia infobox:
 9. ucas.webp: University of Chinese Academy of Sciences, from https://upload.wikimedia.org/wikipedia/en/6/64/University_of_the_Chinese_Academy_of_Sciences_logo.svg
 
 The .webp files are made with sharp at most 168 px tall (four times the display height),
-WebP quality 90; the vector sources are 50 to 400 KB each. The two PNGs from the
-institutions' sites also had their transparent margins trimmed. The .svg files are
+WebP quality 90; the vector sources are 50 to 400 KB each. The files from the
+institutions' own sites also had their transparent margins trimmed. The .svg files are
 unchanged copies. No mark is redrawn or combined with text.

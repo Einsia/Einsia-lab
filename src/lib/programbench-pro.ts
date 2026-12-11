@@ -75,13 +75,12 @@ export const authors: { name: string; marks?: string; affiliations: number[] }[]
 /**
  * Numbered as in the manuscript: an author's affiliation n is affiliations[n - 1].
  * Marks live in public/programbench-pro/institutions/ (sources in SOURCES.md there);
- * width × height is the file's intrinsic size. Each mark is the institution's own artwork;
- * where no official name lockup was found, the emblem stands alone.
+ * width × height is the file's intrinsic size. Each mark is the institution's own artwork.
  */
 export const affiliations: { name: string; logo: string; width: number; height: number }[] = [
   { name: 'Tsinghua University', logo: 'thu.webp', width: 535, height: 168 },
   { name: 'Peking University', logo: 'pku.webp', width: 595, height: 168 },
-  { name: 'Renmin University of China', logo: 'ruc.webp', width: 155, height: 155 },
+  { name: 'Renmin University of China', logo: 'ruc.webp', width: 841, height: 168 },
   { name: 'The Chinese University of Hong Kong', logo: 'cuhk.webp', width: 941, height: 168 },
   { name: 'Shanghai Jiao Tong University', logo: 'sjtu.webp', width: 634, height: 168 },
   { name: 'University College London', logo: 'ucl.svg', width: 1394, height: 391 },
