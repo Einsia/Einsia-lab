@@ -105,10 +105,14 @@ const count = (v: number) => thousands(Math.round(v));
     <section class="pbp-authors" aria-label="Authors">
       <p class="pbp-author-list">
         {authors.map((a, i) => (
-          <Fragment><span>{a.name}{a.marks && <sup>{a.marks}</sup>}</span>{i < authors.length - 1 && ', '}</Fragment>
+          <Fragment><span>{a.name}<sup>{[...(a.marks ?? ''), ...a.affiliations].join(',')}</sup></span>{i < authors.length - 1 && ', '}</Fragment>
         ))}
       </p>
-      <p class="pbp-affil">{affiliations.join(' · ')}</p>
+      <p class="pbp-affil">
+        {affiliations.map((name, i) => (
+          <Fragment><span><sup>{i + 1}</sup>{name}</span>{i < affiliations.length - 1 && ', '}</Fragment>
+        ))}
+      </p>
       <p class="pbp-marks"><sup>*</sup>Equal contribution <span>·</span> <sup>†</sup>Project lead <span>·</span> <sup>‡</sup>Corresponding authors <span>·</span> {contact}</p>
     </section>
 

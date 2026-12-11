@@ -264,7 +264,10 @@
 .pbp-author-list { font-size: 16px; line-height: 1.9; color: var(--color-ink); }
 .pbp-author-list span { white-space: nowrap; }
 .pbp-author-list sup, .pbp-marks sup { margin-left: 1px; font-size: 0.68em; font-weight: 600; color: var(--pbp-violet); }
-.pbp-affil { margin-top: 10px; font-family: var(--font-serif); font-size: 17px; color: var(--color-ink); }
+.pbp-affil { margin-top: 10px; font-family: var(--font-serif); font-size: 17px; line-height: 1.6; color: var(--color-ink); }
+.pbp-affil span { white-space: nowrap; }
+.pbp-affil sup { margin-right: 1px; }
+@media (max-width: 640px) { .pbp-affil span { white-space: normal; } }
 .pbp-marks { margin-top: 6px; font-size: 14px; color: var(--color-ink-3); }
 .pbp-marks span { margin: 0 6px; color: var(--color-ink-4); }
 

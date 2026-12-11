@@ -3,7 +3,7 @@ draft: false
 title: "ProgramBench Pro"
 snippet: "Can coding agents rebuild real-world GUI applications? Thirty-seven mature apps, rebuilt from black-box observation in eight hours; the best of 21 configurations scores 69.1."
 url: "/programbench-pro/"
-publishDate: "2026-11-26"
+publishDate: "2026-12-11"
 author: "Navers Lab · Einsia.AI"
 category: "Benchmarks"
 tags: [benchmark, coding-agents, software-reconstruction, long-horizon]
