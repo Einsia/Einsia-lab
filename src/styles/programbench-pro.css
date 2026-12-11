@@ -255,21 +255,47 @@
 
 /* ── Authors ──────────────────────────────────────────────────────────── */
 
+/* Label column on the left, as on a paper's project page; aligned with the sections below. */
 .pbp-authors {
-  max-width: 980px;
+  max-width: var(--pbp-content-width);
   margin: 0 auto;
-  padding: 44px 24px 8px;
-  text-align: center;
+  padding: 52px var(--pbp-content-gutter) 4px;
 }
-.pbp-author-list { font-size: 16px; line-height: 1.9; color: var(--color-ink); }
+.pbp-credits { display: grid; gap: 34px; }
+.pbp-credit-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 36px; align-items: start; }
+.pbp-credit-row dt {
+  padding-top: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+.pbp-author-list { font-size: 18px; line-height: 1.95; color: var(--color-ink); }
 .pbp-author-list span { white-space: nowrap; }
-.pbp-author-list sup, .pbp-marks sup { margin-left: 1px; font-size: 0.68em; font-weight: 600; color: var(--pbp-violet); }
-.pbp-affil { margin-top: 10px; font-family: var(--font-serif); font-size: 17px; line-height: 1.6; color: var(--color-ink); }
-.pbp-affil span { white-space: nowrap; }
-.pbp-affil sup { margin-right: 1px; }
-@media (max-width: 640px) { .pbp-affil span { white-space: normal; } }
-.pbp-marks { margin-top: 6px; font-size: 14px; color: var(--color-ink-3); }
-.pbp-marks span { margin: 0 6px; color: var(--color-ink-4); }
+.pbp-author-list sup { margin-left: 2px; font-size: 0.64em; font-weight: 500; color: var(--color-ink-3); }
+.pbp-marks { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; color: var(--color-ink-3); }
+.pbp-marks sup { margin-right: 3px; font-size: 0.8em; font-weight: 600; color: var(--pbp-violet); }
+
+.pbp-inst { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 38px; }
+.pbp-inst li { display: flex; align-items: center; gap: 8px; }
+.pbp-inst sup { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+.pbp-inst img { display: block; width: auto; height: 42px; max-width: 100%; }
+/* Even out optical weight: heavy block wordmarks sit lower, fine-print ones higher. */
+.pbp-inst .is-ucl img { height: 30px; }
+.pbp-inst .is-einsia img { height: 32px; }
+.pbp-inst .is-unc img, .pbp-inst .is-thu img, .pbp-inst .is-pku img { height: 46px; }
+
+@media (max-width: 760px) {
+  .pbp-credit-row { grid-template-columns: 1fr; }
+  .pbp-credit-row dt { padding-top: 0; }
+  .pbp-author-list { font-size: 16px; }
+  .pbp-inst { gap: 18px 26px; }
+  .pbp-inst img { height: 34px; }
+  .pbp-inst .is-ucl img { height: 24px; }
+  .pbp-inst .is-einsia img { height: 26px; }
+  .pbp-inst .is-unc img, .pbp-inst .is-thu img, .pbp-inst .is-pku img { height: 38px; }
+}
 
 /* ── Sections ─────────────────────────────────────────────────────────── */
 
