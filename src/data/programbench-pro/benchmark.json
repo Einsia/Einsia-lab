@@ -1,0 +1,1355 @@
+{
+ "snapshot": "2026-11-18",
+ "analysisUpdated": "2026-11-25",
+ "sources": {
+  "formal_rollout_20261118.json": "1e9e9ff4988954cd69e9f020ad6635e7bad6d6dbd17c04615cae1f6a008b565b",
+  "benchmark_composition_20261118.json": "05bbc85f158501cdee7c745d878b7e1ecba8d336675bffbceb04ade4672e381e",
+  "score_cost_20261118.json": "c31fafb689a0c6562bef15107d4a257da3906295b4d408e3f93c36d0b25793ec",
+  "multi_agent_ablation_20261117.json": "15bf94ad327257a09445c36083116416c9ac31525bf794444a606c62261d1945",
+  "self_assessment_corrected_20261125.json": "8c14541a2f5541e35c4fee42edacdf3ce8ed1a776b98b9bac5abacb0345afe6d",
+  "human_validation_20261124/metrics.json": "828d503dfca32a36ac61c311f003c975cebdc029eaf4a0516676089d7ebc3cc6",
+  "behavior_analysis_20261203/analysis.json": "dc8ef28bb2c863ab04c1d172a2636837c45cbd910a480733b858c0e74e80973c",
+  "behavior_analysis_20261203/differential_counts.json": "db8c3f0eed1296aab1cacc27588d58f455eac0548321fbd0406adab47b1e52f7"
+ },
+ "totals": {
+  "tasks": 37,
+  "categories": 5,
+  "episodes": 3756,
+  "frontend": 5267,
+  "backend": 53128,
+  "stars": 670251,
+  "codeLines": 4130235,
+  "models": 11,
+  "configurations": 21,
+  "runs": 777,
+  "hours": 8
+ },
+ "categories": [
+  {
+   "id": "fullstack-web-app",
+   "label": "Full-stack web",
+   "short": "Web",
+   "tasks": 7,
+   "blurb": "Self-hosted applications with a server, persistent data, a browser interface and HTTP APIs."
+  },
+  {
+   "id": "browser-frontend-app",
+   "label": "Browser front-end",
+   "short": "Browser",
+   "tasks": 7,
+   "blurb": "Applications that run entirely in the browser, operated through their pages and documents."
+  },
+  {
+   "id": "desktop-document-app",
+   "label": "Desktop document",
+   "short": "Document",
+   "tasks": 8,
+   "blurb": "Native desktop applications for documents, notes, spreadsheets and records, operated through X11 and AT-SPI."
+  },
+  {
+   "id": "desktop-media-app",
+   "label": "Desktop media",
+   "short": "Media",
+   "tasks": 7,
+   "blurb": "Native desktop applications for audio, music, and image workflows, operated through X11 and AT-SPI."
+  },
+  {
+   "id": "terminal-tui-app",
+   "label": "Terminal TUI",
+   "short": "Terminal",
+   "tasks": 8,
+   "blurb": "Terminal programs driven in a pseudo-terminal, often with a command-line or file interface beside the TUI."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "gitea",
+   "name": "Gitea",
+   "version": "1.22.6",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/go-gitea/gitea",
+   "stars": 59148,
+   "codeLines": 245499,
+   "episodes": 61,
+   "programEpisodes": 14,
+   "guiEpisodes": 47,
+   "frontend": 102,
+   "backend": 3275,
+   "interfaces": [
+    "browser GUI",
+    "HTTP API",
+    "Git smart HTTP and LFS",
+    "package and container registries",
+    "uploads and downloads"
+   ]
+  },
+  {
+   "id": "grocy",
+   "name": "Grocy",
+   "version": "4.7.1",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/grocy/grocy",
+   "stars": 9691,
+   "codeLines": 53101,
+   "episodes": 52,
+   "programEpisodes": 10,
+   "guiEpisodes": 42,
+   "frontend": 130,
+   "backend": 1817,
+   "interfaces": [
+    "browser GUI",
+    "HTTP API",
+    "iCalendar and data-file uploads and downloads"
+   ]
+  },
+  {
+   "id": "kanboard",
+   "name": "Kanboard",
+   "version": "1.2.56",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/kanboard/kanboard",
+   "stars": 9963,
+   "codeLines": 48783,
+   "episodes": 77,
+   "programEpisodes": 16,
+   "guiEpisodes": 61,
+   "frontend": 124,
+   "backend": 1561,
+   "interfaces": [
+    "browser GUI",
+    "JSON-RPC API",
+    "Atom and iCalendar feeds",
+    "HTTP cron",
+    "documentation",
+    "file uploads and downloads"
+   ]
+  },
+  {
+   "id": "komga",
+   "name": "Komga",
+   "version": "1.29.2",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/gotson/komga",
+   "stars": 6859,
+   "codeLines": 109564,
+   "episodes": 67,
+   "programEpisodes": 28,
+   "guiEpisodes": 39,
+   "frontend": 123,
+   "backend": 1866,
+   "interfaces": [
+    "browser GUI",
+    "REST API",
+    "OPDS, Kobo and KOReader protocols",
+    "exchange files",
+    "media uploads and downloads"
+   ]
+  },
+  {
+   "id": "mealie",
+   "name": "Mealie",
+   "version": "3.29.0",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/mealie-recipes/mealie",
+   "stars": 13932,
+   "codeLines": 78807,
+   "episodes": 61,
+   "programEpisodes": 18,
+   "guiEpisodes": 43,
+   "frontend": 115,
+   "backend": 1352,
+   "interfaces": [
+    "browser GUI",
+    "HTTP API",
+    "product uploads and downloads"
+   ]
+  },
+  {
+   "id": "miniflux",
+   "name": "Miniflux",
+   "version": "2.3.4",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/miniflux/v2",
+   "stars": 9951,
+   "codeLines": 41574,
+   "episodes": 65,
+   "programEpisodes": 21,
+   "guiEpisodes": 44,
+   "frontend": 97,
+   "backend": 1014,
+   "interfaces": [
+    "browser GUI",
+    "HTTP APIs (REST, Fever, Google Reader)",
+    "local web resources and request log",
+    "product uploads and downloads"
+   ]
+  },
+  {
+   "id": "navidrome",
+   "name": "Navidrome",
+   "version": "0.64.2",
+   "category": "fullstack-web-app",
+   "repository": "https://github.com/navidrome/navidrome",
+   "stars": 24828,
+   "codeLines": 102338,
+   "episodes": 60,
+   "programEpisodes": 19,
+   "guiEpisodes": 41,
+   "frontend": 85,
+   "backend": 1039,
+   "interfaces": [
+    "browser GUI",
+    "OpenSubsonic and native HTTP APIs",
+    "music-library file operations",
+    "product uploads and downloads"
+   ]
+  },
+  {
+   "id": "bentopdf",
+   "name": "BentoPDF",
+   "version": "2.8.10",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/alam00000/bentopdf",
+   "stars": 16390,
+   "codeLines": 175985,
+   "episodes": 94,
+   "programEpisodes": 0,
+   "guiEpisodes": 94,
+   "frontend": 346,
+   "backend": 1354,
+   "interfaces": [
+    "browser GUI with PDF viewer frames",
+    "file upload, drop, download and reuse",
+    "clipboard",
+    "lifecycle controls"
+   ]
+  },
+  {
+   "id": "drawdb",
+   "name": "drawDB",
+   "version": "1.8.2",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/drawdb-io/drawdb",
+   "stars": 40336,
+   "codeLines": 30850,
+   "episodes": 79,
+   "programEpisodes": 36,
+   "guiEpisodes": 43,
+   "frontend": 225,
+   "backend": 1174,
+   "interfaces": [
+    "browser GUI",
+    "file upload, drop and download",
+    "clipboard read and write",
+    "lifecycle controls"
+   ]
+  },
+  {
+   "id": "ittools",
+   "name": "IT-Tools",
+   "version": "2024.10.22",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/CorentinTh/it-tools",
+   "stars": 41303,
+   "codeLines": 15072,
+   "episodes": 122,
+   "programEpisodes": 89,
+   "guiEpisodes": 33,
+   "frontend": 139,
+   "backend": 1729,
+   "interfaces": [
+    "browser GUI",
+    "file upload, drop and download",
+    "clipboard",
+    "page clock",
+    "lifecycle controls"
+   ]
+  },
+  {
+   "id": "jsoneditor",
+   "name": "JSON Editor",
+   "version": "10.4.3",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/josdejong/jsoneditor",
+   "stars": 12267,
+   "codeLines": 12701,
+   "episodes": 128,
+   "programEpisodes": 77,
+   "guiEpisodes": 51,
+   "frontend": 275,
+   "backend": 2251,
+   "interfaces": [
+    "browser GUI",
+    "documented JavaScript API",
+    "file upload/drop and JSON downloads"
+   ]
+  },
+  {
+   "id": "piskel",
+   "name": "Piskel",
+   "version": "0.15.0",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/piskelapp/piskel",
+   "stars": 12997,
+   "codeLines": 26702,
+   "episodes": 91,
+   "programEpisodes": 41,
+   "guiEpisodes": 50,
+   "frontend": 216,
+   "backend": 1278,
+   "interfaces": [
+    "browser GUI",
+    "sprite-coordinate input",
+    "JavaScript document API",
+    "file upload/drop and downloads"
+   ]
+  },
+  {
+   "id": "stackedit",
+   "name": "StackEdit",
+   "version": "5.15.4",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/benweet/stackedit",
+   "stars": 23102,
+   "codeLines": 25685,
+   "episodes": 102,
+   "programEpisodes": 55,
+   "guiEpisodes": 47,
+   "frontend": 273,
+   "backend": 1260,
+   "interfaces": [
+    "browser GUI",
+    "embedding messages",
+    "clipboard text and rich HTML paste",
+    "file upload/drop and downloads"
+   ]
+  },
+  {
+   "id": "svgedit",
+   "name": "SVG-edit",
+   "version": "7.4.2",
+   "category": "browser-frontend-app",
+   "repository": "https://github.com/SVG-Edit/svgedit",
+   "stars": 7903,
+   "codeLines": 29413,
+   "episodes": 51,
+   "programEpisodes": 14,
+   "guiEpisodes": 37,
+   "frontend": 236,
+   "backend": 602,
+   "interfaces": [
+    "browser GUI",
+    "SVG editor JavaScript API",
+    "file upload, drop and download",
+    "lifecycle controls"
+   ]
+  },
+  {
+   "id": "cherrytree",
+   "name": "CherryTree",
+   "version": "1.7.2",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/giuspen/cherrytree",
+   "stars": 4002,
+   "codeLines": 47998,
+   "episodes": 109,
+   "programEpisodes": 22,
+   "guiEpisodes": 87,
+   "frontend": 184,
+   "backend": 1095,
+   "interfaces": [
+    "GTK desktop GUI",
+    "document exchange",
+    "clipboard",
+    "command-line document opening/export"
+   ]
+  },
+  {
+   "id": "gnumeric",
+   "name": "Gnumeric",
+   "version": "1.12.62",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/GNOME/gnumeric",
+   "stars": 105,
+   "codeLines": 349496,
+   "episodes": 99,
+   "programEpisodes": 17,
+   "guiEpisodes": 82,
+   "frontend": 193,
+   "backend": 2396,
+   "interfaces": [
+    "GTK desktop GUI",
+    "document exchange",
+    "clipboard",
+    "ssconvert/ssindex/ssgrep/ssdiff command-line tools"
+   ]
+  },
+  {
+   "id": "joplin",
+   "name": "Joplin",
+   "version": "3.7.21",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/laurent22/joplin",
+   "stars": 57227,
+   "codeLines": 239462,
+   "episodes": 70,
+   "programEpisodes": 11,
+   "guiEpisodes": 59,
+   "frontend": 196,
+   "backend": 1583,
+   "interfaces": [
+    "Electron/React desktop GUI",
+    "local Data API",
+    "document exchange",
+    "clipboard"
+   ]
+  },
+  {
+   "id": "marktext",
+   "name": "MarkText",
+   "version": "0.23.0",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/marktext/marktext",
+   "stars": 64127,
+   "codeLines": 95890,
+   "episodes": 59,
+   "programEpisodes": 30,
+   "guiEpisodes": 29,
+   "frontend": 30,
+   "backend": 354,
+   "interfaces": [
+    "Electron desktop GUI",
+    "document-opening command-line arguments",
+    "document exchange",
+    "clipboard"
+   ]
+  },
+  {
+   "id": "moneymanagerex",
+   "name": "Money Manager Ex",
+   "version": "1.9.4",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/moneymanagerex/moneymanagerex",
+   "stars": 2293,
+   "codeLines": 96730,
+   "episodes": 93,
+   "programEpisodes": 3,
+   "guiEpisodes": 90,
+   "frontend": 175,
+   "backend": 1882,
+   "interfaces": [
+    "desktop GUI (wxWidgets on GTK)",
+    "document exchange and clipboard text"
+   ]
+  },
+  {
+   "id": "xournal",
+   "name": "Xournal++",
+   "version": "1.3.8",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/xournalpp/xournalpp",
+   "stars": 15687,
+   "codeLines": 78894,
+   "episodes": 104,
+   "programEpisodes": 16,
+   "guiEpisodes": 88,
+   "frontend": 198,
+   "backend": 1740,
+   "interfaces": [
+    "desktop GUI (GTK)",
+    "command line",
+    "document exchange and clipboard text/images"
+   ]
+  },
+  {
+   "id": "zim",
+   "name": "Zim",
+   "version": "0.77.2",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/zim-desktop-wiki/zim-desktop-wiki",
+   "stars": 2206,
+   "codeLines": 44421,
+   "episodes": 57,
+   "programEpisodes": 14,
+   "guiEpisodes": 43,
+   "frontend": 123,
+   "backend": 667,
+   "interfaces": [
+    "desktop GUI (GTK)",
+    "command line",
+    "notebook/document exchange and clipboard text"
+   ]
+  },
+  {
+   "id": "zotero",
+   "name": "Zotero",
+   "version": "10.0.6",
+   "category": "desktop-document-app",
+   "repository": "https://github.com/zotero/zotero",
+   "stars": 15977,
+   "codeLines": 184575,
+   "episodes": 115,
+   "programEpisodes": 44,
+   "guiEpisodes": 71,
+   "frontend": 138,
+   "backend": 1660,
+   "interfaces": [
+    "desktop GUI (Gecko/XUL)",
+    "local Web API",
+    "document exchange and clipboard text/HTML/images"
+   ]
+  },
+  {
+   "id": "audacity",
+   "name": "Audacity",
+   "version": "2.4.2",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/audacity/audacity",
+   "stars": 19100,
+   "codeLines": 226177,
+   "episodes": 72,
+   "programEpisodes": 42,
+   "guiEpisodes": 30,
+   "frontend": 70,
+   "backend": 3506,
+   "interfaces": [
+    "desktop GUI (wxWidgets)",
+    "scripting pipe",
+    "audio/label/project document exchange"
+   ]
+  },
+  {
+   "id": "darktable",
+   "name": "darktable",
+   "version": "5.6.2",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/darktable-org/darktable",
+   "stars": 13470,
+   "codeLines": 406913,
+   "episodes": 80,
+   "programEpisodes": 39,
+   "guiEpisodes": 41,
+   "frontend": 103,
+   "backend": 1343,
+   "interfaces": [
+    "desktop GUI (GTK 3)",
+    "darktable-cli",
+    "document exchange and XMP sidecars"
+   ]
+  },
+  {
+   "id": "hydrogen",
+   "name": "Hydrogen",
+   "version": "1.2.7",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/hydrogen-music/hydrogen",
+   "stars": 1356,
+   "codeLines": 84970,
+   "episodes": 52,
+   "programEpisodes": 13,
+   "guiEpisodes": 39,
+   "frontend": 97,
+   "backend": 1021,
+   "interfaces": [
+    "desktop GUI (Qt)",
+    "OSC over UDP",
+    "command line (h2cli)",
+    "document exchange and settings"
+   ]
+  },
+  {
+   "id": "lmms",
+   "name": "LMMS",
+   "version": "1.2.2",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/LMMS/lmms",
+   "stars": 10685,
+   "codeLines": 112317,
+   "episodes": 56,
+   "programEpisodes": 25,
+   "guiEpisodes": 31,
+   "frontend": 84,
+   "backend": 1219,
+   "interfaces": [
+    "desktop GUI (Qt)",
+    "command-line render/rendertracks/dump/upgrade",
+    "document exchange and settings"
+   ]
+  },
+  {
+   "id": "musescorestudio",
+   "name": "MuseScore Studio",
+   "version": "4.7.6",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/musescore/MuseScore",
+   "stars": 15437,
+   "codeLines": 684602,
+   "episodes": 51,
+   "programEpisodes": 10,
+   "guiEpisodes": 41,
+   "frontend": 45,
+   "backend": 807,
+   "interfaces": [
+    "Qt Quick desktop GUI",
+    "score-conversion command line",
+    "score/document exchange"
+   ]
+  },
+  {
+   "id": "musicbrainzpicard",
+   "name": "MusicBrainz Picard",
+   "version": "3.0.3",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/metabrainz/picard",
+   "stars": 5382,
+   "codeLines": 86748,
+   "episodes": 48,
+   "programEpisodes": 5,
+   "guiEpisodes": 43,
+   "frontend": 92,
+   "backend": 1015,
+   "interfaces": [
+    "Qt Widgets desktop GUI",
+    "remote commands",
+    "picard-cli",
+    "media/profile/session exchange"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "version": "1.2.31",
+   "category": "desktop-media-app",
+   "repository": "https://github.com/strawberrymusicplayer/strawberry",
+   "stars": 4085,
+   "codeLines": 142733,
+   "episodes": 75,
+   "programEpisodes": 37,
+   "guiEpisodes": 38,
+   "frontend": 98,
+   "backend": 1865,
+   "interfaces": [
+    "Qt 6 desktop GUI",
+    "MPRIS2",
+    "command line",
+    "media/playlist exchange"
+   ]
+  },
+  {
+   "id": "calcurse",
+   "name": "calcurse",
+   "version": "4.8.2",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/lfos/calcurse",
+   "stars": 1321,
+   "codeLines": 19247,
+   "episodes": 123,
+   "programEpisodes": 72,
+   "guiEpisodes": 51,
+   "frontend": 120,
+   "backend": 1206,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "command line",
+    "home-directory file exchange",
+    "user documentation"
+   ]
+  },
+  {
+   "id": "cmus",
+   "name": "cmus",
+   "version": "2.13.0",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/cmus/cmus",
+   "stars": 6296,
+   "codeLines": 42300,
+   "episodes": 192,
+   "programEpisodes": 126,
+   "guiEpisodes": 66,
+   "frontend": 133,
+   "backend": 1410,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "native Unix control socket",
+    "command-line options",
+    "media and state file exchange",
+    "user manuals"
+   ]
+  },
+  {
+   "id": "lazygit",
+   "name": "lazygit",
+   "version": "0.66.2",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/jesseduffield/lazygit",
+   "stars": 83947,
+   "codeLines": 68132,
+   "episodes": 221,
+   "programEpisodes": 130,
+   "guiEpisodes": 91,
+   "frontend": 111,
+   "backend": 709,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "Git inspection and repository setup",
+    "workspace and state file access",
+    "command-line options",
+    "OSC 52 clipboard"
+   ]
+  },
+  {
+   "id": "micro",
+   "name": "micro",
+   "version": "2.0.15",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/micro-editor/micro",
+   "stars": 29914,
+   "codeLines": 18319,
+   "episodes": 225,
+   "programEpisodes": 106,
+   "guiEpisodes": 119,
+   "frontend": 126,
+   "backend": 1295,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "command line",
+    "workspace and configuration files"
+   ]
+  },
+  {
+   "id": "newsboat",
+   "name": "Newsboat",
+   "version": "2.45",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/newsboat/newsboat",
+   "stars": 3945,
+   "codeLines": 43649,
+   "episodes": 161,
+   "programEpisodes": 134,
+   "guiEpisodes": 27,
+   "frontend": 117,
+   "backend": 1227,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "command line",
+    "home files",
+    "SQLite cache",
+    "local feed HTTP input"
+   ]
+  },
+  {
+   "id": "taskwarriortui",
+   "name": "taskwarrior-tui",
+   "version": "0.27.0",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/kdheepak/taskwarrior-tui",
+   "stars": 2159,
+   "codeLines": 10060,
+   "episodes": 141,
+   "programEpisodes": 71,
+   "guiEpisodes": 70,
+   "frontend": 100,
+   "backend": 1184,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "Taskwarrior command line"
+   ]
+  },
+  {
+   "id": "tig",
+   "name": "Tig",
+   "version": "2.6.1",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/jonas/tig",
+   "stars": 13385,
+   "codeLines": 20560,
+   "episodes": 272,
+   "programEpisodes": 179,
+   "guiEpisodes": 93,
+   "frontend": 124,
+   "backend": 1064,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "native console and grep",
+    "command line and pager",
+    "Git repository and file inspection"
+   ]
+  },
+  {
+   "id": "visidata",
+   "name": "VisiData",
+   "version": "3.4",
+   "category": "terminal-tui-app",
+   "repository": "https://github.com/saulpw/visidata",
+   "stars": 9475,
+   "codeLines": 29968,
+   "episodes": 171,
+   "programEpisodes": 51,
+   "guiEpisodes": 120,
+   "frontend": 124,
+   "backend": 1308,
+   "interfaces": [
+    "terminal UI (PTY)",
+    "batch command line",
+    "workspace files and input history"
+   ]
+  }
+ ],
+ "configs": [
+  {
+   "model": "Claude Sonnet 5.5",
+   "vendor": "claude",
+   "effort": "max",
+   "overall": 69.14412558678103,
+   "categories": {
+    "fullstack-web-app": 84.87093341719508,
+    "browser-frontend-app": 64.31811743472039,
+    "desktop-document-app": 62.26688282346,
+    "desktop-media-app": 48.32761053139204,
+    "terminal-tui-app": 84.69761930500819
+   },
+   "costUsd": 580.0824180783792,
+   "costBasis": "recorded",
+   "pareto": true
+  },
+  {
+   "model": "GPT-6 Astra",
+   "vendor": "openai",
+   "effort": "max",
+   "overall": 67.36442102081062,
+   "categories": {
+    "fullstack-web-app": 69.60698604412121,
+    "browser-frontend-app": 55.637620484113896,
+    "desktop-document-app": 69.39901464040908,
+    "desktop-media-app": 52.589020223474,
+    "terminal-tui-app": 86.5570091730946
+   },
+   "costUsd": 242.66863070270267,
+   "costBasis": "token-price",
+   "pareto": true
+  },
+  {
+   "model": "Claude Opus 5.5",
+   "vendor": "claude",
+   "effort": "max",
+   "overall": 67.19442386143419,
+   "categories": {
+    "fullstack-web-app": 70.91406734875574,
+    "browser-frontend-app": 70.68392544282372,
+    "desktop-document-app": 64.90727648521819,
+    "desktop-media-app": 47.26852792399011,
+    "terminal-tui-app": 80.60872824779156
+   },
+   "costUsd": 230.74338678378385,
+   "costBasis": "recorded",
+   "pareto": true
+  },
+  {
+   "model": "GPT-6.1 Sol",
+   "vendor": "openai",
+   "effort": "max",
+   "overall": 64.55036972884002,
+   "categories": {
+    "fullstack-web-app": 65.60739096619413,
+    "browser-frontend-app": 60.47756594888097,
+    "desktop-document-app": 62.012396483603716,
+    "desktop-media-app": 48.49393347082423,
+    "terminal-tui-app": 83.77653442461944
+   },
+   "costUsd": 38.02779379459457,
+   "costBasis": "token-price",
+   "pareto": true
+  },
+  {
+   "model": "GPT-6.1 Sol",
+   "vendor": "openai",
+   "effort": "high",
+   "overall": 63.65782528366745,
+   "categories": {
+    "fullstack-web-app": 66.436526585256,
+    "browser-frontend-app": 51.51298656884814,
+    "desktop-document-app": 65.69343960756991,
+    "desktop-media-app": 49.37518597182463,
+    "terminal-tui-app": 82.31489059420431
+   },
+   "costUsd": 41.967979816216214,
+   "costBasis": "token-price",
+   "pareto": false
+  },
+  {
+   "model": "Claude Opus 5.5",
+   "vendor": "claude",
+   "effort": "high",
+   "overall": 62.688071282906485,
+   "categories": {
+    "fullstack-web-app": 70.01733897081515,
+    "browser-frontend-app": 70.7673184099102,
+    "desktop-document-app": 53.82132477415541,
+    "desktop-media-app": 41.01153025312689,
+    "terminal-tui-app": 77.03934072966636
+   },
+   "costUsd": 161.2434942864865,
+   "costBasis": "recorded",
+   "pareto": false
+  },
+  {
+   "model": "GPT-6 Astra",
+   "vendor": "openai",
+   "effort": "high",
+   "overall": 62.12308943381518,
+   "categories": {
+    "fullstack-web-app": 71.15080720135073,
+    "browser-frontend-app": 48.34030083653488,
+    "desktop-document-app": 64.10744762473712,
+    "desktop-media-app": 45.185166374242,
+    "terminal-tui-app": 79.12010089604645
+   },
+   "costUsd": 204.05926832432434,
+   "costBasis": "token-price",
+   "pareto": false
+  },
+  {
+   "model": "Claude Opus 5.5",
+   "vendor": "claude",
+   "effort": "low",
+   "overall": 57.779574944722846,
+   "categories": {
+    "fullstack-web-app": 63.87389039124507,
+    "browser-frontend-app": 59.89409615915237,
+    "desktop-document-app": 46.14944284236101,
+    "desktop-media-app": 39.34745180123331,
+    "terminal-tui-app": 78.35508271930523
+   },
+   "costUsd": 77.99174430270273,
+   "costBasis": "recorded",
+   "pareto": false
+  },
+  {
+   "model": "Claude Sonnet 5.5",
+   "vendor": "claude",
+   "effort": "high",
+   "overall": 57.55819991739893,
+   "categories": {
+    "fullstack-web-app": 53.014023738271355,
+    "browser-frontend-app": 61.9368927667183,
+    "desktop-document-app": 53.8601641861025,
+    "desktop-media-app": 42.46025076697346,
+    "terminal-tui-app": 74.61173906889985
+   },
+   "costUsd": 109.92064447027035,
+   "costBasis": "recorded",
+   "pareto": false
+  },
+  {
+   "model": "GPT-6 Astra",
+   "vendor": "openai",
+   "effort": "low",
+   "overall": 49.703140004927135,
+   "categories": {
+    "fullstack-web-app": 56.47868047689782,
+    "browser-frontend-app": 38.1626263984776,
+    "desktop-document-app": 45.45457750702776,
+    "desktop-media-app": 38.12600937811022,
+    "terminal-tui-app": 68.25104329396031
+   },
+   "costUsd": 34.117164216216224,
+   "costBasis": "token-price",
+   "pareto": true
+  },
+  {
+   "model": "GPT-6.1 Sol",
+   "vendor": "openai",
+   "effort": "low",
+   "overall": 45.03148466329686,
+   "categories": {
+    "fullstack-web-app": 49.931147243007146,
+    "browser-frontend-app": 30.93472120737615,
+    "desktop-document-app": 40.625490460303446,
+    "desktop-media-app": 36.15532366792871,
+    "terminal-tui-app": 65.2515830039215
+   },
+   "costUsd": 7.855863275675675,
+   "costBasis": "token-price",
+   "pareto": true
+  },
+  {
+   "model": "Claude Sonnet 5.5",
+   "vendor": "claude",
+   "effort": "low",
+   "overall": 35.09234326611277,
+   "categories": {
+    "fullstack-web-app": 34.37932190265372,
+    "browser-frontend-app": 33.87340505133289,
+    "desktop-document-app": 21.927330289191634,
+    "desktop-media-app": 10.055555555555555,
+    "terminal-tui-app": 71.85501012073053
+   },
+   "costUsd": 18.99745547027027,
+   "costBasis": "recorded",
+   "pareto": false
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "vendor": "kimi",
+   "effort": "max",
+   "overall": 33.97973369326177,
+   "categories": {
+    "fullstack-web-app": 35.00321674899605,
+    "browser-frontend-app": 24.150238539171273,
+    "desktop-document-app": 26.765108629401364,
+    "desktop-media-app": 21.694818953222313,
+    "terminal-tui-app": 59.648919740718384
+   },
+   "costUsd": 24.70596974375615,
+   "costBasis": "official-price",
+   "pareto": false
+  },
+  {
+   "model": "GPT-6 Luna",
+   "vendor": "openai",
+   "effort": "max",
+   "overall": 22.012614289279053,
+   "categories": {
+    "fullstack-web-app": 26.555472094987632,
+    "browser-frontend-app": 13.5369047722981,
+    "desktop-document-app": 17.447515047135294,
+    "desktop-media-app": 11.667959491488904,
+    "terminal-tui-app": 39.070531726852515
+   },
+   "costUsd": 1.5914507129729725,
+   "costBasis": "token-price",
+   "pareto": true
+  },
+  {
+   "model": "DeepSeek-V4.1-Flash-1017",
+   "vendor": "deepseek",
+   "effort": "max",
+   "overall": 21.901291975347355,
+   "categories": {
+    "fullstack-web-app": 33.326294861650865,
+    "browser-frontend-app": 15.363013456256446,
+    "desktop-document-app": 18.13070248813667,
+    "desktop-media-app": 12.498694349534686,
+    "terminal-tui-app": 29.623270563833103
+   },
+   "costUsd": 1.691637256973353,
+   "costBasis": "official-price",
+   "pareto": false
+  },
+  {
+   "model": "HY4",
+   "vendor": "hunyuan",
+   "effort": "max",
+   "overall": 19.865041494140595,
+   "categories": {
+    "fullstack-web-app": 17.0021214061551,
+    "browser-frontend-app": 13.931169897804127,
+    "desktop-document-app": 18.485874688031075,
+    "desktop-media-app": 6.148441427853193,
+    "terminal-tui-app": 40.943426082033305
+   },
+   "costUsd": 10.76248505002649,
+   "costBasis": "official-price",
+   "pareto": false
+  },
+  {
+   "model": "Doubao-Seed-Evolving-1105",
+   "vendor": "doubao",
+   "effort": "high",
+   "overall": 17.229907188410685,
+   "categories": {
+    "fullstack-web-app": 25.269654029659623,
+    "browser-frontend-app": 11.286308616187156,
+    "desktop-document-app": 16.801813539980827,
+    "desktop-media-app": 5.1543950913698815,
+    "terminal-tui-app": 26.389944186354025
+   },
+   "costUsd": 19.752293293889732,
+   "costBasis": "official-price",
+   "pareto": false
+  },
+  {
+   "model": "Qwen3.8 Max",
+   "vendor": "qwen",
+   "effort": "xhigh",
+   "overall": 15.94307824388411,
+   "categories": {
+    "fullstack-web-app": 22.492168078696796,
+    "browser-frontend-app": 8.502659300687354,
+    "desktop-document-app": 12.35334775759668,
+    "desktop-media-app": 5.656593406593407,
+    "terminal-tui-app": 29.313395932636972
+   },
+   "costUsd": 31.26266920677455,
+   "costBasis": "official-price",
+   "pareto": false
+  },
+  {
+   "model": "GLM 5.3 Flash",
+   "vendor": "glm",
+   "effort": "max",
+   "overall": 13.61832779763924,
+   "categories": {
+    "fullstack-web-app": 28.839411663173415,
+    "browser-frontend-app": 7.722034593151547,
+    "desktop-document-app": 12.300853674490778,
+    "desktop-media-app": 3.2063312504488977,
+    "terminal-tui-app": 15.887107071163573
+   },
+   "costUsd": 4.951944893400819,
+   "costBasis": "official-price",
+   "pareto": false
+  },
+  {
+   "model": "GPT-6 Luna",
+   "vendor": "openai",
+   "effort": "low",
+   "overall": 4.347890756249596,
+   "categories": {
+    "fullstack-web-app": 2.1350507416081186,
+    "browser-frontend-app": 2.6785714285714284,
+    "desktop-document-app": 5.614362088923889,
+    "desktop-media-app": 2.0901360544217686,
+    "terminal-tui-app": 8.453844212204338
+   },
+   "costUsd": 0.0717700972972973,
+   "costBasis": "token-price",
+   "pareto": true
+  },
+  {
+   "model": "GPT-6 Luna",
+   "vendor": "openai",
+   "effort": "high",
+   "overall": 4.0692430227111664,
+   "categories": {
+    "fullstack-web-app": 2.288176304569747,
+    "browser-frontend-app": 2.3464733465895815,
+    "desktop-document-app": 5.053302210639393,
+    "desktop-media-app": 0.6887755102040817,
+    "terminal-tui-app": 9.108949753206767
+   },
+   "costUsd": 0.07012448540540542,
+   "costBasis": "token-price",
+   "pareto": true
+  }
+ ],
+ "ablation": {
+  "sonnet": {
+   "with": {
+    "overall": 69.14412558678103,
+    "categories": {
+     "fullstack-web-app": 84.87093341719508,
+     "browser-frontend-app": 64.31811743472039,
+     "desktop-document-app": 62.26688282346,
+     "desktop-media-app": 48.32761053139204,
+     "terminal-tui-app": 84.69761930500819
+    }
+   },
+   "without": {
+    "overall": 54.1855861713017,
+    "categories": {
+     "fullstack-web-app": 61.04818568011968,
+     "browser-frontend-app": 47.170557037000435,
+     "desktop-document-app": 48.79082851895429,
+     "desktop-media-app": 35.09666174161972,
+     "terminal-tui-app": 76.41652862191872
+    }
+   }
+  },
+  "opus": {
+   "with": {
+    "overall": 67.19442386143419
+   },
+   "without": {
+    "overall": 60.28115951426909
+   }
+  }
+ },
+ "behavior": {
+  "models": [
+   {
+    "model": "Claude Sonnet 5.5",
+    "actions": 6415.945945945946,
+    "actionsPerMinute": 14.156939355137206,
+    "minutes": 453.2014855045456,
+    "shares": {
+     "explore": 33.10535397326712,
+     "edit": 10.127767854165286,
+     "test": 25.160579182834656,
+     "other": 31.60629898973294
+    },
+    "counts": {
+     "explore": 2164.0720720720724,
+     "edit": 630.3153153153155,
+     "test": 1602.0720720720722,
+     "other": 2019.4864864864865
+    }
+   },
+   {
+    "model": "Claude Opus 5.5",
+    "actions": 1706.2432432432433,
+    "actionsPerMinute": 4.153401305231185,
+    "minutes": 410.8062568127572,
+    "shares": {
+     "explore": 26.73898147597892,
+     "edit": 15.12707930922897,
+     "test": 33.84466550462483,
+     "other": 24.289273710167272
+    },
+    "counts": {
+     "explore": 491.8558558558558,
+     "edit": 228.81531531531536,
+     "test": 543.1126126126127,
+     "other": 442.4594594594595
+    }
+   },
+   {
+    "model": "GPT-6 Astra",
+    "actions": 1511.8918918918919,
+    "actionsPerMinute": 3.3710747612884906,
+    "minutes": 448.48957645603133,
+    "shares": {
+     "explore": 38.68322397174687,
+     "edit": 14.674596083817601,
+     "test": 21.514631046674054,
+     "other": 25.127548897761482
+    },
+    "counts": {
+     "explore": 588.1801801801801,
+     "edit": 221.2342342342342,
+     "test": 320.5585585585586,
+     "other": 381.9189189189189
+    }
+   },
+   {
+    "model": "GPT-6.1 Sol",
+    "actions": 1727.3513513513512,
+    "actionsPerMinute": 3.7993210859784843,
+    "minutes": 454.6473731125797,
+    "shares": {
+     "explore": 36.00917722262806,
+     "edit": 13.522624148399512,
+     "test": 21.90193793213468,
+     "other": 28.566260696837734
+    },
+    "counts": {
+     "explore": 629.3153153153153,
+     "edit": 233.80180180180184,
+     "test": 370.77477477477476,
+     "other": 493.4594594594595
+    }
+   }
+  ],
+  "summary": {
+   "editShare": [
+    10.1,
+    15.1
+   ],
+   "exploreTestShare": [
+    57.9,
+    60.5
+   ],
+   "exploreTestToEdit": [
+    4.004979794324335,
+    5.75308735301812
+   ],
+   "actionRate": {
+    "top": 14.156939355137206,
+    "rest": [
+     3.3710747612884906,
+     4.153401305231185
+    ]
+   },
+   "minutes": [
+    410.8062568127572,
+    454.6473731125797
+   ],
+   "countCorrelation": [
+    0.3491450634307777,
+    0.4480319245419917
+   ],
+   "withinModelTest": {
+    "rho": 0.26250987926519176,
+    "low": 0.08078484712256279,
+    "high": 0.44660403182376274
+   },
+   "subagentShare": 88.18105227684403
+  },
+  "delegation": {
+   "sonnet": {
+    "model": "Claude Sonnet 5.5",
+    "ratios": {
+     "explore": 7.620697312902511,
+     "edit": 4.0987111892208565,
+     "test": 5.153596475975194,
+     "other": 9.243072736269173,
+     "all": 6.634155884079032
+    },
+    "subagentShare": 88.18105227684403,
+    "exploreShareOfGrowth": 51.54009532982638,
+    "web": {
+     "exploreWith": 3476.5238095238096,
+     "exploreWithout": 263.54761904761904,
+     "exploreRatio": 13.191254855903876,
+     "scoreWith": 84.87093341719508,
+     "scoreWithout": 61.048185680119694
+    },
+    "terminal": {
+     "exploreWith": 1233.6874999999998,
+     "exploreWithout": 204.375,
+     "exploreRatio": 6.036391437308867,
+     "scoreWith": 84.69761930500817,
+     "scoreWithout": 76.41652862191872
+    },
+    "checks": {
+     "authorWith": 374.35135135135135,
+     "authorWithout": 45.027027027027025,
+     "authorRatio": 8.313925570228092,
+     "executeWith": 1027.5405405405406,
+     "executeWithout": 266.7837837837838,
+     "executeRatio": 3.851585452335123
+    }
+   },
+   "opus": {
+    "model": "Claude Opus 5.5",
+    "ratios": {
+     "explore": 2.9168425270468803,
+     "edit": 1.5871582565224185,
+     "test": 1.774146556798117,
+     "other": 2.479327578373467,
+     "all": 2.1398162898688273
+    },
+    "subagentShare": 56.86746606263167,
+    "exploreShareOfGrowth": 50.123637887678115,
+    "web": {
+     "exploreWith": 1150.2380952380952,
+     "exploreWithout": 211.88095238095238,
+     "exploreRatio": 5.42869985391617,
+     "scoreWith": 70.91406734875572,
+     "scoreWithout": 64.49079122957973
+    },
+    "terminal": {
+     "exploreWith": 132.64583333333331,
+     "exploreWithout": 90.85416666666666,
+     "exploreRatio": 1.4599862416876863,
+     "scoreWith": 80.60872824779156,
+     "scoreWithout": 80.45344874468597
+    }
+   }
+  }
+ },
+ "selfAssessment": {
+  "timeRuns": 250,
+  "medianErrorWithoutClock": -40.64703671534858,
+  "earlyStops": 335,
+  "selfTestRuns": 60,
+  "selfTestPassRate": 97.17117887636819,
+  "actualTaskScore": 45.98898560765092
+ },
+ "humanValidation": {
+  "episodes": 370,
+  "configurations": 5,
+  "agreement": 92.79757054834833,
+  "adjudicatedDisagreements": 4
+ }
+}

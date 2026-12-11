@@ -1,0 +1,360 @@
+---
+/**
+ * ProgramBench Pro — project page. A dark hero built from the 37 reference
+ * applications, then the paper on paper: authors, what the benchmark asks,
+ * the leaderboard and its cost, the applications, how an episode is scored,
+ * the findings and the citation. Results use the paper's 2026-11-18 snapshot;
+ * validation and analysis follow the current manuscript through 2026-12-03.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Navbar from '@/components/navbar/navbar.astro';
+import AppWall from '@/components/programbench-pro/AppWall.astro';
+import Leaderboard from '@/components/programbench-pro/Leaderboard.astro';
+import ScoreCost from '@/components/programbench-pro/ScoreCost.astro';
+import TaskCatalog from '@/components/programbench-pro/TaskCatalog.astro';
+import { projectPath } from '@/lib/project-paths';
+import {
+  benchmark, repoUrl, paperUrl, title, question, description, asset, authors, affiliations, contact,
+  citation, categoryColor, fmt, thousands,
+} from '@/lib/programbench-pro';
+import '@/styles/programbench-pro.css';
+
+type Cat = keyof typeof categoryColor;
+const { totals, configs, categories, ablation, behavior, selfAssessment, humanValidation } = benchmark;
+const { models: behaviorModels, summary: behaviorSummary, delegation } = behavior;
+const best = configs.reduce((a, b) => (b.overall > a.overall ? b : a));
+const stats = [
+  { v: String(totals.tasks), k: 'real-world applications' },
+  { v: String(totals.categories), k: 'application categories' },
+  { v: String(totals.hours), unit: 'h', k: 'per task, from scratch' },
+  { v: fmt(best.overall), k: `best score · ${best.model}` },
+];
+
+// Finding 2: the four max-effort leaders (paper §3.3), per category, low to high.
+const leaders = [...configs].sort((a, b) => b.overall - a.overall).slice(0, 4);
+const spread = categories
+  .map(c => {
+    const v = leaders.map(l => l.categories[c.id as Cat]);
+    return { ...c, lo: Math.min(...v), hi: Math.max(...v) };
+  })
+  .sort((a, b) => b.hi - a.hi);
+const bestPerModel = [...new Set(configs.map(c => c.model))]
+  .map(model => ({ model, v: Math.max(...configs.filter(c => c.model === model).map(c => c.overall)) }))
+  .sort((a, b) => a.v - b.v);
+const below35 = bestPerModel.filter(m => m.v < 35).length;
+
+// The episode diagram: operations (o) and checkpoints (F frontend, B backend).
+const steps = ['o', 'o', 'F', 'o', 'B', 'o', 'o', 'F', 'B', 'o', 'F', 'B'];
+const failAt = 8;
+
+// Finding 4: scores with and without delegation, overall and where it matters most.
+const delegationScores = [
+  {
+    model: delegation.sonnet.model,
+    rows: [
+      { label: 'Overall', with: ablation.sonnet.with.overall, without: ablation.sonnet.without.overall },
+      { label: 'Full-stack web', with: delegation.sonnet.web.scoreWith, without: delegation.sonnet.web.scoreWithout },
+      { label: 'Terminal TUI', with: delegation.sonnet.terminal.scoreWith, without: delegation.sonnet.terminal.scoreWithout },
+    ],
+  },
+  {
+    model: delegation.opus.model,
+    rows: [
+      { label: 'Overall', with: ablation.opus.with.overall, without: ablation.opus.without.overall },
+      { label: 'Full-stack web', with: delegation.opus.web.scoreWith, without: delegation.opus.web.scoreWithout },
+      { label: 'Terminal TUI', with: delegation.opus.terminal.scoreWith, without: delegation.opus.terminal.scoreWithout },
+    ],
+  },
+];
+// Action counts are means; show them as whole actions, as the paper does.
+const count = (v: number) => thousands(Math.round(v));
+---
+
+<Layout projectHeader title={title} description={description}>
+  <div class="pbp-page">
+    <header class="pbp-hero" id="top" data-no-lightbox>
+      <AppWall />
+      <Navbar overlay activePath="/research" />
+      <div class="pbp-hero-inner">
+        <a class="pbp-back" href={projectPath('/research/')}>← Research</a>
+        <p class="pbp-eyebrow">Benchmark · Navers Lab · Einsia.AI</p>
+        <h1>ProgramBench <span>Pro</span></h1>
+        <p class="pbp-question">{question}</p>
+        <div class="pbp-actions">
+          {paperUrl
+            ? <a class="pbp-btn pbp-btn-primary" href={paperUrl} target="_blank" rel="noopener">Paper</a>
+            : <span class="pbp-btn pbp-btn-ghost" aria-disabled="true">Paper <small>coming soon</small></span>}
+          <a class="pbp-btn pbp-btn-primary" href={repoUrl} target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="pbp-btn pbp-btn-ghost" href="#leaderboard">Leaderboard</a>
+          <a class="pbp-btn pbp-btn-ghost" href="#applications">The 37 apps</a>
+        </div>
+        <dl class="pbp-stats">
+          {stats.map(s => (
+            <div>
+              <dt>{s.v}{s.unit && <small>{s.unit}</small>}</dt>
+              <dd>{s.k}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <section class="pbp-authors" aria-label="Authors">
+      <p class="pbp-author-list">
+        {authors.map((a, i) => (
+          <Fragment><span>{a.name}{a.marks && <sup>{a.marks}</sup>}</span>{i < authors.length - 1 && ', '}</Fragment>
+        ))}
+      </p>
+      <p class="pbp-affil">{affiliations.join(' · ')}</p>
+      <p class="pbp-marks"><sup>*</sup>Equal contribution <span>·</span> <sup>†</sup>Project lead <span>·</span> <sup>‡</sup>Corresponding authors <span>·</span> {contact}</p>
+    </section>
+
+    <div class="pbp-body">
+      <section class="pbp-section" id="overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Rebuild the application</h2>
+        <p class="pbp-intro">
+          The agent is given a running application. It must infer the requirements, design the system and
+          deliver an implementation that survives realistic use.
+        </p>
+        <figure class="pbp-figure">
+          <img src={asset('framework.webp')} width="2600" height="1125" loading="lazy" decoding="async"
+            alt="ProgramBench Pro overview: 37 applications across five categories; a coding agent interacts with and observes reference software whose source is hidden, then rebuilds it from scratch; an episode passes only when all frontend and backend checkpoints pass" />
+        </figure>
+      </section>
+
+      <section class="pbp-section" id="leaderboard" aria-labelledby="leaderboard-title">
+        <h2 id="leaderboard-title">Leaderboard</h2>
+        <p class="pbp-intro">
+          {totals.models} models in {totals.configurations} model–effort configurations, each scored on all
+          {' '}{totals.tasks} tasks. {best.model} (max) leads with {fmt(best.overall)}.
+        </p>
+        <Leaderboard class="pbp-wide" />
+        <h3 class="pbp-subhead">What a point costs</h3>
+        <ScoreCost class="pbp-wide" />
+      </section>
+
+      <section class="pbp-section" id="applications" aria-labelledby="applications-title">
+        <h2 id="applications-title">{totals.tasks} real-world applications</h2>
+        <p class="pbp-intro">
+          Each is an unmodified release of mature open-source software, run offline in its own container.
+          Together they carry {thousands(totals.stars)} GitHub stars.
+        </p>
+        <TaskCatalog class="pbp-wide" />
+      </section>
+
+      <section class="pbp-section" id="scoring" aria-labelledby="scoring-title">
+        <h2 id="scoring-title">An episode passes only if every checkpoint does</h2>
+        <p class="pbp-intro">
+          An episode replays one complete usage scenario from a clean state. Every checkpoint is compared
+          with the reference application, and a single mismatch fails the episode.
+        </p>
+        <figure class="pbp-episode pbp-wide">
+          <div class="pbp-episode-legend" aria-hidden="true">
+            <span><i class="pbp-dot-o" />Operation</span>
+            <span><i class="pbp-dot-f">F</i>Frontend checkpoint</span>
+            <span><i class="pbp-dot-b">B</i>Backend checkpoint</span>
+          </div>
+          {[false, true].map(fails => (
+            <div class="pbp-episode-row" data-fails={fails ? '' : undefined}>
+              <span class="pbp-episode-start">Clean state</span>
+              <ol class="pbp-episode-steps" aria-hidden="true">
+                {steps.map((s, i) => (
+                  <li class:list={[s === 'o' ? 'is-op' : 'is-check', s === 'F' ? 'is-f' : s === 'B' ? 'is-b' : '', fails && i === failAt && 'is-miss']}>
+                    {s !== 'o' && <span>{s}</span>}
+                  </li>
+                ))}
+              </ol>
+              <span class="pbp-episode-result">{fails ? 'fail · 0' : 'pass · 1'}</span>
+            </div>
+          ))}
+          <p class="pbp-sr">Example: an episode with twelve steps and six checkpoints passes when all six match the reference, and scores zero when one backend checkpoint does not.</p>
+        </figure>
+        <dl class="pbp-episode-how">
+          <div>
+            <dt>Frontend</dt>
+            <dd>An agentic verifier operates the candidate and compares each screen with the reference recording.</dd>
+          </div>
+          <div>
+            <dt>Backend</dt>
+            <dd>Deterministic scripts compare API, CLI and file outputs with frozen reference results.</dd>
+          </div>
+          <div>
+            <dt>Score</dt>
+            <dd>Episodes passed over episodes per task, averaged over the {totals.tasks} tasks.</dd>
+          </div>
+        </dl>
+        <dl class="pbp-validity">
+          <div><dt>98.4<small>%</small></dt><dd>oracle score of the reference applications</dd></div>
+          <div><dt>{fmt(humanValidation.agreement, 1)}<small>%</small></dt><dd>agreement with human labels on {humanValidation.episodes} episodes</dd></div>
+          <div><dt>0.9998</dt><dd>score correlation after swapping the verifier model</dd></div>
+        </dl>
+      </section>
+
+      <section class="pbp-section" id="findings" aria-labelledby="findings-title">
+        <h2 id="findings-title">What the runs reveal</h2>
+        <div class="pbp-findings pbp-wide">
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">1</p>
+            <div class="pbp-finding-text">
+              <h3>Complete software is still out of reach</h3>
+              <p>
+                No configuration reaches 70, and {below35} of {totals.models} models stay below 35 even at their best.
+                Models often build a feature but miss its variants.
+              </p>
+            </div>
+            <figure class="pbp-finding-fig">
+              <div class="pbp-strip" role="img" aria-label={`Best score of each model: ${bestPerModel.map(m => `${m.model} ${fmt(m.v)}`).join(', ')}`}>
+                <div class="pbp-strip-plot">
+                  {bestPerModel.map(m => <span class="pbp-strip-dot" style={`left:${m.v}%`} title={`${m.model} · ${fmt(m.v)}`} />)}
+                  <span class="pbp-strip-label" style={`left:${best.overall}%`}>{best.model} · {fmt(best.overall)}</span>
+                </div>
+                <div class="pbp-strip-axis" aria-hidden="true">
+                  {[0, 25, 50, 75, 100].map(t => <span style={`left:${t}%`}>{t}</span>)}
+                </div>
+              </div>
+              <figcaption class="pbp-fig-note">Best score of each of the {totals.models} models</figcaption>
+            </figure>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">2</p>
+            <div class="pbp-finding-text">
+              <h3>Interaction modality sets the difficulty</h3>
+              <p>
+                Terminal output can be diffed exactly; desktop and media applications must be read from screenshots
+                and processed audio or images. Terminal tasks score {fmt(spread[0].lo)}–{fmt(spread[0].hi)}, desktop
+                media {fmt(spread[spread.length - 1].lo)}–{fmt(spread[spread.length - 1].hi)}.
+              </p>
+            </div>
+            <figure class="pbp-finding-fig">
+              <ul class="pbp-range" aria-label="Category score range across the four leading configurations">
+                {spread.map(c => (
+                  <li style={`--c:${categoryColor[c.id as Cat]};--lo:${c.lo}%;--hi:${c.hi}%`}>
+                    <span class="pbp-range-k">{c.label}</span>
+                    <span class="pbp-range-track"><span /></span>
+                    <span class="pbp-range-v">{fmt(c.lo)}–{fmt(c.hi)}</span>
+                  </li>
+                ))}
+              </ul>
+              <figcaption class="pbp-fig-note">Score range of the four leading configurations</figcaption>
+            </figure>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">3</p>
+            <div class="pbp-finding-text">
+              <h3>Most of the work is looking and checking</h3>
+              <p>
+                Implementation is the smallest share of the work: {fmt(behaviorSummary.editShare[0])}–{fmt(behaviorSummary.editShare[1])}%
+                of tool actions, against {fmt(behaviorSummary.exploreTestToEdit[0])} to {fmt(behaviorSummary.exploreTestToEdit[1])}
+                times as many for exploration and testing. What tracks score is how much work a run does, not how it divides it.
+              </p>
+            </div>
+            <figure class="pbp-finding-fig">
+              <ul class="pbp-compose">
+                {behaviorModels.map(m => (
+                  <li aria-label={`${m.model}: exploration ${fmt(m.shares.explore)}%, implementation ${fmt(m.shares.edit)}%, testing ${fmt(m.shares.test)}%, other ${fmt(m.shares.other)}%; ${count(m.actions)} actions per task`}>
+                    <span class="pbp-compose-k">{m.model}</span>
+                    <span class="pbp-compose-bar" aria-hidden="true">
+                      <i class="is-explore" style={`width:${fmt(m.shares.explore, 1)}%`} />
+                      <i class="is-edit" style={`width:${fmt(m.shares.edit, 1)}%`} />
+                      <i class="is-test" style={`width:${fmt(m.shares.test, 1)}%`} />
+                      <i class="is-other" style={`width:${fmt(m.shares.other, 1)}%`} />
+                    </span>
+                    <span class="pbp-compose-total" aria-hidden="true">{count(m.actions)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="pbp-legend" aria-hidden="true">
+                <span><i class="is-explore" />Explore</span>
+                <span><i class="is-edit" />Implement</span>
+                <span><i class="is-test" />Test</span>
+                <span><i class="is-other" />Other</span>
+              </p>
+              <figcaption class="pbp-fig-note">Share of tool actions, per task · right: actions per task</figcaption>
+            </figure>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">4</p>
+            <div class="pbp-finding-text">
+              <h3>Subagents expand observation and verification</h3>
+              <p>
+                Delegation carries Sonnet's lead: without it, under the same budget, it falls
+                from {fmt(ablation.sonnet.with.overall)} to {fmt(ablation.sonnet.without.overall)}, and Opus
+                from {fmt(ablation.opus.with.overall)} to {fmt(ablation.opus.without.overall)}. What they add is
+                observation and verification: {fmt(delegation.sonnet.ratios.explore)} times the exploration actions,
+                and {fmt(delegation.sonnet.checks.authorRatio)} times the new checks.
+              </p>
+            </div>
+            <figure class="pbp-finding-fig">
+              <div class="pbp-scores">
+                {delegationScores.map(group => (
+                  <section>
+                    <p class="pbp-scores-model">{group.model}</p>
+                    <ul>
+                      {group.rows.map(row => (
+                        <li aria-label={`${group.model}, ${row.label}: ${fmt(row.with)} with subagents, ${fmt(row.without)} without`}>
+                          <span class="pbp-scores-k">{row.label}</span>
+                          <span class="pbp-scores-bars" aria-hidden="true">
+                            <span class="is-with" style={`width:${fmt(row.with, 1)}%`}><b>{fmt(row.with)}</b></span>
+                            <span class="is-without" style={`width:${fmt(row.without, 1)}%`}><b>{fmt(row.without)}</b></span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+              <p class="pbp-legend" aria-hidden="true">
+                <span><i class="is-with" />with subagents</span>
+                <span><i class="is-without" />without</span>
+              </p>
+              <figcaption class="pbp-fig-note">Scores at the same eight-hour budget</figcaption>
+            </figure>
+          </article>
+
+          <article class="pbp-finding">
+            <p class="pbp-finding-n">5</p>
+            <div class="pbp-finding-text">
+              <h3>Agents misjudge time and completion</h3>
+              <p>
+                Without a recent clock reading, agents {selfAssessment.medianErrorWithoutClock < 0 ? 'underestimate' : 'overestimate'} the
+                time left by a median of {fmt(Math.abs(selfAssessment.medianErrorWithoutClock), 1)} minutes, and
+                {' '}{selfAssessment.earlyStops} of {totals.runs} runs end with two or more hours unused. Their own tests pass
+                at {fmt(selfAssessment.selfTestPassRate)}%; hidden episodes give {fmt(selfAssessment.actualTaskScore)}.
+              </p>
+            </div>
+            <figure class="pbp-finding-fig">
+              <div class="pbp-claim">
+                <div><span class="pbp-claim-bar" style={`--v:${selfAssessment.selfTestPassRate}%`} /><p><b>{fmt(selfAssessment.selfTestPassRate)}%</b> self-reported test pass rate</p></div>
+                <div><span class="pbp-claim-bar is-real" style={`--v:${selfAssessment.actualTaskScore}%`} /><p><b>{fmt(selfAssessment.actualTaskScore)}</b> score on hidden episodes</p></div>
+              </div>
+              <figcaption class="pbp-fig-note">{selfAssessment.selfTestRuns} runs that report test counts</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section class="pbp-section" id="citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">Citation</h2>
+        <div class="pbp-cite pbp-wide">
+          <button type="button" class="pbp-copy" data-copy hidden>Copy</button>
+          <pre><code id="pbp-bibtex">{citation}</code></pre>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    import { initHero, initLeaderboard, initScoreCost, initCatalog, initCopy } from '@/scripts/programbench-pro';
+    initHero();
+    initLeaderboard();
+    initScoreCost();
+    initCatalog();
+    initCopy();
+  </script>
+</Layout>

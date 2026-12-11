@@ -17,6 +17,16 @@ export const INDEX_ROBOTS =
   "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 
 export const LAB_SEO_ROUTES: Record<string, LabSeo> = {
+  "/programbench-pro": {
+    title: "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+    ogTitle: "ProgramBench Pro",
+    description: "Coding agents rebuild 37 mature applications from black-box observation in eight hours. The best of 21 configurations scores 69.1.",
+    canonical: `${LAB_SITE_URL}/programbench-pro/`,
+    image: `${LAB_SITE_URL}/programbench-pro/og.jpg`,
+    imageAlt: "ProgramBench Pro: a wall of the 37 reference applications behind the question, can coding agents rebuild real-world applications?",
+    ogType: "article",
+    schemaTypes: ["ResearchProject"],
+  },
   "/visual-cipher-bench": {
     title: "Visual Cipher Bench | Long-Horizon Visual Reasoning",
     ogTitle: "Visual Cipher Bench",

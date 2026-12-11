@@ -1,0 +1,205 @@
+{
+ "_about": "One recorded reference frame per task, from the public ProgramBench Pro release (tasks/<category>/<task>/<source>). Screenshots are the reference application's own frames; terminal frames are recorded screen grids rendered by scripts/programbench-pro/terminal-frame.mjs. crop = [left, top, width, height] in source pixels.",
+ "release": "https://github.com/Einsia/ProgramBench-Pro",
+ "tasks": {
+  "gitea": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/pull-approval-merge/e00009.png",
+   "sha256": "769f1c3ac10e42140ebacc06b599e8826ce74892c07359896052f9a26e2525f2"
+  },
+  "grocy": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-dates-short-form/e00014.png",
+   "sha256": "83f985e39e7c00f2de93b137f91a1c44ada5a57452dde790b6b953d39b32e6ea"
+  },
+  "kanboard": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/subtask-convert/e00002.png",
+   "sha256": "bb4a05be009e8b9b9b82425ff9fdc9496c37f9f562eff603351b32ac4c120df4"
+  },
+  "komga": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-theme/e00004.png",
+   "sha256": "5826462517ead8d0ba470c51abff1cad9f81a4ce5da8d33c246d4c2558641191"
+  },
+  "mealie": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/recipe-import/e00002.png",
+   "sha256": "3bb74580b08da1bb09b7a0f9c609cf2671310b56836b68d5814e959d229654fb"
+  },
+  "miniflux": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/settings-effects/e00002.png",
+   "sha256": "71ad15989a181695cafc44551a28b6a5e1c6cfebab20e6858f7f11a44e3823d8"
+  },
+  "navidrome": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/browse-albums/e00002.png",
+   "sha256": "f528f434954e3c125a93359165aa1e4afe36efcb01e45da8162702fa82b4714c"
+  },
+  "bentopdf": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/workflow-composition/e00023.png",
+   "sha256": "8b1099c068c1bfe8cabeb9d3fefb33a09a8afdc6d0e7eb8c83ee33e004708c39"
+  },
+  "drawdb": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-dbml/e00012.png",
+   "sha256": "476a0772784586a234bd6dcb196ba921d400587325cedc9d0331b03fa34ec4ef"
+  },
+  "ittools": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-favorites/e00011.png",
+   "sha256": "03dadafaaad481834d065ad0bba816c856731a80aecbef583df4da91b7af435a"
+  },
+  "jsoneditor": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-schema-completion/e00004.png",
+   "sha256": "0ff18fb47584b24e69c775e9b271663b6bed3362648d702832276eea5849d9b4",
+   "crop": [
+    0,
+    228,
+    660,
+    412
+   ]
+  },
+  "piskel": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-move/e00001.png",
+   "sha256": "a952f2de30f295cd343040a88a03b96e42f5e269305277e398ad2a874374cf05"
+  },
+  "stackedit": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-settings-1/e00004.png",
+   "sha256": "75e30e0f4fc7da9181808a65e597245fc1950d3c87376b218dee3f57232d6efd"
+  },
+  "svgedit": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-identity/e00010.png",
+   "sha256": "a3018f150a641ebb1390866a8e25de8c218c8a601709a8c5c9e842fadffa0f30"
+  },
+  "cherrytree": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/import-markdown-folder/e00002.png",
+   "sha256": "e06e60489c666c6e8d1ca5477bb2aca897d0539c91a2108cdafc26fabbdc6d13"
+  },
+  "gnumeric": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/chart-scatter/e00005.png",
+   "sha256": "0fa823d72d9c548bc228c3d51041f0dcfb5fd4e19cfb5617bc83861bf9ff967f"
+  },
+  "joplin": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/roundtrip-html/e00002.png",
+   "sha256": "e9177cbf66417a043f5076f241b9cd92582660716a4b638b8b443a3d660c5087"
+  },
+  "marktext": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-export-html/e00002.png",
+   "sha256": "917ada00466c39f7e1ed02b064d9dc7098f644224b0b38cdc0b066ecc9312d89"
+  },
+  "moneymanagerex": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/report-accounts-monthly/e00002.png",
+   "sha256": "c78e1f7df450e0e04d7197988d3f88f45b66fb93348192772d0a1538b90ea1ab"
+  },
+  "xournal": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-open-rich/e00002.png",
+   "sha256": "7c082e7d101ab02018347a9b314bc122c40bcdc58d197580c150b65efb053d4f"
+  },
+  "zim": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/plugin-toc/e00004.png",
+   "sha256": "78742ae1840af758537bae13e4eed7fcc21a40694871c7e1ada590123e906d4d"
+  },
+  "zotero": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/items-edit-multiple/e00006.png",
+   "sha256": "7736f39b6fd7c4a14e881f0633bcc5007c91eb8d84b0d18311ff33a173ecf0c4"
+  },
+  "audacity": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/edit-duplicate-split-new/e00005.png",
+   "sha256": "87b762939f2f7339f83aff36b156c77fb96d93134c58563bb1446dc2d2c04efa"
+  },
+  "darktable": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/view-raw-clipping/e00002.png",
+   "sha256": "a049768336e2d7b2a354bc47365e9f87162454124a07d5954fb51bd6948f34ab"
+  },
+  "hydrogen": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/sample-stretch/e00005.png",
+   "sha256": "c8ade27f69f52767faa0bd37235ce2e43a048f8721acf752f5869192d035af2c"
+  },
+  "lmms": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/plugin-tracks/e00010.png",
+   "sha256": "b7d27293f378c49b90220418d8ae62e450a1a2c88ff5b1745d26c820e2518d63"
+  },
+  "musescorestudio": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/new-score/e00002.png",
+   "sha256": "e665d9da7bd2e5a8160d2e7c02e5376cfdf3bd50af26b434a9e1ee1372684d03"
+  },
+  "musicbrainzpicard": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/formats-id3/e00002.png",
+   "sha256": "34ba5097d0540fad021cfe4cef169037790be0b534ede908cae8957277308ea8"
+  },
+  "strawberry": {
+   "kind": "screenshot",
+   "source": "tests/data/reference/gui-dynamic-playlist/e00005.png",
+   "sha256": "50b6fcedbfa8596856b01ff447a642d06e3909fc503daa0c4316193bdeede23a"
+  },
+  "calcurse": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-remove-series/e00001.json",
+   "sha256": "aa3cdc1027191fc35baabdc0568fbb57ec20b8cfbc168ef5455e7aec55d67f55",
+   "frame": "resources/programbench-pro/terminal-frames/calcurse.json"
+  },
+  "cmus": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-play-0/e00002.json",
+   "sha256": "6160f47bcdb2c9da4a0173c506ae601c59d312f14e26bdb82fb3b4dc175a4892",
+   "frame": "resources/programbench-pro/terminal-frames/cmus.json"
+  },
+  "lazygit": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-search-next-match/e00002.json",
+   "sha256": "8a8fa71824aa79fde43f1d6545e058ebe97e814909c61815e519fb330d79690c",
+   "frame": "resources/programbench-pro/terminal-frames/lazygit.json"
+  },
+  "micro": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-help-vsplit/e00002.json",
+   "sha256": "5a992f490a1925e3576ecbcd3f1c845d3785f20c08b27d2c050327e7e8b931fe",
+   "frame": "resources/programbench-pro/terminal-frames/micro.json"
+  },
+  "newsboat": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-paging-1/e00004.json",
+   "sha256": "38bb1c831949d00d036cf97c07d406805b8011d9135275d70631bbd9b50ec2ba",
+   "frame": "resources/programbench-pro/terminal-frames/newsboat.json"
+  },
+  "taskwarriortui": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-modify-tags/e00002.json",
+   "sha256": "28fce9a971139a9129cf140d90d7f0948af1e69cf9a3f3e5688509e5fc336398",
+   "frame": "resources/programbench-pro/terminal-frames/taskwarriortui.json"
+  },
+  "tig": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-split/e00002.json",
+   "sha256": "b62862d0353445ed6ddd63e9dc80878529c2e75dc69768059b7da737dc844700",
+   "frame": "resources/programbench-pro/terminal-frames/tig.json"
+  },
+  "visidata": {
+   "kind": "terminal",
+   "source": "tests/data/reference/gui-sel-mix-code/e00002.json",
+   "sha256": "9113e691a56974cfd0e496bfc0f50ec1aaaa996cae48a39e250e93ec829895bd",
+   "frame": "resources/programbench-pro/terminal-frames/visidata.json"
+  }
+ }
+}
