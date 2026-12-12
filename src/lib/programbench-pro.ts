@@ -43,34 +43,36 @@ export const categoryLabel = Object.fromEntries(benchmark.categories.map(c => [c
 /** Paper author list (approved 2026-11-19, amended 2026-11-20). */
 /** Author order, marks and affiliation numbers follow the manuscript's title page. */
 export const authors: { name: string; marks?: string; affiliations: number[] }[] = [
-  { name: 'Deyao Hong', marks: '*†', affiliations: [1, 10] },
-  { name: 'Yixuan Shi', marks: '*', affiliations: [1, 10] },
-  { name: 'Yuchun Chen', marks: '*', affiliations: [1, 10] },
-  { name: 'Jiayi Jiang', marks: '*', affiliations: [1, 10] },
+  { name: 'Deyao Hong', marks: '*†', affiliations: [1, 11] },
+  { name: 'Yixuan Shi', marks: '*', affiliations: [1, 11] },
+  { name: 'Yuchun Chen', marks: '*', affiliations: [1, 11] },
+  { name: 'Jiayi Jiang', marks: '*', affiliations: [1, 11] },
   { name: 'Chengxing Xie', marks: '*', affiliations: [1] },
-  { name: 'Wenyi Li', affiliations: [10] },
-  { name: 'Zheng Jiang', affiliations: [1, 10] },
+  { name: 'Wenyi Li', affiliations: [11] },
+  { name: 'Zheng Jiang', affiliations: [1, 11] },
   { name: 'Erle Zhu', affiliations: [1] },
   { name: 'Junxiao Yang', affiliations: [1] },
   { name: 'Bo Zhang', affiliations: [1] },
   { name: 'Mingyu Su', affiliations: [1] },
-  { name: 'Mingju Gao', affiliations: [2, 10] },
-  { name: 'Yizhe Chi', affiliations: [10] },
-  { name: 'Xiangyang Wang', affiliations: [1, 10] },
-  { name: 'Youjie Zheng', affiliations: [1, 10] },
+  { name: 'Mingju Gao', affiliations: [2, 11] },
+  { name: 'Yizhe Chi', affiliations: [11] },
+  { name: 'Xiangyang Wang', affiliations: [1, 11] },
+  { name: 'Youjie Zheng', affiliations: [1, 11] },
   { name: 'Hengchang Liu', affiliations: [3] },
   { name: 'Junhao Wang', affiliations: [4] },
   { name: 'Yuchen Fan', affiliations: [5] },
-  { name: 'Sitian Tu', affiliations: [6] },
-  { name: 'Haonian Ji', affiliations: [8] },
-  { name: 'Huichi Zhou', affiliations: [6] },
-  { name: 'Mengyue Yang', affiliations: [7] },
-  { name: 'Lingrui Mei', affiliations: [9] },
-  { name: 'Huaxiu Yao', affiliations: [8] },
-  { name: 'Kaisen Yang', affiliations: [1, 10] },
-  { name: 'Calvin Xiao', marks: '‡', affiliations: [10] },
+  { name: 'Bingxiang He', affiliations: [1] },
+  { name: 'Cheng Qian', affiliations: [6] },
+  { name: 'Sitian Tu', affiliations: [7] },
+  { name: 'Haonian Ji', affiliations: [9] },
+  { name: 'Huichi Zhou', affiliations: [7] },
+  { name: 'Mengyue Yang', affiliations: [8] },
+  { name: 'Lingrui Mei', affiliations: [10] },
+  { name: 'Huaxiu Yao', affiliations: [9] },
+  { name: 'Kaisen Yang', affiliations: [1, 11] },
+  { name: 'Calvin Xiao', marks: '‡', affiliations: [11] },
   { name: 'Hongning Wang', marks: '‡', affiliations: [1] },
-  { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 10] },
+  { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 11] },
 ];
 /**
  * Numbered as in the manuscript: an author's affiliation n is affiliations[n - 1].
@@ -83,6 +85,7 @@ export const affiliations: { name: string; logo: string; width: number; height: 
   { name: 'Renmin University of China', logo: 'ruc.webp', width: 841, height: 168 },
   { name: 'The Chinese University of Hong Kong', logo: 'cuhk.webp', width: 941, height: 168 },
   { name: 'Shanghai Jiao Tong University', logo: 'sjtu.webp', width: 634, height: 168 },
+  { name: 'University of Illinois Urbana-Champaign', logo: 'uiuc.svg', width: 247, height: 66 },
   { name: 'University College London', logo: 'ucl.svg', width: 1394, height: 391 },
   { name: 'University of Bristol', logo: 'bristol.svg', width: 740, height: 216 },
   { name: 'University of North Carolina at Chapel Hill', logo: 'unc.svg', width: 232, height: 72 },
@@ -97,9 +100,10 @@ export const citation = `@misc{hong2026programbenchpro,
             Chengxing Xie and Wenyi Li and Zheng Jiang and Erle Zhu and
             Junxiao Yang and Bo Zhang and Mingyu Su and Mingju Gao and
             Yizhe Chi and Xiangyang Wang and Youjie Zheng and Hengchang Liu and
-            Junhao Wang and Yuchen Fan and Sitian Tu and Haonian Ji and
-            Huichi Zhou and Mengyue Yang and Lingrui Mei and Huaxiu Yao and
-            Kaisen Yang and Calvin Xiao and Hongning Wang and Huan-ang Gao},
+            Junhao Wang and Yuchen Fan and Bingxiang He and Cheng Qian and
+            Sitian Tu and Haonian Ji and Huichi Zhou and Mengyue Yang and
+            Lingrui Mei and Huaxiu Yao and Kaisen Yang and Calvin Xiao and
+            Hongning Wang and Huan-ang Gao},
   year   = {2026}
 }`;
 
