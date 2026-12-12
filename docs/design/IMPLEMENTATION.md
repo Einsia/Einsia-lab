@@ -190,11 +190,15 @@ Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅�
 坐标与截图：`.local/design-check/research-preview-layout/`；加载状态检查：`.local/design-check/research-images/`；通用检查：`.local/design-check/research-preview-layout-responsive/`；构建日志：`.local/design-check/research-preview-layout-build.log`。环境为本地生产预览、macOS Chrome；720px / DPR 2 是 200% 桌面重排等效检查，未验证原生缩放、跨浏览器或生产网络表现。构建仍保留既有 Three.js 大 chunk 提示。
 
 
-## SWE-sweep-GUI standalone page (2026-12-11)
+## SWE-sweep-GUI Astro page (2026-12-12)
 
-- Added the reviewed English project page at `/SWE-sweep-GUI/`, including six paper-derived WebP figures, the interactive results table, diagnostic conditions, figure preview, and citation copy.
-- Scoped design exception: this page retains the standalone typography, layout, and interactions explicitly reviewed and approved by the user, including their requested text removals. This exception applies only to `public/SWE-sweep-GUI/`.
-- All eight paper controls remain disabled arXiv placeholders. Set `ARXIV_URL` in the page's `script.js` when the real abstract URL is available. The payload contains ten regular files, approximately 670 kB; the local draft PDF and development notes are not included.
-- Validation: `node scripts/design-tokens.mjs --check` and the complete `npm run build` passed on the repository's locked dependencies (403 Astro pages). Site-output, WorkflowArena, Visual Cipher Bench, and ProgramBench Pro validators passed. All ten generated page files match their source bytes. Vite retains the existing large-chunk advisory.
-- The reviewed standalone page passed Chromium checks at 320, 390, 768, and 1440 pixels, with no page overflow or script errors; model filtering, domain sorting, diagnostic conditions, figure preview, and clipboard behavior were checked during implementation. Browser-native 200% zoom, cross-browser rendering, and production HTTP behavior were not tested.
-- Delivery is a separate `SWE-sweep-GUI` branch. Production deployment remains controlled by the existing main-branch workflow.
+The English page at `src/pages/SWE-sweep-GUI/index.astro` uses the lab shell, the December 11 paper and the Visual Cipher Bench chart and results-table patterns. The hero links to GitHub and the dataset. The arXiv link stays disabled until `paperUrl` is configured. Citation is visible on load. The page omits Evaluation setup.
+
+- `TaskGallery.astro` shows four offset, continuously looping rows of 28 tiles. Engineering has 26 apps and two linked posters. Only applications contribute to the 110 applications and 2,312 reference bugs. The progress rail accepts fractional values and wraps in both directions. Playback starts on load and slows down for reduced motion. The rail sits underneath the lanes. Only the playback button toggles automatic movement. Dragging temporarily controls the position. Each application has one focusable link per row. Without scripting each row scrolls natively.
+- `Authors.astro` follows the title and subtitle using ProgramBench Pro's author and affiliation layout. The names, contribution marks and three affiliations follow the paper. Tsinghua and Einsia logos come from ProgramBench Pro and the UIUC mark from RoboUniverse.
+- The gallery presents all 110 applications in framed portrait cards using `src/data/swe-sweep-apps.json`. The cards show a 3:2 crop above the app name, domain and bug count. Each links to a large screenshot. `GalleryPoster.astro` supplies the two illustrated brand posters.
+- The expanded results table left-aligns the Model column and centers all other columns. All (%) stays at the far right. `Citation.astro` highlights BibTeX fields and copies the original text.
+- The page uses 640 × 360 thumbnails and full-size WebP screenshots in `public/SWE-sweep-GUI/assets/apps/`. The first 24 use existing evidence. The other 86 use independent public-package desktop sessions. Only the images are published as page assets. Capture receipts and source metadata stay outside the public directory.
+- The Overview, time and coverage, and reproduction path SVGs preserve the paper's original artwork. The hints comparison retains the two-model matrix. No manuscript PDF is distributed with the page.
+
+The page is built with the rest of the site. The existing main-branch workflow controls production deployment.

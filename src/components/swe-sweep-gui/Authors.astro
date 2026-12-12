@@ -1,0 +1,94 @@
+---
+import { projectPath } from '@/lib/project-paths';
+
+// December 11 manuscript, title page. Institution numbers follow the order below.
+const authors = [
+  { name: 'Xiangyang Wang', marks: '*', affiliations: [1, 3] },
+  { name: 'Deyao Hong', marks: '*†', affiliations: [1, 3] },
+  { name: 'Yizhe Chi', affiliations: [1, 3] },
+  { name: 'Bingxiang He', affiliations: [1] },
+  { name: 'Cheng Qian', affiliations: [2] },
+  { name: 'Junxiao Yang', affiliations: [1] },
+  { name: 'Bo Zhang', affiliations: [1] },
+  { name: 'Yixuan Shi', affiliations: [1, 3] },
+  { name: 'Bo Peng', affiliations: [1, 3] },
+  { name: 'Fangzhou Xiong', affiliations: [1, 3] },
+  { name: 'Zheng Jiang', affiliations: [1, 3] },
+  { name: 'Qiran Liu', affiliations: [1] },
+  { name: 'Kaisen Yang', affiliations: [1, 3] },
+  { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 3] },
+  { name: 'Chun Yu', marks: '‡', affiliations: [1] },
+  { name: 'Calvin Xiao', marks: '‡', affiliations: [3] },
+];
+const affiliations = [
+  { name: 'Tsinghua University', logo: '/programbench-pro/institutions/thu.webp', width: 535, height: 168 },
+  { name: 'University of Illinois Urbana-Champaign', logo: '/robouniverse/institutions/uiuc.svg', width: 247, height: 66 },
+  { name: 'Einsia.AI', logo: '/programbench-pro/institutions/einsia.svg', width: 89, height: 24 },
+];
+---
+
+<section class="swe-authors" aria-label="Authors and affiliations">
+  <dl class="swe-credits">
+    <div class="swe-credit-row">
+      <dt>Authors</dt>
+      <dd>
+        <p class="swe-author-list">
+          {authors.map((author, i) => (
+            <Fragment><span>{author.name}<sup>{[...(author.marks ?? ''), ...author.affiliations].join(',')}</sup></span>{i < authors.length - 1 && ', '}</Fragment>
+          ))}
+        </p>
+        <p class="swe-marks">
+          <span><sup>*</sup>Equal contribution</span>
+          <span><sup>†</sup>Project lead</span>
+          <span><sup>‡</sup>Corresponding authors</span>
+        </p>
+      </dd>
+    </div>
+    <div class="swe-credit-row">
+      <dt>Affiliations</dt>
+      <dd>
+        <ol class="swe-institutions" data-no-lightbox>
+          {affiliations.map((institution, i) => (
+            <li title={institution.name}>
+              <sup>{i + 1}</sup>
+              <img src={projectPath(institution.logo)} width={institution.width} height={institution.height}
+                alt={institution.name} loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ol>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  /* ProgramBench Pro's credit rows, within the narrower SWE article. */
+  .swe-authors { margin-top: 18px; }
+  .swe-credits { display: grid; gap: 14px; }
+  .swe-credit-row { display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 6px 22px; align-items: start; }
+  .swe-credit-row dt { padding-top: 5px; font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--color-ink-3); }
+  .swe-author-list { text-wrap: balance; font-size: 17px; line-height: 1.75; color: var(--color-ink); }
+  .swe-author-list span { white-space: nowrap; }
+  .swe-author-list sup { margin-left: 2px; font-size: 0.64em; font-weight: 500; color: var(--color-ink-3); }
+  .swe-marks { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; color: var(--color-ink-3); }
+  .swe-marks sup { margin-right: 3px; font-size: 0.8em; font-weight: 600; color: var(--color-accent); }
+  .swe-institutions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 38px; }
+  .swe-institutions li { display: flex; align-items: center; gap: 8px; }
+  .swe-institutions sup { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+  .swe-institutions img { display: block; width: auto; height: 34px; }
+  .swe-institutions li:first-child img { height: 46px; }
+  .swe-institutions li:last-child img { height: 32px; }
+  @media (max-width: 767px) {
+    .swe-authors { margin-top: 14px; }
+    .swe-credits { gap: 10px; }
+    .swe-credit-row { grid-template-columns: minmax(0, 1fr); }
+    .swe-credit-row dt { padding-top: 0; }
+    .swe-author-list { font-size: 16px; line-height: 1.65; }
+    .swe-institutions { margin-top: 4px; gap: 12px 14px; }
+    .swe-institutions li { gap: 4px; }
+    .swe-institutions sup { top: 0; }
+    .swe-institutions img { height: 23px; }
+    .swe-institutions li:first-child img { height: 31px; }
+    .swe-institutions li:last-child img { height: 21px; }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import { projectPath } from '@/lib/project-paths';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const einsia = name === 'Einsia';
+---
+
+<div class:list={['print', einsia ? 'einsia' : 'sweep']} aria-hidden="true">
+  {einsia ? (
+    <>
+      <img class="wordmark" src={projectPath('/programbench-pro/institutions/einsia.svg')}
+        alt="" width="89" height="24" draggable="false" data-no-lightbox />
+      <svg class="folds" viewBox="0 0 200 172" fill="none" focusable="false">
+        {Array.from({ length: 27 }, (_, i) => (
+          <path
+            d={`M -8 ${8 + i * 5.1} C 57 ${-2 + i * 7.6} 73 ${175 - i * 6.5} 126 ${160 - i * 5.6} S 194 ${146 - i * 4.8} 216 ${59 + i * 4.5}`}
+            stroke={i < 9 ? '#96cabb' : i < 18 ? '#f6e9cd' : '#e3aa79'}
+            stroke-width="2.25"
+          />
+        ))}
+      </svg>
+    </>
+  ) : (
+    <>
+      <span class="title">SWE-sweep-<em>GUI</em></span>
+      <svg class="windows" viewBox="0 0 200 140" preserveAspectRatio="xMinYMax meet" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false">
+        {['#33726c', '#6ba29a', '#9dcaba', '#fff7dc'].map((fill, i) => (
+          <g transform={`translate(${-13 + i * 17} ${3 + i * 13})`}>
+            <rect x="0" y="0" width="126" height="94" rx="5" fill={fill} />
+            <path d="M0 17H126" />
+            <path d="M9 9H11 M17 9H19 M25 9H27" stroke-linecap="round" stroke-width="3" />
+          </g>
+        ))}
+        <path d="M55 78H110 M55 88H88 M55 98H98" stroke-width="4" />
+        <path d="M119 70L181 105L153 111L168 140L150 149L136 119L115 138Z"
+          fill="#f8975f" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+    </>
+  )}
+</div>
+
+<style>
+  .print {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    container-type: inline-size;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0;
+  }
+  .einsia { background: #103b36; }
+  .wordmark {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: auto;
+  }
+  .folds {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
+  .sweep {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    color: #123d39;
+    background: #b4e0ce;
+  }
+  .title {
+    margin: 7% 8% 0;
+    font: 700 13cqw/1 var(--lab-font-title);
+    white-space: nowrap;
+  }
+  .title em {
+    display: block;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 24cqw;
+    line-height: 0.98;
+  }
+  .windows { width: 100%; height: 100%; min-height: 0; }
+</style>

@@ -1,0 +1,495 @@
+{
+  "title": "SWE-sweep-GUI",
+  "paperTitle": "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+  "paperUrl": "",
+  "repoUrl": "https://github.com/Einsia/SWE-sweep-GUI",
+  "datasetUrl": "https://huggingface.co/datasets/Einsia/SWE-sweep-GUI",
+  "configurations": [
+    {
+      "model": "GPT-6.2-Astra",
+      "harness": "Codex CLI",
+      "effort": "max",
+      "eng": 11.71,
+      "media": 11.09,
+      "office": 9.24,
+      "system": 21.9,
+      "overall": 13.06,
+      "main": true
+    },
+    {
+      "model": "GPT-6.2-Astra",
+      "harness": "Codex CLI",
+      "effort": "high",
+      "eng": 6.49,
+      "media": 7.13,
+      "office": 5.16,
+      "system": 16.09,
+      "overall": 8.35
+    },
+    {
+      "model": "GPT-6.2-Astra",
+      "harness": "Codex CLI",
+      "effort": "low",
+      "eng": 0.36,
+      "media": 1.58,
+      "office": 1.63,
+      "system": 6.78,
+      "overall": 2.47
+    },
+    {
+      "model": "GPT-6.2-Sol",
+      "harness": "Codex CLI",
+      "effort": "max",
+      "eng": 7.21,
+      "media": 7.72,
+      "office": 8.02,
+      "system": 22.29,
+      "overall": 10.94,
+      "main": true
+    },
+    {
+      "model": "GPT-6.2-Sol",
+      "harness": "Codex CLI",
+      "effort": "high",
+      "eng": 4.14,
+      "media": 5.15,
+      "office": 3.53,
+      "system": 9.5,
+      "overall": 5.36
+    },
+    {
+      "model": "GPT-6.2-Sol",
+      "harness": "Codex CLI",
+      "effort": "low",
+      "eng": 1.98,
+      "media": 1.98,
+      "office": 1.09,
+      "system": 5.43,
+      "overall": 2.47
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "max",
+      "eng": 5.05,
+      "media": 4.95,
+      "office": 4.62,
+      "system": 17.25,
+      "overall": 7.61,
+      "main": true
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "high",
+      "eng": 4.5,
+      "media": 3.96,
+      "office": 3.53,
+      "system": 11.43,
+      "overall": 5.62
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "harness": "Claude Code",
+      "effort": "low",
+      "eng": 1.8,
+      "media": 1.39,
+      "office": 1.09,
+      "system": 6.78,
+      "overall": 2.6
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "harness": "Claude Code",
+      "effort": "max",
+      "eng": 3.6,
+      "media": 4.36,
+      "office": 2.45,
+      "system": 9.69,
+      "overall": 4.76,
+      "main": true
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "harness": "Claude Code",
+      "effort": "high",
+      "eng": 1.44,
+      "media": 0.99,
+      "office": 1.77,
+      "system": 5.04,
+      "overall": 2.25
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "harness": "Claude Code",
+      "effort": "low",
+      "eng": 0.36,
+      "media": 0.4,
+      "office": 0.41,
+      "system": 1.36,
+      "overall": 0.61
+    },
+    {
+      "model": "GPT-6-Luna",
+      "harness": "Codex CLI",
+      "effort": "max",
+      "eng": 0.36,
+      "media": 0.79,
+      "office": 0.41,
+      "system": 3.1,
+      "overall": 1.08,
+      "main": true
+    },
+    {
+      "model": "GPT-6-Luna",
+      "harness": "Codex CLI",
+      "effort": "high",
+      "eng": 0.36,
+      "media": 0,
+      "office": 0,
+      "system": 0.39,
+      "overall": 0.17
+    },
+    {
+      "model": "GPT-6-Luna",
+      "harness": "Codex CLI",
+      "effort": "low",
+      "eng": 0,
+      "media": 0,
+      "office": 0,
+      "system": 0.19,
+      "overall": 0.04
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "harness": "Claude Code",
+      "effort": "max",
+      "eng": 2.16,
+      "media": 2.57,
+      "office": 2.17,
+      "system": 8.14,
+      "overall": 3.59,
+      "main": true
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "harness": "Claude Code",
+      "effort": "max",
+      "eng": 3.24,
+      "media": 1.78,
+      "office": 1.22,
+      "system": 4.65,
+      "overall": 2.6,
+      "main": true
+    },
+    {
+      "model": "GLM 5.3 Flash",
+      "harness": "Claude Code",
+      "effort": "max",
+      "eng": 0.9,
+      "media": 0.2,
+      "office": 0.82,
+      "system": 2.13,
+      "overall": 0.99,
+      "main": true
+    },
+    {
+      "model": "Qwen4 Max",
+      "harness": "Claude Code",
+      "effort": "xhigh",
+      "eng": 1.8,
+      "media": 1.39,
+      "office": 1.36,
+      "system": 4.26,
+      "overall": 2.12,
+      "main": true
+    },
+    {
+      "model": "Tencent HY4",
+      "harness": "Claude Code",
+      "effort": "high",
+      "eng": 2.52,
+      "media": 1.98,
+      "office": 1.9,
+      "system": 7.17,
+      "overall": 3.24,
+      "main": true
+    },
+    {
+      "model": "Doubao-Seed-Evolving-1105",
+      "harness": "Claude Code",
+      "effort": "high",
+      "eng": 0.72,
+      "media": 0.99,
+      "office": 1.22,
+      "system": 3.68,
+      "overall": 1.6,
+      "main": true
+    }
+  ],
+  "modelStyles": {
+    "GPT-6.2-Astra": {
+      "color": "#285FC2",
+      "logo": "openai",
+      "vendor": "OpenAI",
+      "short": "GPT-6.2-Astra"
+    },
+    "GPT-6.2-Sol": {
+      "color": "#9547B1",
+      "logo": "openai",
+      "vendor": "OpenAI",
+      "short": "GPT-6.2-Sol"
+    },
+    "Claude Opus 5.5": {
+      "color": "#D46B38",
+      "logo": "claude",
+      "vendor": "Anthropic",
+      "short": "Claude Opus 5.5"
+    },
+    "Claude Sonnet 5.5": {
+      "color": "#BF8D16",
+      "logo": "claude",
+      "vendor": "Anthropic",
+      "short": "Claude Sonnet 5.5"
+    },
+    "GPT-6-Luna": {
+      "color": "#27936C",
+      "logo": "openai",
+      "vendor": "OpenAI",
+      "short": "GPT-6-Luna"
+    },
+    "Kimi K3.1 Pro": {
+      "color": "#566C8C",
+      "logo": "kimi",
+      "vendor": "Kimi",
+      "short": "Kimi K3.1 Pro"
+    },
+    "DeepSeek-V4.1-Flash-1017": {
+      "color": "#188C9F",
+      "logo": "deepseek",
+      "vendor": "DeepSeek",
+      "short": "DeepSeek-V4.1-Flash-1017"
+    },
+    "GLM 5.3 Flash": {
+      "color": "#70459C",
+      "logo": "glm",
+      "vendor": "Zhipu",
+      "short": "GLM 5.3 Flash"
+    },
+    "Qwen4 Max": {
+      "color": "#CB5079",
+      "logo": "qwen",
+      "vendor": "Qwen",
+      "short": "Qwen4 Max"
+    },
+    "Tencent HY4": {
+      "color": "#47888F",
+      "logo": "hunyuan",
+      "vendor": "Tencent",
+      "short": "Tencent HY4"
+    },
+    "Doubao-Seed-Evolving-1105": {
+      "color": "#4D8441",
+      "logo": "doubao",
+      "vendor": "Doubao",
+      "short": "Doubao-Seed-Evolving-1105"
+    }
+  },
+  "categories": [
+    {
+      "id": "eng",
+      "label": "Eng. & Sci."
+    },
+    {
+      "id": "media",
+      "label": "Graphics & Media"
+    },
+    {
+      "id": "office",
+      "label": "Office & Docs"
+    },
+    {
+      "id": "system",
+      "label": "System & Data"
+    }
+  ],
+  "citation": "@misc{wang2026swesweepgui,\n  title = {SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents},\n  author = {Wang, Xiangyang and Hong, Deyao and Chi, Yizhe and He, Bingxiang\n    and Qian, Cheng and Yang, Junxiao and Zhang, Bo and Shi, Yixuan\n    and Peng, Bo and Xiong, Fangzhou and Jiang, Zheng and Liu, Qiran\n    and Yang, Kaisen and Gao, Huan-ang and Yu, Chun and Xiao, Calvin},\n  year = {2026},\n  howpublished = {Manuscript, December 11, 2026},\n  url = {https://github.com/Einsia/SWE-sweep-GUI}\n}",
+  "gallery": [
+    {
+      "id": "eng",
+      "domain": "Engineering & science",
+      "apps": 26,
+      "bugs": 555,
+      "examples": [
+        {
+          "name": "ilastik",
+          "scene": "Cells",
+          "image": "ilastik-cells",
+          "alt": "ilastik displaying a cell image with a gold-and-blue pixel classification overlay."
+        },
+        {
+          "name": "OpenVSP",
+          "scene": "Wings",
+          "image": "openvsp-wing",
+          "alt": "OpenVSP displaying a wireframe wing and its geometry browser."
+        },
+        {
+          "name": "3D Slicer",
+          "scene": "Volumes",
+          "image": "slicer-volume",
+          "alt": "3D Slicer showing three sections of a sample volume alongside its 3D view."
+        },
+        {
+          "name": "LibreCAD",
+          "scene": "Geometry",
+          "image": "librecad-geometry",
+          "alt": "LibreCAD drawing canvas with colored lines and a diamond."
+        },
+        {
+          "name": "Orange",
+          "scene": "Workflow",
+          "image": "orange-workflow",
+          "alt": "Orange Canvas connecting a File widget to two Scatter Plot widgets."
+        },
+        {
+          "name": "PulseView",
+          "scene": "Signals",
+          "image": "pulseview-signals",
+          "alt": "PulseView with clock and data signals and two timing cursors on a logic trace."
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "domain": "Graphics & multimedia",
+      "apps": 28,
+      "bugs": 505,
+      "examples": [
+        {
+          "name": "LMMS",
+          "scene": "Synth",
+          "image": "lmms-oscillator",
+          "alt": "LMMS showing a Triple Oscillator synthesizer, song editor and controller rack."
+        },
+        {
+          "name": "Shotcut",
+          "scene": "Timeline",
+          "image": "shotcut-timeline",
+          "alt": "Shotcut displaying a blue-and-orange test frame in its preview, playlist, and video timeline."
+        },
+        {
+          "name": "Luminance HDR",
+          "scene": "Tone",
+          "image": "luminance-hdr-tonemap",
+          "alt": "Luminance HDR showing its tone mapping and processing controls before loading an image."
+        },
+        {
+          "name": "MusE",
+          "scene": "Piano roll",
+          "image": "muse-piano-roll",
+          "alt": "MusE Sequencer showing four MIDI notes in its piano roll."
+        },
+        {
+          "name": "nomacs",
+          "scene": "Image",
+          "image": "nomacs-image",
+          "alt": "nomacs displaying a two-color test image below its editing toolbar."
+        },
+        {
+          "name": "Carla",
+          "scene": "Rack",
+          "image": "carla-rack",
+          "alt": "Carla showing an audio plugin in the rack alongside the file browser."
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "domain": "Office & documents",
+      "apps": 28,
+      "bugs": 736,
+      "examples": [
+        {
+          "name": "TeXstudio",
+          "scene": "Preview",
+          "image": "texstudio-preview",
+          "alt": "TeXstudio displaying an image in a preview dialog."
+        },
+        {
+          "name": "Sioyek",
+          "scene": "Spread",
+          "image": "sioyek-spread",
+          "alt": "Sioyek displaying two PDF pages side by side, each with text and a band of colored bars."
+        },
+        {
+          "name": "FocusWriter",
+          "scene": "Draft",
+          "image": "focuswriter-draft",
+          "alt": "FocusWriter showing a short meeting note on a cream page against a wood-grain background."
+        },
+        {
+          "name": "Xournal++",
+          "scene": "Notes",
+          "image": "xournalpp-notes",
+          "alt": "Xournal++ displaying a PDF page with a text note, red underline, and check mark."
+        },
+        {
+          "name": "Thorium Reader",
+          "scene": "Search",
+          "image": "thorium-search",
+          "alt": "Thorium Reader highlighting the word “flowers” in the book Community Garden."
+        },
+        {
+          "name": "JabRef",
+          "scene": "Library",
+          "image": "jabref-library",
+          "alt": "JabRef displaying a saved article entry in its reference library and entry editor."
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "domain": "System & data",
+      "apps": 28,
+      "bugs": 516,
+      "examples": [
+        {
+          "name": "Xfce Task Manager",
+          "scene": "Processes",
+          "image": "xfce-processes",
+          "alt": "Xfce Task Manager showing the CPU activity graph and a context menu for a selected process."
+        },
+        {
+          "name": "KeePassXC",
+          "scene": "Vault",
+          "image": "keepassxc-vault",
+          "alt": "KeePassXC showing the sample entries in the Internet group of its Demo Passwords database."
+        },
+        {
+          "name": "Xarchiver",
+          "scene": "Archives",
+          "image": "xarchiver-archives",
+          "alt": "Xarchiver archive browser during an evaluation session."
+        },
+        {
+          "name": "DB Browser",
+          "scene": "CSV",
+          "image": "sqlitebrowser-import",
+          "alt": "DB Browser for SQLite showing the CSV import dialog with advanced settings and a two-column preview."
+        },
+        {
+          "name": "Antares SQL",
+          "scene": "SQLite",
+          "image": "antares-connection",
+          "alt": "Antares SQL showing the Garden Sample connection settings for a local SQLite file."
+        },
+        {
+          "name": "FSearch",
+          "scene": "Startup",
+          "image": "fsearch-startup",
+          "alt": "FSearch showing its release notes over the file search window."
+        }
+      ]
+    }
+  ]
+}
