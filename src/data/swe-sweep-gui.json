@@ -313,7 +313,7 @@
       "label": "System & Data"
     }
   ],
-  "citation": "@misc{wang2026swesweepgui,\n  title = {SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents},\n  author = {Wang, Xiangyang and Hong, Deyao and Chi, Yizhe and He, Bingxiang\n    and Qian, Cheng and Yang, Junxiao and Zhang, Bo and Shi, Yixuan\n    and Peng, Bo and Xiong, Fangzhou and Jiang, Zheng and Liu, Qiran\n    and Yang, Kaisen and Gao, Huan-ang and Yu, Chun and Xiao, Calvin},\n  year = {2026},\n  howpublished = {Manuscript, December 11, 2026},\n  url = {https://github.com/Einsia/SWE-sweep-GUI}\n}",
+  "citation": "@article{wang2026swesweepgui,\n  title = {SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents},\n  author = {Wang, Xiangyang and Hong, Deyao and Chi, Yizhe and He, Bingxiang\n    and Qian, Cheng and Yang, Junxiao and Zhang, Bo and Shi, Yixuan\n    and Peng, Bo and Xiong, Fangzhou and Jiang, Zheng and Liu, Qiran\n    and Yang, Kaisen and Gao, Huan-ang and Yu, Chun and Xiao, Calvin},\n  year = {2026},\n  note = {Manuscript, December 11, 2026},\n  url = {https://github.com/Einsia/SWE-sweep-GUI}\n}",
   "gallery": [
     {
       "id": "eng",

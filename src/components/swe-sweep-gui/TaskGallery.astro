@@ -1,40 +1,35 @@
 ---
-import { Icon } from 'astro-icon/components';
-import GalleryPoster from './GalleryPoster.astro';
 import apps from '@/data/swe-sweep-apps.json';
 import data from '@/data/swe-sweep-gui.json';
 import { projectPath } from '@/lib/project-paths';
 
 const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/apps/${name}.webp`);
 const leads: Record<string, string[]> = {
-  eng: ['ilastik', 'paraview', 'gerbv', 'openscad', 'slicer', 'cqeditor', 'orange'],
-  media: ['lmms', 'tiled', 'bespokesynth', 'pixelorama', 'nomacs', 'muse', 'mypaint', 'shotcut', 'carla'],
-  office: ['texstudio', 'gnumeric', 'focuswriter', 'sioyek', 'xournalpp', 'jabref'],
-  system: ['xfce4taskmanager', 'thunar', 'sqlitebrowser', 'qdirstat', 'antares', 'keepassxc'],
+  eng: ['ilastik', 'cqeditor', 'napari', 'paraview', 'orange', 'gerbv', 'slicer'],
+  media: ['lmms', 'mypaint', 'muse', 'darktable', 'tiled', 'libresprite', 'bespokesynth', 'shotcut', 'pixelorama'],
+  office: ['texstudio', 'gnumeric', 'gimagereader', 'ganttproject', 'focuswriter', 'xournalpp', 'koreader', 'jabref'],
+  system: ['xfce4taskmanager', 'thunar', 'qdirstat', 'keepassxc', 'pgmodeler', 'antares', 'sqlitebrowser'],
 };
 const rows = data.gallery.map(({ id, domain, bugs }) => {
   const group = apps.filter(app => app.domain === id);
   const order = leads[id];
-  const examples: (typeof apps[number] | { poster: string })[] = [
+  const examples = [
     ...order.map(slug => group.find(app => app.id === slug)!),
     ...group.filter(app => !order.includes(app.id)),
   ];
-  if (id === 'eng') {
-    examples.splice(1, 0, {poster: 'Einsia'});
-    examples.splice(15, 0, {poster: 'SWE-sweep-GUI'});
+  if (!group.length || examples.length !== group.length || examples.some(app => !app)) {
+    throw new Error(`Invalid gallery row ${id}`);
   }
-  if (examples.length !== 28 || examples.includes(undefined!)) throw new Error(`Invalid gallery row ${id}`);
   const label = data.categories.find(category => category.id === id)!.label;
   return { id, domain, label, bugs, apps: group.length, examples };
 });
-const columns = rows[0].examples.length;
 ---
 
 <div class="gallery" data-gallery>
   <div class="gallery-bar">
     <slot />
   </div>
-  <div class="viewport" data-period={columns} id="application-grid" role="group" aria-label="Application screenshots by domain">
+  <div class="viewport" id="application-grid" role="group" aria-label="Application screenshots by domain">
     {rows.map(row => (
       <section class="domain" data-domain={row.id} aria-labelledby={`domain-${row.id}`}>
         <header class="domain-label">
@@ -43,16 +38,11 @@ const columns = rows[0].examples.length;
         </header>
         <div class="lane">
           <div class="track">
-            {row.examples.map(item => 'poster' in item ? (
-              <a class="example poster" data-no-lightbox href={item.poster === 'Einsia' ? 'https://einsia.ai/' : data.repoUrl}
-                target="_blank" rel="noopener" draggable="false" aria-label={item.poster}>
-                <GalleryPoster name={item.poster} />
-              </a>
-            ) : (
+            {row.examples.map(item => (
               <a class="example" href={asset(item.id)} data-lab-preview={asset(item.id)}
                 data-alt={`${item.name} application window`} aria-label={`Open ${item.name}, ${row.label}, ${item.bugs} reference bugs`} draggable="false">
                 <span class="screen">
-                  <img src={asset(item.id + '-thumb')} alt="" width="640" height="360" loading="lazy"
+                  <img src={asset(item.id + '-thumb')} alt="" width="720" height="480" loading="lazy"
                     decoding="async" draggable="false" data-no-lightbox />
                 </span>
                 <span class="caption">
@@ -69,47 +59,32 @@ const columns = rows[0].examples.length;
       </section>
     ))}
   </div>
-  <div class="controls" role="group" aria-label="Browse application screenshots" hidden>
-    <button type="button" class="playback" aria-controls="application-grid" aria-label="Pause gallery">
-      <Icon name="bx:bx-pause" width="24" height="24" />
-      <Icon name="bx:bx-play" width="26" height="26" />
-    </button>
-    <div class="scrubber" role="slider" aria-label="Gallery progress" aria-controls="application-grid"
-      aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" tabindex="0" title="Scroll gallery">
-      <span class="rail" aria-hidden="true"><span></span><span></span></span>
-    </div>
-  </div>
 </div>
 
 <script>
   const gallery = document.querySelector<HTMLElement>('[data-gallery]')!;
   const view = gallery.querySelector<HTMLElement>('.viewport')!;
-  const controls = gallery.querySelector<HTMLElement>('.controls')!;
-  const play = controls.querySelector('button')!;
-  const slider = controls.querySelector<HTMLElement>('.scrubber')!;
-  const count = Number(view.dataset.period);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const rows = Array.from(view.querySelectorAll<HTMLElement>('.lane'), (lane, index) => ({
     lane, track: lane.querySelector<HTMLElement>('.track')!, head: -1,
     cards: Array.from(lane.querySelectorAll<HTMLAnchorElement>('.example')),
     stagger: [0, 0.5, 0.16, 0.66][index],
   }));
-  const wrap = (n: number) => ((n % count) + count) % count;
-  const origin = count * 0.12;
-  let position = origin;
+  // Each row wraps independently at its own number of applications.
+  const wrap = (n: number, period: number) => ((n % period) + period) % period;
+  const nearestDelta = (delta: number, period: number) => wrap(delta + period / 2, period) - period / 2;
+  let position = 0;
   let playing = true;
   let visible = false;
   let frame = 0;
   let lastTime = 0;
   let stride = 0;
   let dragging = false;
-  let seeking = false;
 
   // Recycle a card only while it is outside the lane. Each has one focusable link.
   function render() {
-    const progress = wrap(position) / count;
     for (const row of rows) {
-      const offset = wrap(position - origin + row.stagger);
+      const offset = wrap(position + row.stagger, row.cards.length);
       const head = Math.floor(offset);
       if (head !== row.head) {
         row.head = head;
@@ -117,9 +92,6 @@ const columns = rows[0].examples.length;
       }
       row.track.style.transform = `translate3d(${(head - offset) * stride}px, 0, 0)`;
     }
-    slider.style.setProperty('--progress', String(progress));
-    slider.style.setProperty('--repeat', progress < 0.5 ? '100%' : '-100%');
-    slider.setAttribute('aria-valuenow', (progress * 100).toFixed(2));
   }
 
   function measure() {
@@ -128,8 +100,7 @@ const columns = rows[0].examples.length;
   }
 
   function schedule() {
-    // Only the playback button changes playing. A drag temporarily owns the position.
-    const run = visible && !document.hidden && playing && !dragging && !seeking;
+    const run = visible && !document.hidden && playing && !dragging;
     if (run && !frame) {
       lastTime = performance.now();
       frame = requestAnimationFrame(tick);
@@ -142,73 +113,45 @@ const columns = rows[0].examples.length;
   function tick(now: number) {
     const delta = Math.min(Math.max(now - lastTime, 0), 64);
     lastTime = now;
-    position = wrap(position + delta / (reduced.matches ? 18000 : 8500));
+    position += delta / (reduced.matches ? 18000 : 8500);
     render();
     frame = requestAnimationFrame(tick);
   }
 
-  function setPlaying(on: boolean) {
-    playing = on;
-    play.dataset.playing = String(on);
-    play.title = on ? 'Pause gallery' : 'Play gallery';
-    play.setAttribute('aria-label', play.title);
-    schedule();
-  }
-
   function seek(value: number) {
-    position = wrap(value);
+    position = value;
     render();
     schedule();
   }
 
-  play.addEventListener('click', () => setPlaying(!playing));
-  // Pointer capture keeps the rail active even when the drag crosses either end.
-  let anchorX = 0;
-  let anchorPosition = 0;
-  let trackWidth = 0;
-  slider.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    event.preventDefault();
-    slider.focus({ preventScroll: true });
-    seeking = true;
-    slider.setPointerCapture(event.pointerId);
-    const bounds = slider.getBoundingClientRect();
-    anchorX = event.clientX;
-    trackWidth = bounds.width;
-    const target = (anchorX - bounds.left) / trackWidth * count;
-    const distance = Math.abs(target - position);
-    anchorPosition = Math.min(distance, count - distance) < count * 0.06 ? position : target;
-    seek(anchorPosition);
-  });
-  slider.addEventListener('pointermove', event => {
-    if (!seeking || !slider.hasPointerCapture(event.pointerId)) return;
-    seek(anchorPosition + (event.clientX - anchorX) / trackWidth * count);
-  });
-  slider.addEventListener('lostpointercapture', () => { seeking = false; schedule(); });
-  slider.addEventListener('wheel', event => {
-    if (event.ctrlKey) return;
-    event.preventDefault();
+  view.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || !event.cancelable || !stride) return;
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    seek(position + delta * (event.deltaMode === 1 ? 16 : 1) / stride);
-  }, { passive: false });
-  slider.addEventListener('keydown', event => {
-    const keys: Record<string, number> = {
-      ArrowLeft: -0.25, ArrowDown: -0.25, ArrowRight: 0.25, ArrowUp: 0.25,
-      PageUp: 1, PageDown: -1, Home: -position, End: count - 1 - position,
-    };
-    if (!(event.key in keys)) return;
+    if (!delta) return;
     event.preventDefault();
-    seek(position + keys[event.key]);
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? rows[0].lane.clientWidth : 1;
+    seek(position + delta * unit / stride);
+  }, { passive: false });
+
+  view.setAttribute('aria-keyshortcuts', 'Space');
+  view.addEventListener('keydown', event => {
+    if (event.key !== ' ' || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    playing = !playing;
+    schedule();
   });
 
-  gallery.addEventListener('focusin', event => {
+  view.addEventListener('focusin', event => {
     const card = (event.target as HTMLElement).closest<HTMLAnchorElement>('.example');
     if (card?.matches(':focus-visible')) {
       const row = rows.find(r => r.cards.includes(card))!;
       const rect = card.getBoundingClientRect();
       const bounds = row.lane.getBoundingClientRect();
       if (rect.left < bounds.left - 1 || rect.right > bounds.right + 1) {
-        seek(wrap(origin + row.cards.indexOf(card) - row.stagger));
+        const target = row.cards.indexOf(card) - row.stagger;
+        seek(position + nearestDelta(target - position, row.cards.length));
       }
     }
   });
@@ -233,7 +176,7 @@ const columns = rows[0].examples.length;
       if (!moved && Math.abs(dx) < 6) return;
       if (!moved) lane.setPointerCapture(event.pointerId);
       moved = true;
-      seek(wrap(startPosition - dx / stride));
+      seek(startPosition - dx / stride);
     });
     const finish = (event: PointerEvent) => {
       if (pointer !== event.pointerId) return;
@@ -246,19 +189,12 @@ const columns = rows[0].examples.length;
     lane.addEventListener('click', event => {
       if (moved && event.detail) event.preventDefault();
     }, true);
-    lane.addEventListener('wheel', event => {
-      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || event.ctrlKey) return;
-      event.preventDefault();
-      seek(wrap(position + event.deltaX / stride));
-    }, { passive: false });
   }
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(view);
   new ResizeObserver(measure).observe(view);
   gallery.dataset.ready = '';
-  controls.hidden = false;
   measure();
-  setPlaying(playing);
 </script>
 
 <style>
@@ -276,66 +212,6 @@ const columns = rows[0].examples.length;
     flex-wrap: wrap;
     padding: 16px 0;
   }
-  .controls {
-    display: flex;
-    align-items: center;
-    margin: 12px 0 0 var(--label);
-  }
-  .controls button {
-    display: grid;
-    place-items: center;
-    flex: 0 0 var(--lab-touch);
-    height: var(--lab-touch);
-    color: var(--lab-text);
-    border-radius: 50%;
-    cursor: pointer;
-    position: relative;
-  }
-  .controls button::before {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 1px solid var(--lab-control-border);
-    border-radius: inherit;
-    transition: background var(--lab-duration-fast);
-  }
-  .controls button :global(svg) { position: relative; }
-  .controls .playback { color: var(--lab-on-accent); }
-  .controls .playback::before { background: var(--lab-accent); border: none; }
-  .controls .playback:hover::before { background: var(--lab-accent-hover); }
-  .playback[data-playing=true] :global(svg:last-of-type),
-  .playback[data-playing=false] :global(svg:first-of-type) { display: none; }
-  .controls[hidden] { display: none; }
-  .scrubber {
-    position: relative;
-    flex: 1;
-    margin-left: 12px;
-    height: var(--lab-touch);
-    touch-action: none;
-    user-select: none;
-    cursor: grab;
-  }
-  .scrubber:active { cursor: grabbing; }
-  .scrubber:focus-visible { outline: 2px solid var(--lab-accent); outline-offset: 2px; }
-  .rail {
-    position: absolute;
-    inset: 50% 0 auto;
-    height: 9px;
-    border-radius: 6px;
-    transform: translateY(-50%);
-    background: var(--lab-border);
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .rail span {
-    position: absolute;
-    inset: 0 auto 0 calc(var(--progress) * 100%);
-    transform: translateX(-50%);
-    width: 12%;
-    background: var(--lab-accent);
-    border-radius: inherit;
-  }
-  .rail span + span { left: calc(var(--progress) * 100% + var(--repeat)); }
   .viewport { --gap: 12px; --card-width: 210px; }
   .domain { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
   .domain + .domain { margin-top: 3px; }
@@ -391,9 +267,10 @@ const columns = rows[0].examples.length;
     aspect-ratio: 3 / 2;
     overflow: hidden;
     background: #e5e9e8;
-    border-bottom: 1px solid #bfc8c4;
+    position: relative;
   }
-  .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .screen::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid #bfc8c4; }
+  .screen img { width: 100%; height: auto; display: block; }
   .caption {
     display: flex;
     flex: 1;
@@ -415,7 +292,6 @@ const columns = rows[0].examples.length;
   .category i { width: 7px; height: 7px; background: var(--category); border-radius: 50%; flex: none; }
   .bugs { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--lab-muted); }
   .bugs b { color: var(--lab-text); font-size: 14px; }
-  .poster { display: grid; }
   @media (max-width: 1023px) {
     .gallery { --label: 156px; }
     .viewport { --card-width: 196px; }
@@ -445,9 +321,5 @@ const columns = rows[0].examples.length;
   }
   @container (max-width: 326px) {
     .domain-label { flex-direction: column; align-items: flex-start; }
-  }
-  @media (forced-colors: active) {
-    .rail { background: Canvas; border: 1px solid CanvasText; }
-    .rail span { background: Highlight; forced-color-adjust: none; }
   }
 </style>
