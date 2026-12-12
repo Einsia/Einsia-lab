@@ -201,7 +201,7 @@ if (fs.existsSync(dist)) {
   }
   for (const id of Object.keys(media.files)) assert(html.includes(`programbench-pro/apps/${id}.webp`), `Card image missing: ${id}`);
   assert(html.includes('href="https://github.com/Einsia/ProgramBench-Pro"'), 'Project page should link the GitHub release');
-  assert(/@misc\{hong2026programbenchpro,/.test(html), 'Citation entry missing');
+  assert(/@article\{hong2026programbenchpro,/.test(html), 'Citation entry missing');
   assert(html.includes('69.1'), 'Best score missing');
   const research = read('dist/research/index.html');
   // Research cards show thumbnails derived from each entry's banner (scripts/build-research-images.mjs).

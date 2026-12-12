@@ -96,7 +96,7 @@ export const affiliations: { name: string; logo: string; width: number; height: 
 ];
 export const contacts = ['hongdy22@mails.tsinghua.edu.cn', 'nana@einsia.ai'];
 
-export const citation = `@misc{hong2026programbenchpro,
+export const citation = `@article{hong2026programbenchpro,
   title  = {ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},
   author = {Deyao Hong and Yixuan Shi and Yuchun Chen and Jiayi Jiang and
             Chengxing Xie and Wenyi Li and Zheng Jiang and Erle Zhu and
