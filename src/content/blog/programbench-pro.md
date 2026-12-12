@@ -23,6 +23,12 @@ links:
   - label: "GitHub"
     href: "https://github.com/Einsia/ProgramBench-Pro"
     style: "outline"
+  - label: "Hugging Face"
+    href: "https://huggingface.co/datasets/Einsia/ProgramBench-Pro"
+    style: "outline"
+  - label: "Trajectories"
+    href: "https://huggingface.co/datasets/Einsia/ProgramBench-Pro-Trajectories"
+    style: "outline"
 ---
 
 ProgramBench Pro asks coding agents to rebuild complete applications, from Gitea to Audacity to lazygit, given only a running reference behind a black-box interface, an empty workspace and eight hours.

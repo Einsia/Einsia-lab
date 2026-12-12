@@ -13,6 +13,8 @@ export type Config = (typeof benchmark.configs)[number];
 export type CategoryId = (typeof benchmark.categories)[number]['id'];
 
 export const repoUrl = 'https://github.com/Einsia/ProgramBench-Pro';
+export const hfUrl = 'https://huggingface.co/datasets/Einsia/ProgramBench-Pro';
+export const trajectoriesUrl = 'https://huggingface.co/datasets/Einsia/ProgramBench-Pro-Trajectories';
 /** No public paper yet; the hero and Research card show it as coming soon. */
 export const paperUrl: string | null = null;
 
