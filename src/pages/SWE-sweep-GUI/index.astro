@@ -60,7 +60,7 @@ const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/${name}`);
 
     <section id="findings" class="mt-14">
       <h2 class="font-serif text-3xl font-bold text-ink">Key findings</h2>
-      <div class="swe-findings-grid swe-comparison">
+      <div class="swe-findings-grid">
         <figure>
           <h3>Testing time</h3>
           <div class="swe-panel swe-time">
@@ -75,8 +75,6 @@ const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/${name}`);
           </div>
           <figcaption>Together, the 21 configurations found <strong>22.3%</strong> of reference bugs. The first three accounted for about 84% of those discoveries.</figcaption>
         </figure>
-      </div>
-      <div class="swe-findings-grid">
         <figure>
           <h3>Reproduction path</h3>
           <div class="swe-evidence swe-path">
@@ -124,23 +122,35 @@ const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/${name}`);
   .swe-facts dt { color: var(--color-ink-2); font-size: 16px; }
   .swe-facts dd { order: -1; font-family: var(--lab-font-title); font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: 0 !important; font-variant-numeric: tabular-nums; }
   .swe-evidence img { display: block; width: 100%; height: auto; }
-  .swe-findings-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; margin-top: 36px; }
-  .swe-comparison { grid-template-columns: 284fr 189fr; margin-top: 24px; }
-  .swe-findings-grid figure { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
-  .swe-findings-grid h3 { margin: 0 0 16px; font-size: 26px; line-height: 32px; letter-spacing: 0 !important; }
+  .swe-findings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .swe-findings-grid figure {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 18px 20px 20px;
+    border-top: 1px solid var(--lab-border);
+    background: color-mix(in srgb, var(--lab-bg) 46%, white);
+  }
+  .swe-findings-grid h3 { margin: 0 0 12px; font-size: 24px; line-height: 30px; letter-spacing: 0 !important; }
   .swe-findings-grid h3 > span { display: inline-block; font-size: 16px; font-weight: 400; color: var(--color-ink-2); }
-  .swe-findings-grid figcaption { margin-top: 16px; font-size: 17px; line-height: 1.5; color: var(--color-ink-2); text-wrap: pretty; }
+  .swe-findings-grid figcaption { margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--color-ink-2); text-wrap: pretty; }
   .swe-findings-grid figcaption strong { font-weight: 700; color: var(--lab-text); }
   /* Show each panel of the 473 × 195 paper figure under its own heading.
      The lightbox retains the complete figure, including the printed titles. */
-  .swe-panel { overflow: hidden; position: relative; aspect-ratio: 284 / 179; }
+  .swe-panel { overflow: hidden; position: relative; width: 100%; align-self: center; aspect-ratio: 284 / 179; }
   .swe-coverage { aspect-ratio: 189 / 179; }
   .swe-panel img { position: absolute; bottom: 0; height: calc(100% * 195 / 179); max-width: none; width: auto; }
   .swe-time img { left: 0; }
   .swe-coverage img { right: 0; }
   .swe-path, .swe-hint-matrix { align-self: center; }
   .swe-hint-matrix { font-variant-numeric: tabular-nums; }
-  .swe-hint-head, .swe-hint-row { display: grid; grid-template-columns: minmax(112px, 1.6fr) repeat(3, 1fr); align-items: center; column-gap: 8px; }
+  .swe-hint-head, .swe-hint-row { display: grid; grid-template-columns: minmax(124px, 1.6fr) repeat(3, 1fr); align-items: center; column-gap: 6px; }
   .swe-hint-head { padding-bottom: 12px; color: var(--color-ink-2); font-size: 16px; text-align: center; }
   .swe-hint-head > :nth-child(2) { grid-column: 2; }
   .swe-hint-row { padding: 12px 0; border-top: 1px solid var(--color-line); }
@@ -149,7 +159,7 @@ const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/${name}`);
   .swe-astra strong { color: #285fc2; }
   .swe-opus strong { color: #d46b38; }
   @media (max-width: 1023px) {
-    .swe-findings-grid { grid-template-columns: 1fr; row-gap: 32px; margin-top: 32px; }
+    .swe-findings-grid { grid-template-columns: minmax(0, 1fr); }
     .swe-findings-grid figure { display: block; grid-row: auto; }
     .swe-coverage { max-width: 440px; margin-inline: auto; }
   }
@@ -167,9 +177,10 @@ const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/${name}`);
     .swe-facts > div { flex-direction: column; gap: 4px; }
     .swe-facts dt { font-size: 14px; line-height: 18px; }
     .swe-facts dd { font-size: 26px; line-height: 30px; }
-    .swe-findings-grid { gap: 28px; margin-top: 28px; }
+    .swe-findings-grid { gap: 18px; margin-top: 20px; }
+    .swe-findings-grid figure { padding: 14px 12px 16px; }
     .swe-findings-grid h3 { font-size: 22px; line-height: 28px; margin-bottom: 12px; }
-    .swe-findings-grid figcaption { margin-top: 12px; font-size: 16px; }
+    .swe-findings-grid figcaption { margin-top: 12px; }
     .swe-hint-head, .swe-hint-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .swe-hint-head > :nth-child(2) { grid-column: 1; }
     .swe-hint-model { grid-column: 1 / -1; margin-bottom: 8px; }
