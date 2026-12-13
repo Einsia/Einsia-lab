@@ -62,6 +62,7 @@ export const authors: { name: string; marks?: string; affiliations: number[] }[]
   { name: 'Youjie Zheng', affiliations: [1, 11] },
   { name: 'Kaicheng Yang', affiliations: [5] },
   { name: 'Tianwei Luo', affiliations: [1] },
+  { name: 'Xinyu Liu', affiliations: [1] },
   { name: 'Hengchang Liu', affiliations: [3] },
   { name: 'Junhao Wang', affiliations: [4] },
   { name: 'Yuchen Fan', affiliations: [5] },
@@ -104,10 +105,11 @@ export const citation = `@article{hong2026programbenchpro,
             Chengxing Xie and Wenyi Li and Zheng Jiang and Erle Zhu and
             Junxiao Yang and Bo Zhang and Mingyu Su and Mingju Gao and
             Yizhe Chi and Xiangyang Wang and Youjie Zheng and Kaicheng Yang and
-            Tianwei Luo and Hengchang Liu and Junhao Wang and Yuchen Fan and
-            Bingxiang He and Cheng Qian and Sitian Tu and Haonian Ji and
-            Huichi Zhou and Mengyue Yang and Lingrui Mei and Huaxiu Yao and
-            Kaisen Yang and Calvin Xiao and Hongning Wang and Huan-ang Gao},
+            Tianwei Luo and Xinyu Liu and Hengchang Liu and Junhao Wang and
+            Yuchen Fan and Bingxiang He and Cheng Qian and Sitian Tu and
+            Haonian Ji and Huichi Zhou and Mengyue Yang and Lingrui Mei and
+            Huaxiu Yao and Kaisen Yang and Calvin Xiao and Hongning Wang and
+            Huan-ang Gao},
   year   = {2026}
 }`;
 
