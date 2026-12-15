@@ -1,28 +1,35 @@
 ---
 import { projectPath } from '@/lib/project-paths';
 
-// December 11 manuscript, title page. Institution numbers follow the order below.
+// December 15 manuscript, title page. Institution numbers follow the order below.
 const authors = [
-  { name: 'Xiangyang Wang', marks: '*', affiliations: [1, 3] },
-  { name: 'Deyao Hong', marks: '*†', affiliations: [1, 3] },
-  { name: 'Yizhe Chi', affiliations: [1, 3] },
+  { name: 'Xiangyang Wang', marks: '*', affiliations: [1, 6] },
+  { name: 'Deyao Hong', marks: '*†', affiliations: [1, 6] },
+  { name: 'Yizhe Chi', affiliations: [1, 6] },
   { name: 'Bingxiang He', affiliations: [1] },
   { name: 'Cheng Qian', affiliations: [2] },
+  { name: 'Shulin Tian', affiliations: [3] },
   { name: 'Junxiao Yang', affiliations: [1] },
+  { name: 'Erle Zhu', affiliations: [1] },
   { name: 'Bo Zhang', affiliations: [1] },
-  { name: 'Yixuan Shi', affiliations: [1, 3] },
-  { name: 'Bo Peng', affiliations: [1, 3] },
-  { name: 'Fangzhou Xiong', affiliations: [1, 3] },
-  { name: 'Zheng Jiang', affiliations: [1, 3] },
+  { name: 'Jiayu Liu', affiliations: [4] },
+  { name: 'Yixuan Shi', affiliations: [1, 6] },
+  { name: 'Bo Peng', affiliations: [1, 6] },
+  { name: 'Fangzhou Xiong', affiliations: [1, 6] },
+  { name: 'Zheng Jiang', affiliations: [1, 6] },
+  { name: 'Mingju Gao', affiliations: [5] },
   { name: 'Qiran Liu', affiliations: [1] },
-  { name: 'Kaisen Yang', affiliations: [1, 3] },
-  { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 3] },
+  { name: 'Kaisen Yang', affiliations: [1, 6] },
+  { name: 'Calvin Xiao', marks: '‡', affiliations: [6] },
   { name: 'Chun Yu', marks: '‡', affiliations: [1] },
-  { name: 'Calvin Xiao', marks: '‡', affiliations: [3] },
+  { name: 'Huan-ang Gao', marks: '‡', affiliations: [1, 6] },
 ];
 const affiliations = [
   { name: 'Tsinghua University', logo: '/programbench-pro/institutions/thu.webp', width: 535, height: 168 },
   { name: 'University of Illinois Urbana-Champaign', logo: '/robouniverse/institutions/uiuc.svg', width: 247, height: 66 },
+  { name: 'Nanyang Technological University, Singapore', logo: '/SWE-sweep-GUI/assets/institutions/ntu.webp', width: 468, height: 168 },
+  { name: 'The Hong Kong University of Science and Technology', logo: '/SWE-sweep-GUI/assets/institutions/hkust.svg', width: 187, height: 60 },
+  { name: 'Peking University', logo: '/programbench-pro/institutions/pku.webp', width: 595, height: 168 },
   { name: 'Einsia.AI', logo: '/programbench-pro/institutions/einsia.svg', width: 89, height: 24 },
 ];
 ---
@@ -52,7 +59,7 @@ const affiliations = [
             <li title={institution.name}>
               <sup>{i + 1}</sup>
               <img src={projectPath(institution.logo)} width={institution.width} height={institution.height}
-                alt={institution.name} loading="lazy" decoding="async" />
+                alt={institution.name} decoding="async" />
             </li>
           ))}
         </ol>
@@ -72,23 +79,33 @@ const affiliations = [
   .swe-author-list sup { margin-left: 2px; font-size: 0.64em; font-weight: 500; color: var(--color-ink-3); }
   .swe-marks { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; color: var(--color-ink-3); }
   .swe-marks sup { margin-right: 3px; font-size: 0.8em; font-weight: 600; color: var(--color-accent); }
-  .swe-institutions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 38px; }
-  .swe-institutions li { display: flex; align-items: center; gap: 8px; }
-  .swe-institutions sup { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
-  .swe-institutions img { display: block; width: auto; height: 34px; }
-  .swe-institutions li:first-child img { height: 46px; }
-  .swe-institutions li:last-child img { height: 32px; }
+  .swe-credit-row dd { container-type: inline-size; }
+  .swe-institutions {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 912px;
+  }
+  .swe-institutions li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .swe-institutions sup { flex: none; align-self: flex-start; top: 0; font-size: 12px; font-weight: 600; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
+  .swe-institutions img { display: block; min-width: 0; width: auto; height: auto; max-height: 40px; object-fit: contain; }
+  .swe-institutions li:last-child img { width: 100px; }
+  @container (max-width: 759px) {
+    .swe-institutions { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 510px; gap: 16px 24px; }
+  }
+  @container (max-width: 440px) {
+    .swe-institutions { gap: 12px; }
+    .swe-institutions li { gap: 4px; }
+  }
+  @container (max-width: 319px) {
+    .swe-institutions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 767px) {
     .swe-authors { margin-top: 14px; }
     .swe-credits { gap: 10px; }
     .swe-credit-row { grid-template-columns: minmax(0, 1fr); }
     .swe-credit-row dt { padding-top: 0; }
     .swe-author-list { font-size: 16px; line-height: 1.65; }
-    .swe-institutions { margin-top: 4px; gap: 12px 14px; }
-    .swe-institutions li { gap: 4px; }
-    .swe-institutions sup { top: 0; }
-    .swe-institutions img { height: 23px; }
-    .swe-institutions li:first-child img { height: 31px; }
-    .swe-institutions li:last-child img { height: 21px; }
+    .swe-institutions { margin-top: 4px; }
   }
 </style>
