@@ -1,0 +1,188 @@
+---
+// The Visual Cipher Bench page skeleton, bound to SWE-sweep-GUI paper data.
+import Layout from '@/layouts/Layout.astro';
+import Link from '@/components/ui/link.astro';
+import { projectPath } from '@/lib/project-paths';
+import data from '@/data/swe-sweep-gui.json';
+import TaskGallery from '@/components/swe-sweep-gui/TaskGallery.astro';
+import Authors from '@/components/swe-sweep-gui/Authors.astro';
+import Citation from '@/components/swe-sweep-gui/Citation.astro';
+import Leaderboard from '@/components/swe-sweep-gui/Leaderboard.astro';
+import ResultsTable from '@/components/swe-sweep-gui/ResultsTable.astro';
+
+const headline = [
+  { v: '110', k: 'applications' },
+  { v: '2,312', k: 'reference bugs' },
+  { v: '21', k: 'model configurations' },
+];
+const hints = [
+  { k: 'GPT-6.2-Astra', values: [1, 6, 22] },
+  { k: 'Claude Opus 5.5', values: [0, 4, 17] },
+];
+const asset = (name: string) => projectPath(`/SWE-sweep-GUI/assets/${name}`);
+---
+
+<Layout title={data.title} description={data.paperTitle}>
+  <article class="swe-page max-w-4xl mx-auto px-5 sm:px-6">
+    <header class="swe-header">
+      <a href={projectPath('/research')} class="swe-breadcrumb text-sm text-ink-3 hover:text-ink transition">← Research</a>
+      <h1 class="swe-title">SWE-sweep-<span class="swe-title-suffix">GUI</span></h1>
+      <p class="swe-subtitle">Long-horizon GUI software testing for coding agents.</p>
+      <Authors />
+    </header>
+
+    <section id="tasks" class="scroll-mt-24" aria-label="The applications">
+      <TaskGallery>
+        <div class="swe-resources">
+          {data.paperUrl ? <Link href={data.paperUrl} size="md" style="outline" target="_blank" rel="noopener">arXiv</Link> : <span class="lab-button inline-flex items-center justify-center rounded-md text-sm font-medium px-4 py-2 border border-line text-ink-3" aria-disabled="true">arXiv · soon</span>}
+          <Link href={data.repoUrl} size="md" style="primary" target="_blank" rel="noopener">GitHub</Link>
+          <Link href={data.datasetUrl} size="md" style="outline" target="_blank" rel="noopener">Dataset</Link>
+        </div>
+        <dl class="swe-facts">
+          {headline.map(h => <div><dt>{h.k}</dt><dd>{h.v}</dd></div>)}
+        </dl>
+      </TaskGallery>
+    </section>
+    <hr class="mt-7 border-line" />
+
+    <section class="mt-9">
+      <h2 class="font-serif text-3xl font-bold text-ink">Overview</h2>
+      <p class="swe-overview mt-4 text-base md:text-lg text-ink-2 leading-relaxed">Agents explore <span>desktop applications,</span> <span>reproduce bugs,</span> <span>and submit reports</span> against <span>hidden references.</span></p>
+      <figure class="swe-evidence mt-7"><img src={asset('overview.svg')} alt="The SWE-sweep-GUI benchmark, its four application domains, and model results." width="1425" height="843" loading="lazy" /></figure>
+    </section>
+
+    <section id="leaderboard" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Leaderboard</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">Reference-bug discovery rate (%).</p>
+      <Leaderboard class="mt-7" />
+      <ResultsTable class="mt-5" />
+    </section>
+
+    <section id="findings" class="mt-14">
+      <h2 class="font-serif text-3xl font-bold text-ink">Key findings</h2>
+      <div class="swe-findings-grid">
+        <figure>
+          <h3>Testing time</h3>
+          <div class="swe-panel swe-time">
+            <img src={asset('time-and-coverage.svg')} alt="Discovery rate versus median testing time for 21 configurations, grouped by model and effort." width="1419" height="585" />
+          </div>
+          <figcaption>GPT-6.2-Astra found <strong>13.06%</strong> of reference bugs in a median of 2.4 hours per task. Three models that spent about 5.4 hours per task found only 2.6–3.6%.</figcaption>
+        </figure>
+        <figure>
+          <h3>Combined coverage</h3>
+          <div class="swe-panel swe-coverage">
+            <img src={asset('time-and-coverage.svg')} alt="Cumulative coverage and additional bugs found as each configuration joins the set, in greedy order." width="1419" height="585" />
+          </div>
+          <figcaption>Together, the 21 configurations found <strong>22.3%</strong> of reference bugs. The first three accounted for about 84% of those discoveries.</figcaption>
+        </figure>
+        <figure>
+          <h3>Reproduction path</h3>
+          <div class="swe-evidence swe-path">
+            <img src={asset('reproduction-path.svg')} alt="Mean discovery rates by reproduction path: CLI only 4.9%, GUI plus script 4.8%, scripted GUI 4.5%, GUI only 2.1%; overall 3.9%." width="689" height="221" loading="eager" />
+          </div>
+          <figcaption>Agents found <strong>2.1%</strong> of GUI-only bugs on average, less than half the rate for bugs reproducible only from the command line (4.9%).</figcaption>
+        </figure>
+        <figure class="swe-hints">
+          <h3>Effect of hints <span>/ 24 target bugs</span></h3>
+          <div class="swe-hint-matrix" role="table" aria-label="Target bugs found under three hint conditions">
+            <div class="swe-hint-head" role="row"><span role="columnheader" class="sr-only">Model</span><span role="columnheader">No hints</span><span role="columnheader">Area</span><span role="columnheader">Scenario</span></div>
+            {hints.map((r, i) => <div class:list={['swe-hint-row', i === 0 ? 'swe-astra' : 'swe-opus']} role="row"><span class="swe-hint-model" role="rowheader">{r.k}</span>{r.values.map(v => <strong role="cell">{v}</strong>)}</div>)}
+          </div>
+          <figcaption>Adding the steps to trigger each bug helped more than naming the feature alone. Astra went from 6 to <strong>22</strong> discoveries and Opus from 4 to <strong>17</strong>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <Citation />
+    <div class="mt-8 mb-12"><a href={projectPath('/research')} class="inline-flex items-center gap-1 text-sm text-accent hover:text-accent-hover transition">← Back to Research</a></div>
+  </article>
+</Layout>
+
+<style>
+  .swe-page {
+    --lab-font-sans: var(--lab-font-title);
+    --font-sans: var(--lab-font-title);
+    font-family: var(--lab-font-title);
+    letter-spacing: 0;
+  }
+  .swe-header { padding-top: 24px; }
+  .swe-breadcrumb { font-family: var(--lab-font-title); font-weight: 600; letter-spacing: 0 !important; }
+  /* Project typography follows ProgramBench Pro's display scale and italic suffix.
+     These scoped rules intentionally override the shared fixed heading scale. */
+  .swe-page .swe-title { margin-top: 4px; font-family: var(--lab-font-title); font-size: 70px !important; line-height: 1.04 !important; font-weight: 600 !important; letter-spacing: 0 !important; }
+  .swe-title-suffix { font-style: italic; font-weight: 400; color: var(--color-ink-2); }
+  .swe-page > section > h2 { font-size: 40px; line-height: 1.15; letter-spacing: 0 !important; }
+  .swe-page > section > p { line-height: 1.6; }
+  .swe-overview { max-width: 62ch; text-wrap: balance; }
+  .swe-overview span { white-space: nowrap; }
+  .swe-subtitle { margin-top: 12px; font-family: var(--lab-font-title); font-size: 28px; font-weight: 400; line-height: 1.3; letter-spacing: 0 !important; color: var(--color-ink-2); text-wrap: pretty; }
+  .swe-resources { display: flex; flex-wrap: wrap; gap: 12px; }
+  .swe-facts { display: flex; flex-wrap: wrap; column-gap: 24px; row-gap: 8px; }
+  .swe-facts > div { display: flex; align-items: baseline; gap: 8px; }
+  .swe-facts dt { color: var(--color-ink-2); font-size: 16px; }
+  .swe-facts dd { order: -1; font-family: var(--lab-font-title); font-size: 30px; line-height: 34px; font-weight: 600; letter-spacing: 0 !important; font-variant-numeric: tabular-nums; }
+  .swe-evidence img { display: block; width: 100%; height: auto; }
+  .swe-findings-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .swe-findings-grid figure {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    padding: 18px 20px 20px;
+    border-top: 1px solid var(--lab-border);
+    background: color-mix(in srgb, var(--lab-bg) 46%, white);
+  }
+  .swe-findings-grid h3 { margin: 0 0 12px; font-size: 24px; line-height: 30px; letter-spacing: 0 !important; }
+  .swe-findings-grid h3 > span { display: inline-block; font-size: 16px; font-weight: 400; color: var(--color-ink-2); }
+  .swe-findings-grid figcaption { margin-top: 16px; font-size: 16px; line-height: 1.5; color: var(--color-ink-2); text-wrap: pretty; }
+  .swe-findings-grid figcaption strong { font-weight: 700; color: var(--lab-text); }
+  /* Show each panel of the 473 × 195 paper figure under its own heading.
+     The lightbox retains the complete figure, including the printed titles. */
+  .swe-panel { overflow: hidden; position: relative; width: 100%; align-self: center; aspect-ratio: 284 / 179; }
+  .swe-coverage { aspect-ratio: 189 / 179; }
+  .swe-panel img { position: absolute; bottom: 0; height: calc(100% * 195 / 179); max-width: none; width: auto; }
+  .swe-time img { left: 0; }
+  .swe-coverage img { right: 0; }
+  .swe-path, .swe-hint-matrix { align-self: center; }
+  .swe-hint-matrix { font-variant-numeric: tabular-nums; }
+  .swe-hint-head, .swe-hint-row { display: grid; grid-template-columns: minmax(124px, 1.6fr) repeat(3, 1fr); align-items: center; column-gap: 6px; }
+  .swe-hint-head { padding-bottom: 12px; color: var(--color-ink-2); font-size: 16px; text-align: center; }
+  .swe-hint-head > :nth-child(2) { grid-column: 2; }
+  .swe-hint-row { padding: 12px 0; border-top: 1px solid var(--color-line); }
+  .swe-hint-model { font-size: 16px; line-height: 24px; }
+  .swe-hint-row strong { font-size: 36px; line-height: 40px; font-weight: 600; text-align: center; }
+  .swe-astra strong { color: #285fc2; }
+  .swe-opus strong { color: #d46b38; }
+  @media (max-width: 1023px) {
+    .swe-findings-grid { grid-template-columns: minmax(0, 1fr); }
+    .swe-findings-grid figure { display: block; grid-row: auto; }
+    .swe-coverage { max-width: 440px; margin-inline: auto; }
+  }
+  @media (max-width: 359px) {
+    .swe-page .swe-header .swe-title { font-size: 32px !important; }
+    .swe-resources :global(.lab-button) { padding-inline: 12px; }
+  }
+  @media (max-width: 767px) {
+    .swe-header { padding-top: 20px; }
+    .swe-page > section > h2 { font-size: 32px; }
+    .swe-page .swe-title { font-size: 36px !important; line-height: 1.08 !important; }
+    .swe-subtitle { font-size: 22px; line-height: 28px; }
+    .swe-resources { gap: 8px; }
+    .swe-facts { display: grid; grid-template-columns: 1fr 1fr 1.24fr; gap: 12px; width: 100%; }
+    .swe-facts > div { flex-direction: column; gap: 4px; }
+    .swe-facts dt { font-size: 14px; line-height: 18px; }
+    .swe-facts dd { font-size: 26px; line-height: 30px; }
+    .swe-findings-grid { gap: 18px; margin-top: 20px; }
+    .swe-findings-grid figure { padding: 14px 12px 16px; }
+    .swe-findings-grid h3 { font-size: 22px; line-height: 28px; margin-bottom: 12px; }
+    .swe-findings-grid figcaption { margin-top: 12px; }
+    .swe-hint-head, .swe-hint-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .swe-hint-head > :nth-child(2) { grid-column: 1; }
+    .swe-hint-model { grid-column: 1 / -1; margin-bottom: 8px; }
+  }
+</style>

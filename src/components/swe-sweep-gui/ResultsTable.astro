@@ -1,0 +1,89 @@
+---
+import data from '@/data/swe-sweep-gui.json';
+import { projectPath } from '@/lib/project-paths';
+
+interface Props { class?: string }
+const { class: klass = '' } = Astro.props;
+
+const results = data.configurations;
+const modelStyles = data.modelStyles as Record<string, { color: string; logo: string; vendor: string; short: string }>;
+const categories = data.categories as { id: 'eng' | 'media' | 'office' | 'system'; label: string }[];
+const effortOrder = ['low', 'high', 'xhigh', 'max'];
+const groups = [...new Set(results.map(r => r.model))]
+  .map(model => {
+    const rows = results.filter(r => r.model === model).sort((a, b) => effortOrder.indexOf(b.effort) - effortOrder.indexOf(a.effort));
+    const best = Math.max(...rows.map(row => row.overall));
+    return { model, style: modelStyles[model], rows, best };
+  })
+  .sort((a, b) => b.best - a.best);
+const cell = (v: number) => v.toFixed(2);
+const logo = (name: string) => projectPath(`/programbench-pro/logos/${name}.svg`);
+---
+
+<details class:list={['vcbt group', klass]}>
+  <summary class="inline-flex cursor-pointer list-none items-center gap-2 text-base font-medium text-accent hover:text-accent-hover">
+    <span class="group-open:hidden">Show all {results.length} configurations by category</span>
+    <span class="hidden group-open:inline">Hide full results</span>
+    <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" /></svg>
+  </summary>
+
+  <div class="results-scroll mt-4 overflow-x-auto rounded-xl border border-line bg-paper-white" role="region"
+    aria-label="Discovery rates by model and category" tabindex="0">
+    <table class="w-full border-collapse text-base">
+      <caption class="sr-only">Reference-bug discovery rates in percent. Models are ranked by their highest rate across all categories. Bold values mark the best effort per model.</caption>
+      <thead>
+        <tr class="border-b border-line text-sm text-ink-3">
+          <th scope="col" class="py-3 px-4 font-medium">Model</th>
+          <th scope="col" class="px-3 py-3 font-medium">Effort</th>
+          {categories.map(c => <th scope="col" class="px-3 py-3 font-medium">{c.label}</th>)}
+          <th scope="col" class="overall font-semibold text-ink">All (%)</th>
+        </tr>
+      </thead>
+      {groups.map(g => (
+        <tbody class="border-b border-line last:border-0">
+          {g.rows.map((r, i) => (
+            <tr class="transition-colors hover:bg-paper-2">
+              {i === 0 && (
+                <th scope="rowgroup" rowspan={g.rows.length} class="py-2 px-4 align-middle font-medium text-ink">
+                  <span class="model flex items-center gap-2">
+                    <img src={logo(g.style.logo)} alt="" width="16" height="16" class="h-4 w-4" data-no-lightbox />
+                    {g.model}
+                  </span>
+                  <span class="mt-1 block text-xs font-normal text-ink-3">{r.harness}</span>
+                </th>
+              )}
+              <th scope="row" class="px-3 py-2 font-normal text-ink-2">{r.effort}</th>
+              {categories.map(c => (
+                <td class="px-3 py-2 tabular-nums text-ink-2">{cell(r[c.id])}</td>
+              ))}
+              <td class:list={['overall py-2 tabular-nums text-ink', r.overall === g.best && 'font-semibold']}>{cell(r.overall)}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+</details>
+
+<style>
+  .vcbt summary::-webkit-details-marker { display: none; }
+  .vcbt summary { min-height: 44px; }
+  .vcbt th, .vcbt td { text-align: center; }
+  .vcbt thead th:first-child, .vcbt th[scope="rowgroup"] { text-align: left; }
+  .vcbt thead th { white-space: nowrap; }
+  .vcbt .model { min-width: 160px; overflow-wrap: anywhere; }
+  .model img { flex: none; }
+  .vcbt .overall {
+    position: sticky;
+    right: 0;
+    padding-inline: 16px;
+    background: var(--lab-surface);
+    box-shadow: -1px 0 var(--lab-border);
+  }
+  .vcbt thead .overall, .vcbt tbody tr:hover .overall { background: var(--lab-selected); }
+  @media (max-width: 767px) {
+    .vcbt table { font-size: 14px; }
+    .vcbt .model { min-width: 128px; }
+    .vcbt .overall { padding-inline: 12px; }
+  }
+</style>

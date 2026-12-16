@@ -188,3 +188,20 @@ Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅�
 另对 320/390/768/1024/1440px 与 720 CSS px / DPR 2 分别检查实际内容和加长中英标题／摘要，共 12 个布局场景，14 张图片均保持完整比例、桌面／平板垂直居中偏差小于 1px，手机上下排列且无整页横向溢出。1440px 无 JS 的图片居中和项目链接也通过。390/768/1440px 截图已人工复核。无 JS 场景的测量不使用 `requestAnimationFrame` 等待，避免禁用脚本时无法完成等待。
 
 坐标与截图：`.local/design-check/research-preview-layout/`；加载状态检查：`.local/design-check/research-images/`；通用检查：`.local/design-check/research-preview-layout-responsive/`；构建日志：`.local/design-check/research-preview-layout-build.log`。环境为本地生产预览、macOS Chrome；720px / DPR 2 是 200% 桌面重排等效检查，未验证原生缩放、跨浏览器或生产网络表现。构建仍保留既有 Three.js 大 chunk 提示。
+
+
+## SWE-sweep-GUI Astro page (2026-12-12)
+
+The English page at `src/pages/SWE-sweep-GUI/index.astro` uses the lab shell and the Visual Cipher Bench chart and results-table patterns. The hero links to the [arXiv PDF](https://arxiv.org/pdf/2612.23840), GitHub and the dataset. Citation shows an expanded `@article` entry for the [arXiv preprint](https://arxiv.org/abs/2612.23840). The page omits Evaluation setup.
+
+- `TaskGallery.astro` shows 26 engineering applications and 28 applications in each remaining row. All rows travel the same distance, wrapping independently at their own lengths. Playback starts on load and slows down for reduced motion. Wheel input over the screenshot grid moves all rows horizontally. Dragging and touch swipes work directly on the cards. Space toggles playback when a card has focus. Each application has one focusable link. Without scripting each row scrolls natively.
+- `Authors.astro` and the BibTeX entry follow the December 15 manuscript. All 20 names, affiliation numbers and contribution marks follow its title page. Tsinghua, Peking University and Einsia reuse ProgramBench Pro marks. Illinois uses the RoboUniverse mark. The Nanyang Technological University mark is a proportional WebP export of the [official PNG](https://www.ntu.edu.sg/ResourcePackages/NTU/assets/images/NTU_Logo.png). The [HKUST SVG](https://hkust.edu.hk/sites/default/files/2024-03/HKUST_logo_1.svg) is the original university wordmark. All six marks are served locally.
+- All 110 cards use `src/data/swe-sweep-apps.json` for the application name, domain and bug count. Each shows an individually framed 720 × 480 thumbnail at its native 3:2 ratio and links to a full screenshot in `public/SWE-sweep-GUI/assets/apps/`. Capture receipts and source metadata stay outside the public directory.
+- The page uses Hanken Grotesk for text and controls, with monospace reserved for the expanded `@article` entry. `Citation.astro` copies the displayed BibTeX. The full results table left-aligns the Model column and centers all other columns. All (%) stays at the far right.
+- Key findings pairs each of four analyses with a short conclusion. The time and coverage panels share the paper SVG and stack on smaller screens. The lightbox opens the original combined figure. The reproduction path chart retains its vector artwork and the hints comparison uses a two-model matrix. No manuscript PDF is distributed with the page.
+
+The December 15 production build and token checks passed. Chromium verified the paper byline, six local logos and page width at 320, 360, 390, 720 (DPR 2), 768, 1024, 1280 and 1440 CSS pixels. The copy button returned all 20 authors in paper order on desktop and mobile. The byline and citation remained readable without JavaScript. These local checks did not cover live deployment or other browser engines.
+
+On December 16, the title and all 20 authors matched the arXiv record. The PDF returned HTTP 200 with `application/pdf`. The production build and token checks passed. Chromium verified the PDF link, page width and exact BibTeX clipboard text in the local preview at 320, 390, 720 (DPR 2), 768, 1024 and 1440 CSS pixels. The link and citation also rendered without JavaScript at 390px. These checks did not cover the deployed site.
+
+The page is built with the rest of the site. The existing main-branch workflow controls production deployment.
