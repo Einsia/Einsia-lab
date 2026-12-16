@@ -204,4 +204,6 @@ The December 15 production build and token checks passed. Chromium verified the 
 
 On December 16, the title and all 20 authors matched the arXiv record. The PDF returned HTTP 200 with `application/pdf`. The production build and token checks passed. Chromium verified the PDF link, page width and exact BibTeX clipboard text in the local preview at 320, 390, 720 (DPR 2), 768, 1024 and 1440 CSS pixels. The link and citation also rendered without JavaScript at 390px. These checks did not cover the deployed site.
 
+The Research entry uses the December 15 arXiv date and the project overview image. A production build with the entry on December 16 generated three thumbnail sizes. Chromium verified thumbnail loading and failure at 320, 390, 768, 1024 and 1440px, keyboard navigation at 720px, and the project and leaderboard links on desktop and mobile.
+
 The page is built with the rest of the site. The existing main-branch workflow controls production deployment.
