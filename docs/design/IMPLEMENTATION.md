@@ -192,7 +192,7 @@ Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅�
 
 ## SWE-sweep-GUI Astro page (2026-12-12)
 
-The English page at `src/pages/SWE-sweep-GUI/index.astro` uses the lab shell, the December 11 paper and the Visual Cipher Bench chart and results-table patterns. The hero links to GitHub and the dataset. The arXiv link stays disabled until `paperUrl` is configured. Citation is visible on load. The page omits Evaluation setup.
+The English page at `src/pages/SWE-sweep-GUI/index.astro` uses the lab shell and the Visual Cipher Bench chart and results-table patterns. The hero links to the [arXiv PDF](https://arxiv.org/pdf/2612.23840), GitHub and the dataset. Citation shows an expanded `@article` entry for the [arXiv preprint](https://arxiv.org/abs/2612.23840). The page omits Evaluation setup.
 
 - `TaskGallery.astro` shows 26 engineering applications and 28 applications in each remaining row. All rows travel the same distance, wrapping independently at their own lengths. Playback starts on load and slows down for reduced motion. Wheel input over the screenshot grid moves all rows horizontally. Dragging and touch swipes work directly on the cards. Space toggles playback when a card has focus. Each application has one focusable link. Without scripting each row scrolls natively.
 - `Authors.astro` and the BibTeX entry follow the December 15 manuscript. All 20 names, affiliation numbers and contribution marks follow its title page. Tsinghua, Peking University and Einsia reuse ProgramBench Pro marks. Illinois uses the RoboUniverse mark. The Nanyang Technological University mark is a proportional WebP export of the [official PNG](https://www.ntu.edu.sg/ResourcePackages/NTU/assets/images/NTU_Logo.png). The [HKUST SVG](https://hkust.edu.hk/sites/default/files/2024-03/HKUST_logo_1.svg) is the original university wordmark. All six marks are served locally.
@@ -201,5 +201,7 @@ The English page at `src/pages/SWE-sweep-GUI/index.astro` uses the lab shell, th
 - Key findings pairs each of four analyses with a short conclusion. The time and coverage panels share the paper SVG and stack on smaller screens. The lightbox opens the original combined figure. The reproduction path chart retains its vector artwork and the hints comparison uses a two-model matrix. No manuscript PDF is distributed with the page.
 
 The December 15 production build and token checks passed. Chromium verified the paper byline, six local logos and page width at 320, 360, 390, 720 (DPR 2), 768, 1024, 1280 and 1440 CSS pixels. The copy button returned all 20 authors in paper order on desktop and mobile. The byline and citation remained readable without JavaScript. These local checks did not cover live deployment or other browser engines.
+
+On December 16, the title and all 20 authors matched the arXiv record. The PDF returned HTTP 200 with `application/pdf`. The production build and token checks passed. Chromium verified the PDF link, page width and exact BibTeX clipboard text in the local preview at 320, 390, 720 (DPR 2), 768, 1024 and 1440 CSS pixels. The link and citation also rendered without JavaScript at 390px. These checks did not cover the deployed site.
 
 The page is built with the rest of the site. The existing main-branch workflow controls production deployment.
