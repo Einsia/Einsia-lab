@@ -1,4 +1,4 @@
-// Transcribed from the NeuroInsight-Bench paper, appendix table "Scores and safety review results on the
+// Transcribed from the InsightFDE paper (TNT-Bench), appendix table "Scores and safety review results on the
 // public questions" (DeepSeek V4.1 Flash grader and safety reviewer). The 16 models that answered all 208
 // questions, in the paper's order: Score, ties broken by the lower major safety error rate.
 // score: Score (%) on all 208 questions. mser: major safety error rate (%), whole response.
