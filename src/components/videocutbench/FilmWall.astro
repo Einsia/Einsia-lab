@@ -1,0 +1,74 @@
+---
+import { familyCode } from "@/lib/videocutbench";
+import { projectPath } from "@/lib/project-paths";
+
+interface Props { names: Record<string, string> }
+const { names } = Astro.props;
+const art = (id: string) => projectPath(`/videocutbench/figure2/${familyCode(id)}.webp`);
+const reels = [
+  ["T08", "T01", "T06", "T05", "T04", "T07", "T03", "T09", "T02"],
+  ["T03", "T09", "T06", "T07", "T04", "T02", "T05", "T01", "T08"],
+  ["T02", "T07", "T05", "T03", "T04", "T08", "T01", "T06", "T09"],
+  ["T05", "T06", "T08", "T07", "T01", "T09", "T03", "T02", "T04"],
+];
+---
+<header class="film-hero">
+  <div class="wall" aria-hidden="true" data-no-lightbox>
+    {reels.map(tasks => (
+      <div class="reel">
+        {[0, 1].map(() => (
+          <div class="strip">
+            {tasks.map(id => (
+              <div class="poster">
+                <img src={art(id)} alt="" width="560" height="359" draggable="false" />
+                <span><b>{familyCode(id)}</b>{names[id]}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="lab-container copy">
+    <slot />
+  </div>
+</header>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.film-hero')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  function update() {
+    hero.dataset.moving = String(visible && !document.hidden && !reduced.matches);
+  }
+  reduced.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(hero);
+</script>
+
+<style>
+  .film-hero { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:end; min-height:clamp(440px,65svh,640px); background:#101714; }
+  .wall { position:absolute; inset-inline:-16%; top:50%; transform:translateY(-50%) rotate(-7deg); pointer-events:none; }
+  .reel { display:flex; width:max-content; --gap:10px; margin-bottom:var(--gap); animation:film-drift 100s linear infinite paused; }
+  .reel:nth-child(2) { animation-direction:reverse; animation-delay:-23s; }
+  .reel:nth-child(3) { animation-delay:-39s; }
+  .reel:nth-child(4) { animation-direction:reverse; animation-delay:-58s; }
+  .film-hero[data-moving="true"] .reel { animation-play-state:running; }
+  @keyframes film-drift { to { transform:translateX(-50%); } }
+  .strip { display:flex; gap:var(--gap); padding-right:var(--gap); }
+  .poster { width:max(212px, 18vw); display:flex; flex-direction:column; overflow:hidden; border-radius:var(--lab-radius-panel); background:#fffdfa; box-shadow:0 0 0 1px rgb(255 255 255 / 12%); }
+  .poster img { display:block; width:100%; height:auto; aspect-ratio:560/359; }
+  .poster span { display:flex; align-items:center; gap:8px; padding:9px 12px; border-top:1px solid #eadfd6; font:600 15px/1.15 var(--lab-font-title); color:#2b2622; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .poster b { flex:none; padding:2px 6px; border-radius:4px; background:#fbe8dc; color:#b5541f; font:700 12px/1.2 var(--lab-font-title); }
+  .film-hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#090e0e 1%,#090e0ef2 24%,#090e0ec7 42%,transparent 85%),linear-gradient(0deg,#090e0ebd,transparent 56%); pointer-events:none; }
+  .copy { position:relative; z-index:1; padding-block:var(--lab-space-10); color:white; }
+  @media(max-width:767px) {
+    .film-hero { min-height:435px; }
+    .reel { --gap:6px; }
+    .poster { width:168px; }
+    .poster span { gap:6px; padding:6px 8px; font-size:12px; }
+    .poster b { padding:1px 4px; font-size:10px; }
+    .film-hero::after { background:linear-gradient(90deg,#070e0c80,transparent 88%),linear-gradient(0deg,#070e0c 4%,#070e0cf5 39%,#070e0cdb 66%,#070e0cb8 100%); }
+    .copy {padding-block:var(--lab-space-6)}
+  }
+</style>

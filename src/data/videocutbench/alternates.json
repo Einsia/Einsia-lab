@@ -1,0 +1,283 @@
+{
+  "T01": [
+    {
+      "system": "capcut",
+      "asset": "16b2f6abc26f60a80ba180974b028dcdc142256391d75b3044cda3956816764c"
+    },
+    {
+      "system": "chatcut",
+      "asset": "96bbf51bd267fe966d0e3ce7c8a44c8114dc3b3b9010645affb199b835c4a7dd"
+    },
+    {
+      "system": "deepseek",
+      "asset": "3be8927e91a98b54fa2be158eaa298498ba72e9db8f52066e0790b118331f302"
+    },
+    {
+      "system": "glm",
+      "asset": "4b489097553723977585bc9a8fb359b181e23d7a968989f449facc26496fb84c"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "0485821bb98d362720320c48b01d638e811618e2a5e02c83bfadc8be7d48bb47"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "ca9c36479a7b7361888c7d30987347a9c52534a95894ee8d6aa6f40b73a17b8d"
+    },
+    {
+      "system": "kimi",
+      "asset": "64c58d977f3743351718d9f873fd300acdcd09d6fca12164c9dc1e026a2446ca"
+    },
+    {
+      "system": "qwen",
+      "asset": "f9799b116a3c6e106626cda76a315be0984430a850b650d72ec7b171098f6adf"
+    }
+  ],
+  "T02": [
+    {
+      "system": "capcut",
+      "asset": "e6375edc528355990794b2ba987dba2b042385a6ec9a1cc9d0368f3c5f73b3f2"
+    },
+    {
+      "system": "chatcut",
+      "asset": "15eba46b0e001c9f556b8441cdde285a5f0ecbb285419cb0ab0f366f8eeb9648"
+    },
+    {
+      "system": "deepseek",
+      "asset": "1943c3801061b58dfe49e7f792b5ecd6957b64074886187e83f32ef779f3f0c6"
+    },
+    {
+      "system": "glm",
+      "asset": "8dc1ab124458d1a9f45e2becb2dee11d0a67e5bf3c1b6073a336b75845be91fc"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "2abab36030fed7b5e036fba505f69c1f2556bcdffd45c7104fa2fa8af6fb91d6"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "2198bdc8701df8425680527657c8b7d87894a8713cb62af33748aa4164a68cbe"
+    },
+    {
+      "system": "kimi",
+      "asset": "ee2bf637b0bf97acd7948d196653cd7222e5d51b40bb0a1ff7f1772cd204bb85"
+    },
+    {
+      "system": "qwen",
+      "asset": "1ec08218966339999d1d4d9dfba65347a0a13edd1a9be3c0f205df27410c6aa0"
+    }
+  ],
+  "T03": [
+    {
+      "system": "capcut",
+      "asset": "eaa6a520a1c793dd125dff0903da94ba467e150e611271f5dd83bf9156eb351f"
+    },
+    {
+      "system": "chatcut",
+      "asset": "63e4fdf09ee250823d5aedeaf4a05e60ffd066a4b71c2b82b1fc7f075a623332"
+    },
+    {
+      "system": "deepseek",
+      "asset": "ca66ff05c4485e88e5098c39df0595dfbe48e74194628c312de90603ed955e64"
+    },
+    {
+      "system": "glm",
+      "asset": "465629a2f9d64ec0856da0db2c04b403e88953c6b6f5b45a2a4a4e10ab3a226e"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "f649fe8a9ad1fd29743d8b1472c01694cded37ae3df9358a2691c770b23d16c2"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "e4a79e178f05c58380174a0523faaaea9e1d3a1d9e5ee44fc31c74956a2e4e90"
+    },
+    {
+      "system": "kimi",
+      "asset": "2a0afd6d720b56e6ec443ab2e02b29e17756a7dd90e2c8c14f31837bf1243bb5"
+    },
+    {
+      "system": "qwen",
+      "asset": "20134b10a18d24c596036d54ed2b83dc3320ba1d80dce6d7d0ff4f96c64a8a98"
+    }
+  ],
+  "T04": [],
+  "T05": [
+    {
+      "system": "capcut",
+      "asset": "42e481239dc248235d4bf583521047329ade8d51bea896846b93e74760b7d99a"
+    },
+    {
+      "system": "chatcut",
+      "asset": "7cec2ae52aee9a010913d62dce7ed520d7da3466cdce684a50564cce5c544976"
+    },
+    {
+      "system": "glm",
+      "asset": "54e90886efff257dcd9309c3ae55f1aaaa434e9102d48f2be59708c349090358"
+    },
+    {
+      "system": "gpt-6.2-astra",
+      "asset": "0c4c27fe73cad3c572b861adb10860d054f1c1b66e6daa1e39b452bd6f864ba9"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "964c342b03c9a6af35a290ae74047e9b982c244799fb480f646a7e14e394f7a5"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "4716d9dae6d4dae9190e637a31b54ed4ab167a22243646947c1808498952bcfa"
+    },
+    {
+      "system": "kimi",
+      "asset": "ed32b1a7585cd4893bb5d8ac8809ca3717890f3a51bbc465f62edde1c053284f"
+    },
+    {
+      "system": "qwen",
+      "asset": "e7979a9b7622162510e41e4b02ed05f053282ebeb7f147847b6484e61a602d8a"
+    }
+  ],
+  "T06": [
+    {
+      "system": "adobepr-ai",
+      "asset": "999568a1e0f4af9c77b3b7bd1053e59ab12e15cbd910a68026bbf2315624b9e5"
+    },
+    {
+      "system": "capcut",
+      "asset": "c3f08a25e0da97dd1905521978f604569c7d52e9a9b0e76ca0225f7d8696f021"
+    },
+    {
+      "system": "chatcut",
+      "asset": "5339a1e78878dc4a1f53e0003013c07e8ddc819a5f58a44da040e1eb9d91736a"
+    },
+    {
+      "system": "deepseek",
+      "asset": "6be03398dea1d83a418b08a457579aecafea98149f359634bbcef0c5b5966d5f"
+    },
+    {
+      "system": "glm",
+      "asset": "e5dc335c3009f22e525b76692a1a21b9378afd591ef18173f5644ec2b993d858"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "096f91df43a5e9e20d214a7f105b4fdd3862df241dca141657c8209df8a0e82a"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "559486f0aba5e3cbafc5d7df1106e09b2608f941b2b23759f4319245e3dfcb84"
+    },
+    {
+      "system": "kimi",
+      "asset": "9f81e0b91df485cce725162f8bc53245d13e9c7a3e8a9dfb3c5945e1697e0ab5"
+    },
+    {
+      "system": "qwen",
+      "asset": "013fbc00fc6a9d92847f7044e6e4a1c04f04775fbaa0cd06afde49338ffdbced"
+    }
+  ],
+  "T07": [
+    {
+      "system": "chatcut",
+      "asset": "87d70e236112274289d516c00ab390e4d25e6f19e4fff421c83dc39067c65fb5"
+    },
+    {
+      "system": "deepseek",
+      "asset": "f934539fd1b52be1134598aa51c946ad7d40a92fcf7f18003e03340183fd583c"
+    },
+    {
+      "system": "glm",
+      "asset": "7e48b29e0658790cee3d07b35f96d1e5417396ef4f9945513e70b9f70a9c3970"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "24e9c77687583519e397604db51e0635789b263c6c9223449923dfeab3e19c77"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "ee3cc3da792de3a9055662fc7498cc09d8bf9c8130f9e3ba775588bfe78aaf2c"
+    },
+    {
+      "system": "kimi",
+      "asset": "829cf6650f923663cebb8003f98ecb1d96e604b28fb2f9076ac8918d8f41d26f"
+    },
+    {
+      "system": "qwen",
+      "asset": "077db1fe99692118fda40c10c66f4642355100d177b9f4b0ea099906bce961d2"
+    }
+  ],
+  "T08": [
+    {
+      "system": "capcut",
+      "asset": "797bf960bd03d7033501b2adcc2f45df68a14990826fc81b674509b6c3ed7795"
+    },
+    {
+      "system": "chatcut",
+      "asset": "de8f5465a83ce82f0ec3cf874f623d0414af38d820f23ffb14a8851a0ab4b2f6"
+    },
+    {
+      "system": "deepseek",
+      "asset": "8a459e238eb9043aab301ac4ba14e178fb2156a1e4555766be1f0f304ad1d6e5"
+    },
+    {
+      "system": "glm",
+      "asset": "e2cbd2bf3ddd85ff48ac73335137234e9a5b312a134200b93da33ebfaf2012f5"
+    },
+    {
+      "system": "gpt-6.2-astra",
+      "asset": "4c87dd31074e8660e911bda245dd6cbeadc82b9352e44f675e7884d2582aa66c"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "f8e6c7db43e140ab43f7f1ac7917bb840d53a2cceb7df4989a8b27a6e751baf6"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "504f093cd51736f5aa908b5753c78833c7228340bbb91e2d42f2a7d49b4e6e56"
+    },
+    {
+      "system": "kimi",
+      "asset": "0f1131ee747a943f8245aad7262c12ce97865aad2ffd62c068f26061b79cbecf"
+    },
+    {
+      "system": "qwen",
+      "asset": "4c759e3015e0ca048fcf3376931e3ef13d6f6797ec2efefae0f5b3f57bcce750"
+    }
+  ],
+  "T09": [
+    {
+      "system": "adobepr-ai",
+      "asset": "a36ce36c31533269c1a60876151a648e3139cc8d87d8b799d64a51de2a929727"
+    },
+    {
+      "system": "capcut",
+      "asset": "4f53eedf06024fd435a18aa8b762112a70acc03dfc5c4daac87e4180094c408f"
+    },
+    {
+      "system": "chatcut",
+      "asset": "55c058806bf0f0098e52a7d0ec1703a104531a426f8b73508bd044657cd885b9"
+    },
+    {
+      "system": "deepseek",
+      "asset": "de6cf676187dfdf3458274f985908ff714dc5ddcb1e2fc24066cc05a5e087b65"
+    },
+    {
+      "system": "glm",
+      "asset": "afde9cda6a6a1cf3c987571c4ad108fffabc60061ecefd5d8d6cbd5f494365ab"
+    },
+    {
+      "system": "gpt-6.2-sol",
+      "asset": "239209f99ee97c8d443d13c5e6269b7c749cc9517f645b4a4c8d31b26839445a"
+    },
+    {
+      "system": "hunyuan",
+      "asset": "20fdc49574622885139efc27c7c38040de5d866ce39351aa497cb880f787a659"
+    },
+    {
+      "system": "kimi",
+      "asset": "3a18d3e6cd98ce26be10975613bd7a879f71fcd434484800082272fa2d13c085"
+    },
+    {
+      "system": "qwen",
+      "asset": "e8d5ae54ced88e9581c76b0fa820d14b2602f90ed57dca42ce892af05dc0d141"
+    }
+  ]
+}

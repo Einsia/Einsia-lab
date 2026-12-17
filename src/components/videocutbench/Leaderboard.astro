@@ -1,0 +1,82 @@
+---
+/** Ranked chart and sortable full score table for the current snapshot. */
+import board from "@/data/videocutbench/leaderboard.json";
+import Comparison from "./Comparison.astro";
+import ModelIcon from "./ModelIcon.astro";
+import { families, familyCode, familyNames, systems } from "@/lib/videocutbench";
+
+const best = Object.fromEntries(families.map(f => [f, Math.max(...board.systems.map(r => r.scores[f]))]));
+---
+<Comparison {board} names={familyNames} {systems} />
+<div class="score-detail" id="score-table">
+  <h3>Full score table <span>{board.systems.length} systems × {families.length} categories</span></h3>
+  <div class="table-scroll" role="region" aria-label="FrontierCutBench scores by system and task category" tabindex="0">
+    <table id="vcb-scores">
+      <caption class="sr-only">Systems ranked by the nine-category macro mean, out of 100</caption>
+      <thead><tr>
+        <th scope="col">Rank</th><th scope="col">System</th><th scope="col" class="harness">Harness</th>
+        <th scope="col" data-sort="Overall" aria-sort="descending">Overall</th>
+        {families.map(f => <th scope="col" class="family-column" data-sort={familyNames[f]} title={familyNames[f]}>{familyCode(f)}</th>)}
+      </tr></thead>
+      <tbody>{board.systems.map((row, index) => (
+        <tr>
+          <td>{index + 1}</td>
+          <th scope="row"><span class="system-name"><ModelIcon system={row.system} />{systems[row.system] ?? row.system}</span></th>
+          <td class="harness">{row.harness}</td>
+          <td class="overall">{row.macro.toFixed(2)}</td>
+          {families.map(f => <td class:list={[row.scores[f] === best[f] && "best"]}>{row.scores[f].toFixed(2)}</td>)}
+        </tr>
+      ))}</tbody>
+    </table>
+  </div>
+  <dl class="legend">{families.map(f => <div><dt>{familyCode(f)}</dt><dd>{familyNames[f]}</dd></div>)}</dl>
+  <p class="note">Scores range from 0 to 100. Overall is the mean of the nine category scores, which equals the mean of the three tiers. Highlighted cells mark the best score in each category. Refusals, timeouts and missing or invalid deliverables score 0.</p>
+</div>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>("#vcb-scores")!;
+  const body = table.tBodies[0];
+  const rows = Array.from(body.rows);
+  const headers = table.querySelectorAll<HTMLTableCellElement>("th[data-sort]");
+  headers.forEach(header => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = header.textContent;
+    button.setAttribute("aria-label", "Sort by " + header.dataset.sort);
+    header.replaceChildren(button);
+    button.addEventListener("focus", () => button.scrollIntoView({ block: "nearest", inline: "nearest" }));
+    button.addEventListener("click", () => {
+      const ascending = header.getAttribute("aria-sort") === "descending";
+      headers.forEach(h => h.removeAttribute("aria-sort"));
+      header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+      const score = (r: HTMLTableRowElement) => Number(r.cells[header.cellIndex].textContent);
+      body.append(...[...rows].sort((a, b) => ascending ? score(a) - score(b) : score(b) - score(a)));
+    });
+  });
+</script>
+
+<style>
+  .score-detail { margin-top:var(--lab-space-6); }
+  .score-detail h3 { padding-top:var(--lab-space-4); font-weight:600; }
+  .score-detail h3 span, .note { color:var(--lab-muted); font-size:var(--lab-ui); }
+  .score-detail h3 span { font-weight:400; margin-left:var(--lab-space-2); }
+  .table-scroll { overflow-x:auto; margin-top:var(--lab-space-4); scroll-padding-inline:4px; }
+  table { width:100%; border-collapse:collapse; font-size:var(--lab-ui); white-space:nowrap; }
+  th, td { padding:var(--lab-space-3) var(--lab-space-2); text-align:right; }
+  th:nth-child(2), th[scope="row"], .harness { text-align:left; }
+  td.harness { color:var(--lab-muted); }
+  thead th { background:var(--lab-surface); color:var(--lab-muted); }
+  @media (hover:hover) { tbody tr:hover { background:var(--lab-surface); } }
+  .overall { font-weight:700; }
+  .system-name { display:inline-flex; align-items:center; gap:var(--lab-space-2); }
+  .best { font-weight:700; background:var(--lab-selected); }
+  th[data-sort] { padding-block:var(--lab-space-1); }
+  th :global(button) { cursor:pointer; min-height:var(--lab-touch); min-width:var(--lab-touch); text-align:right; scroll-margin-inline:4px; font-variant-numeric:tabular-nums; }
+  th :global(button::after) { content:"↕"; margin-inline-start:4px; }
+  th[aria-sort="descending"] :global(button::after) { content:"↓"; }
+  th[aria-sort="ascending"] :global(button::after) { content:"↑"; }
+  .legend { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:var(--lab-space-1) var(--lab-space-4); margin-top:var(--lab-space-4); font-size:var(--lab-small); color:var(--lab-muted); }
+  .legend div { display:flex; gap:var(--lab-space-2); }
+  .legend dt { font-weight:700; color:var(--lab-text); font-variant-numeric:tabular-nums; }
+  .note { margin-block:var(--lab-space-3) 0; }
+</style>

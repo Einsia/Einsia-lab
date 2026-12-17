@@ -1,0 +1,106 @@
+{
+  "source": "Paper draft dated December 17, 2026",
+  "tiers": [
+    {
+      "id": "L1",
+      "name": "Deterministic",
+      "tasks": 90,
+      "families": [
+        "T01",
+        "T02",
+        "T03"
+      ],
+      "protocol": "Exact metrics against verified targets",
+      "detail": "Graded in code against verified targets, with no multimodal judge: event coverage and focus, whole-body and edge mask overlap, and net error reduction with clean-frame protection."
+    },
+    {
+      "id": "L2",
+      "name": "Reference-guided",
+      "tasks": 90,
+      "families": [
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "protocol": "Reference match, minus judged defects",
+      "detail": "Alignment with a partial reference, such as layout and motion timing, chapter coverage or the intact music track, minus severity-weighted defects found by a blinded judge."
+    },
+    {
+      "id": "L3",
+      "name": "Open-ended",
+      "tasks": 45,
+      "families": [
+        "T07",
+        "T08",
+        "T09"
+      ],
+      "protocol": "Rubrics grounded in source evidence",
+      "detail": "Signal checks for audio, A/V sync and speaker visibility, combined with blinded rubric ratings anchored to source evidence and calibrated against human judgment."
+    }
+  ],
+  "points": [
+    {
+      "icon": "bx:grid-alt",
+      "title": "Broad task coverage",
+      "text": "225 tasks in nine categories, from highlight extraction to multi-camera directing."
+    },
+    {
+      "icon": "bx:layer",
+      "title": "Tiered design and evaluation",
+      "text": "Three tiers by how exactly the answer is defined, each with its own grader."
+    },
+    {
+      "icon": "bx:time-five",
+      "title": "Long video inputs",
+      "text": "Source footage runs from 20 minutes to 4 hours."
+    },
+    {
+      "icon": "bx:music",
+      "title": "Joint audio and video editing",
+      "text": "Cuts must keep sound in sync, land on the beat and keep one audio track across camera switches."
+    },
+    {
+      "icon": "bx:code-alt",
+      "title": "Code2Video creation",
+      "text": "Rebuild motion graphics in code and turn papers and product briefs into explainers."
+    }
+  ],
+  "failures": [
+    {
+      "mode": "Signal and collateral degradation",
+      "families": "T02, T03",
+      "example": "Boundary halos, retained props, flicker or changes to clean frames",
+      "incidence": 75.8
+    },
+    {
+      "mode": "Temporal boundary and replay errors",
+      "families": "T01, T05, T08",
+      "example": "Truncated setups or outcomes, retained replays, abrupt cuts",
+      "incidence": 65.4
+    },
+    {
+      "mode": "Programmatic layout and timing drift",
+      "families": "T04, T09",
+      "example": "Static slides, clipped text, broken layers or mistimed motion",
+      "incidence": 56.9
+    },
+    {
+      "mode": "Narrative omission and factual drift",
+      "families": "T05, T08, T09",
+      "example": "Dropped chapters, unsupported summary claims, inaccurate technical data",
+      "incidence": 52.9
+    },
+    {
+      "mode": "Audio-visual and beat desync",
+      "families": "T01, T06, T07",
+      "example": "Off-beat cuts, altered music, camera–audio drift or timeline jumps",
+      "incidence": 43.3
+    },
+    {
+      "mode": "Execution, timeout and refusal",
+      "families": "T01–T09",
+      "example": "Refusal, timeout, missing or undecodable video, absent project",
+      "incidence": 2.2
+    }
+  ]
+}

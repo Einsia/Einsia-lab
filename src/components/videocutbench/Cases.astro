@@ -1,0 +1,192 @@
+---
+/**
+ * Qualitative results selected in the paper (Figure 6 and Appendix D).
+ * Each case shows its paper figure strip at once. Videos are optional: a
+ * clip appears only when its compressed file exists under
+ * public/videocutbench/cases/<task>/<system>.mp4, and the <video> element is
+ * created only after the visitor presses play, so no case media loads up front.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { Icon } from "astro-icon/components";
+import ModelIcon from "./ModelIcon.astro";
+import cases from "@/data/videocutbench/cases.json";
+import { familyNames, systems, type Family } from "@/lib/videocutbench";
+import { projectPath } from "@/lib/project-paths";
+
+const levels = ["L1", "L2", "L3"] as const;
+const levelNames = { L1: "Deterministic", L2: "Reference-guided", L3: "Open-ended" };
+const publicDir = path.resolve("public/videocutbench/cases");
+const clip = (task: string, name: string) => {
+  const file = path.join(publicDir, task, name + ".mp4");
+  return fs.existsSync(file)
+    ? { src: projectPath(`/videocutbench/cases/${task}/${name}.mp4`), poster: projectPath(`/videocutbench/cases/${task}/${name}.webp`) }
+    : null;
+};
+const rows = cases.map(c => ({
+  ...c,
+  title: familyNames[c.family as Family],
+  strip: projectPath(`/videocutbench/cases/${c.id}.webp`),
+  reference: c.reference && { ...c.reference, clip: clip(c.id, "reference") },
+  outputs: c.systems.map(s => ({ ...s, name: systems[s.system] ?? s.system, clip: clip(c.id, s.system) })),
+}));
+---
+<div class="cases" data-cases>
+  <div class="tabs" role="tablist" aria-label="Qualitative cases by tier">
+    {levels.map((level, index) => (
+      <button type="button" role="tab" id={`case-tab-${level}`} aria-controls={`case-panel-${level}`}
+        aria-selected={String(index === 0)} tabindex={index === 0 ? 0 : -1}>
+        <b>{level}</b> {levelNames[level]}
+      </button>
+    ))}
+  </div>
+  {levels.map((level, index) => (
+    <div class="panel" role="tabpanel" id={`case-panel-${level}`} aria-labelledby={`case-tab-${level}`} data-level={level} hidden={index !== 0} tabindex="-1">
+      {rows.filter(c => c.level === level).map(c => (
+        <article class="case" aria-labelledby={`case-${c.id}`}>
+          <header>
+            <p class="eyebrow"><span>{c.level}</span>{c.id}</p>
+            <h3 id={`case-${c.id}`}>{c.title}</h3>
+            <p class="brief">{c.brief}</p>
+          </header>
+          <figure class="strip">
+            <a href={c.strip} data-lab-preview={c.strip}>
+              <img src={c.strip} alt={`Paper figure strip for ${c.id}: sampled frames from each output with whole-video scores.`}
+                width={c.stripSize[0]} height={c.stripSize[1]} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{c.note}</figcaption>
+          </figure>
+          <ul class="outputs" data-no-lightbox>
+            {c.reference && (
+              <li class="reference">
+                <div class="who"><b>{c.reference.label}</b><span>{c.reference.detail}</span></div>
+                {c.reference.clip && <button type="button" class="play" data-src={c.reference.clip.src} data-poster={c.reference.clip.poster}
+                  aria-label={`Play ${c.reference.label.toLowerCase()} for ${c.id}`}><Icon name="bx:play" />Play</button>}
+              </li>
+            )}
+            {c.outputs.map(o => (
+              <li>
+                <div class="who"><span class="name"><ModelIcon system={o.system} />{o.name}</span><span>{o.detail}</span></div>
+                <strong class="score">{o.score.toFixed(2)}</strong>
+                {o.clip && <button type="button" class="play" data-src={o.clip.src} data-poster={o.clip.poster}
+                  aria-label={`Play ${o.name} output for ${c.id}`}><Icon name="bx:play" />Play</button>}
+              </li>
+            ))}
+          </ul>
+          <div class="player" hidden></div>
+          <p class="credit">Source: {c.credit.map((cr, i) => (
+            <>{i > 0 && "; "}{cr.href ? <a href={cr.href}>{cr.text}</a> : cr.text}{cr.license && <>, {cr.licenseHref ? <a href={cr.licenseHref}>{cr.license}</a> : cr.license}</>}</>
+          ))}.</p>
+        </article>
+      ))}
+    </div>
+  ))}
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cases]')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+
+  function stopAll() {
+    root.querySelectorAll('video').forEach(video => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.closest('.player')!.setAttribute('hidden', '');
+      video.remove();
+    });
+    root.querySelectorAll('.play[aria-pressed="true"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  }
+  function select(tab: HTMLButtonElement, focus = false) {
+    stopAll();
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(p => { p.hidden = p.id !== tab.getAttribute('aria-controls'); });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (event.key === 'Home') { event.preventDefault(); select(tabs[0], true); }
+      else if (event.key === 'End') { event.preventDefault(); select(tabs[tabs.length - 1], true); }
+      else if (step) { event.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  // One video at a time; created on request so the page never preloads case media.
+  root.addEventListener('click', event => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('.play');
+    if (!button) return;
+    const playing = button.getAttribute('aria-pressed') === 'true';
+    stopAll();
+    if (playing) return;
+    const player = button.closest('.case')!.querySelector<HTMLElement>('.player')!;
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.poster = button.dataset.poster!;
+    video.src = button.dataset.src!;
+    video.setAttribute('aria-label', button.getAttribute('aria-label')!.replace(/^Play /, ''));
+    const error = document.createElement('p');
+    error.className = 'player-error';
+    error.hidden = true;
+    error.append('Playback unavailable. ');
+    const link = document.createElement('a');
+    link.href = video.src;
+    link.textContent = 'Open the video file ↗';
+    error.append(link);
+    video.addEventListener('error', () => { error.hidden = false; });
+    player.replaceChildren(video, error);
+    player.hidden = false;
+    button.setAttribute('aria-pressed', 'true');
+    void video.play().catch(() => {});
+  });
+</script>
+
+<style>
+  .tabs { display:flex; flex-wrap:wrap; gap:var(--lab-space-2); margin-bottom:var(--lab-space-6); }
+  .tabs button { min-height:var(--lab-touch); padding:0 var(--lab-space-4); border:1px solid var(--lab-control-border); border-radius:var(--lab-radius-control); background:transparent; color:var(--lab-text); font:inherit; font-size:var(--lab-ui); cursor:pointer; }
+  .tabs button b { font-weight:700; margin-inline-end:4px; }
+  .tabs button:hover { background:var(--lab-selected); }
+  .tabs button[aria-selected="true"] { background:var(--lab-accent); border-color:var(--lab-accent); color:var(--lab-on-accent); }
+  .panel { display:grid; gap:var(--lab-space-10); }
+  .panel:focus-visible { outline:2px solid var(--lab-focus); outline-offset:4px; }
+  .case { display:grid; grid-template-columns:minmax(0,1fr) 300px; grid-template-areas:"head head" "strip outputs" "player outputs" "credit credit"; column-gap:var(--lab-space-6); align-items:start; }
+  .case > header { grid-area:head; margin-bottom:var(--lab-space-4); }
+  .eyebrow { display:flex; gap:var(--lab-space-2); color:var(--lab-muted); font-size:var(--lab-ui); font-variant-numeric:tabular-nums; }
+  .eyebrow span { font-weight:700; color:var(--lab-text); }
+  .case h3 { font-size:var(--lab-h3); line-height:var(--lab-h3-leading); margin-block:var(--lab-space-1); }
+  .brief { color:var(--lab-muted); }
+  .strip { grid-area:strip; margin:0; }
+  .strip a { display:block; }
+  .strip img { width:100%; height:auto; background:var(--lab-figure-bg); border:1px solid var(--lab-border); border-radius:var(--lab-radius-panel); }
+  .strip figcaption { margin-top:var(--lab-space-3); font-size:var(--lab-ui); line-height:var(--lab-ui-leading); color:var(--lab-muted); max-width:72ch; }
+  .outputs { grid-area:outputs; align-self:start; list-style:none; margin:0; padding:0; border-top:1px solid var(--lab-border); }
+  .outputs li { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"who score" "play play"; gap:var(--lab-space-1) var(--lab-space-3); align-items:center; padding-block:var(--lab-space-3); border-bottom:1px solid var(--lab-border); }
+  .outputs li.reference { grid-template-areas:"who who" "play play"; }
+  .who { grid-area:who; display:flex; flex-direction:column; min-width:0; font-size:var(--lab-ui); }
+  .who span:not(.name) { color:var(--lab-muted); font-size:var(--lab-small); }
+  .name { display:inline-flex; align-items:center; gap:var(--lab-space-2); font-weight:600; }
+  .reference b { font-weight:600; }
+  .score { grid-area:score; font:600 22px/1.1 var(--lab-font-title); font-variant-numeric:tabular-nums; }
+  .play { grid-area:play; justify-self:start; display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:0 var(--lab-space-3); border:1px solid var(--lab-control-border); border-radius:var(--lab-radius-control); background:transparent; color:var(--lab-text); font:inherit; font-size:var(--lab-small); font-weight:600; cursor:pointer; }
+  .play:hover { background:var(--lab-selected); }
+  .play[aria-pressed="true"] { background:var(--lab-accent); color:var(--lab-on-accent); border-color:var(--lab-accent); }
+  .play :global(svg) { width:16px; height:16px; }
+  .player { grid-area:player; margin-top:var(--lab-space-4); }
+  .player :global(video) { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:var(--lab-media-bg); border-radius:var(--lab-radius-panel); }
+  .player :global(.player-error) { margin-top:var(--lab-space-2); font-size:var(--lab-small); color:var(--lab-danger); }
+  .player :global(.player-error a) { text-decoration:underline; }
+  .credit { grid-area:credit; margin-top:var(--lab-space-3); font-size:var(--lab-small); line-height:var(--lab-small-leading); color:var(--lab-muted); }
+  .credit a { text-decoration:underline; }
+  @media (max-width: 899px) {
+    .case { grid-template-columns:1fr; grid-template-areas:"head" "strip" "outputs" "player" "credit"; }
+    .outputs { margin-top:var(--lab-space-4); }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+/** What the benchmark covers: five design points, the paper's Figure 2 and the
+ * three determinacy tiers with their matching evaluation protocols. */
+import { Icon } from "astro-icon/components";
+import board from "@/data/videocutbench/leaderboard.json";
+import paper from "@/data/videocutbench/paper.json";
+import { familyCode, familyNames, type Family } from "@/lib/videocutbench";
+import { projectPath } from "@/lib/project-paths";
+
+const counts = board.families as Record<Family, number>;
+---
+<ul class="points">
+  {paper.points.map(p => (
+    <li><Icon name={p.icon} /><h3>{p.title}</h3><p>{p.text}</p></li>
+  ))}
+</ul>
+
+<figure class="workflow">
+  <img src={projectPath("/videocutbench/figures/workflow_overview.webp")} width="2400" height="1355" loading="lazy" decoding="async"
+    alt="Figure 2. Top: multimodal inputs go through an agent loop of perceive, plan, execute and verify, producing a final video and an editable project that are scored by tier. Bottom: the nine task categories with their task counts and tiers, with Motion Replication and Document-to-Video marked as Code2Video." />
+  <figcaption><b>Figure 2.</b> Agents edit end to end; each tier is scored with its own protocol.</figcaption>
+</figure>
+
+<h3 class="tiers-heading">Three tiers, three evaluation protocols</h3>
+<div class="tiers">
+  {paper.tiers.map(t => (
+    <section aria-labelledby={`tier-${t.id}`}>
+      <p class="tier-id"><b>{t.id}</b>{t.tasks} tasks</p>
+      <h4 id={`tier-${t.id}`}>{t.name}</h4>
+      <p class="protocol">{t.protocol}</p>
+      <ul>{t.families.map(f => <li><span>{familyCode(f)}</span>{familyNames[f as Family]}<em>{counts[f as Family]}</em></li>)}</ul>
+    </section>
+  ))}
+</div>
+<p class="overall">Overall score is the mean of the nine categories, so each tier counts equally.</p>
+
+<style>
+  .points { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--lab-space-6); }
+  .points :global(svg) { width:24px; height:24px; color:var(--lab-accent); }
+  .points h3 { font:600 19px/1.25 var(--lab-font-title); margin-block:var(--lab-space-3) var(--lab-space-2); }
+  .points p { color:var(--lab-muted); font-size:var(--lab-ui); line-height:var(--lab-ui-leading); }
+  .workflow { margin:var(--lab-space-10) 0 0; }
+  .workflow img { width:100%; height:auto; background:var(--lab-figure-bg); border:1px solid var(--lab-border); border-radius:var(--lab-radius-panel); }
+  .workflow figcaption { margin-top:var(--lab-space-3); max-width:90ch; font-size:var(--lab-ui); line-height:var(--lab-ui-leading); color:var(--lab-muted); }
+  .workflow b { color:var(--lab-text); }
+  .tiers-heading { margin-top:var(--lab-space-10); font-size:var(--lab-h3); line-height:var(--lab-h3-leading); }
+  .tiers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--lab-space-4); margin-top:var(--lab-space-4); }
+  .tiers section { display:flex; flex-direction:column; padding:var(--lab-space-5); background:var(--lab-surface); border-radius:var(--lab-radius-panel); }
+  .tier-id { display:flex; justify-content:space-between; color:var(--lab-muted); font-size:var(--lab-ui); font-variant-numeric:tabular-nums; }
+  .tier-id b { color:var(--lab-text); }
+  .tiers h4 { font:600 21px/1.25 var(--lab-font-title); margin-top:var(--lab-space-2); }
+  .protocol { font-weight:600; margin-top:var(--lab-space-1); }
+  /* Category lists share a baseline across the three cards. */
+  .tiers ul { list-style:none; margin:auto 0 0; padding:var(--lab-space-4) 0 0; font-size:var(--lab-ui); }
+  .tiers li { display:flex; gap:var(--lab-space-2); padding-block:6px; border-top:1px solid var(--lab-border); white-space:nowrap; }
+  .tiers li span { font-weight:700; font-variant-numeric:tabular-nums; }
+  .tiers li em { margin-left:auto; font-style:normal; color:var(--lab-muted); font-variant-numeric:tabular-nums; }
+  .overall { margin-top:var(--lab-space-4); max-width:80ch; font-size:var(--lab-ui); line-height:var(--lab-ui-leading); color:var(--lab-muted); }
+  @media (max-width: 1023px) { .points { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 899px) { .tiers { grid-template-columns:1fr; } }
+  @media (max-width: 479px) { .points { grid-template-columns:1fr; } }
+</style>

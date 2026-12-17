@@ -1,0 +1,331 @@
+[
+  {
+    "id": "T01-0048",
+    "family": "T01",
+    "level": "L1",
+    "brief": "Keep the complete actions that prepare a forest picnic.",
+    "note": "The first two edits match all 16 picnic events, with 15 and 14 of them reaching 0.8 credit. DeepSeek-v4.1-Flash matches nine.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 48.42,
+        "detail": "Events matched 16 / 16"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 43.84,
+        "detail": "Events matched 16 / 16"
+      },
+      {
+        "system": "deepseek",
+        "score": 22.26,
+        "detail": "Events matched 9 / 16"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Snicel 69, Forest walking and outdoor cooking",
+        "href": "https://commons.wikimedia.org/wiki/File:Forest_walking_and_outdoor_cooking_slovenia.webm",
+        "license": "CC BY 3.0",
+        "licenseHref": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      603
+    ]
+  },
+  {
+    "id": "T02-0031",
+    "family": "T02",
+    "level": "L1",
+    "brief": "Separate the moving body from the background and equipment.",
+    "note": "Foreground masks are derived from each green-screen output. Edge IoU compares boundaries within three pixels.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 65.08,
+        "detail": "Edge IoU 0.689"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 67.07,
+        "detail": "Edge IoU 0.725"
+      },
+      {
+        "system": "deepseek",
+        "score": 59.64,
+        "detail": "Edge IoU 0.644"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Taco Fleur, Kettlebell Open Palm Clean and Press; masks adapted",
+        "href": "https://commons.wikimedia.org/wiki/File:Kettlebell_Open_Palm_Clean_and_Press.webm",
+        "license": "CC BY-SA 4.0",
+        "licenseHref": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      639
+    ]
+  },
+  {
+    "id": "T03-0038",
+    "family": "T03",
+    "level": "L1",
+    "brief": "Repair ten damaged intervals in a five-minute boat tour.",
+    "note": "The lookout tower belongs on the right. Only Manus 2.0 restores its position, reducing mirror error by 86.7%. GPT-6.2-sol achieves the largest reductions on the other three intervals shown. DeepSeek-v4.1-Flash partially corrects the frame shift, but its row distortion more than doubles the input error.",
+    "reference": {
+      "label": "Damaged input",
+      "detail": "Ten faults"
+    },
+    "systems": [
+      {
+        "system": "manus",
+        "score": 57.4,
+        "detail": "Full-video score"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 31.53,
+        "detail": "Full-video score"
+      },
+      {
+        "system": "deepseek",
+        "score": 2.95,
+        "detail": "Full-video score"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Kober, Paliastomi Lake and Pichori River boat tour; frame excerpts and adaptations",
+        "href": "https://commons.wikimedia.org/wiki/File:Paliastomi_Lake_and_Pichori_River_boat_tour._Kolkheti_National_Park,_Georgia._August_2022_02.webm",
+        "license": "CC BY-SA 4.0",
+        "licenseHref": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      832
+    ]
+  },
+  {
+    "id": "T04-0049",
+    "family": "T04",
+    "level": "L2",
+    "brief": "Match the timing of a product animation.",
+    "note": "At 15.5 s the target counter reads 8,709. DeepSeek-v4.1-Flash matches the count and the heights of all six bars. Manus 2.0 shows 8,783, while GPT-6.2-sol has reached 11,313 and its third bar is barely visible. At 21.6 s the target shows 16/100; Manus 2.0 shows 13/100, GPT-6.2-sol 21% and DeepSeek-v4.1-Flash 15/100.",
+    "reference": {
+      "label": "Target",
+      "detail": "Reference video"
+    },
+    "systems": [
+      {
+        "system": "manus",
+        "score": 85.53,
+        "detail": "Programmatic 76.89 · Review 88"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 56.71,
+        "detail": "Programmatic 70.99 · Review 54"
+      },
+      {
+        "system": "deepseek",
+        "score": 90.45,
+        "detail": "Programmatic 81.51 · Review 93"
+      }
+    ],
+    "credit": [
+      {
+        "text": "LinkUTM demo, © 2026 Smit Vanani",
+        "href": "https://github.com/smit-vanani/claude-promo-video/blob/4f175c71619eb456fa449cf1a7e26c953c79f8e7/assets/demo.mp4",
+        "license": "MIT License",
+        "licenseHref": "https://github.com/smit-vanani/claude-promo-video/blob/4f175c71619eb456fa449cf1a7e26c953c79f8e7/LICENSE"
+      }
+    ],
+    "stripSize": [
+      1600,
+      871
+    ]
+  },
+  {
+    "id": "T05-0018",
+    "family": "T05",
+    "level": "L2",
+    "brief": "Replace spoken prompts with three chapter questions.",
+    "note": "Frames show each chapter opening, with the portrait inset cropped out. All three edits use three question cards, yet coverage of the requested content ranges from 75% to 100%.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 74.63,
+        "detail": "Coverage 95.8%"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 89.0,
+        "detail": "Coverage 100%"
+      },
+      {
+        "system": "deepseek",
+        "score": 27.66,
+        "detail": "Coverage 75%"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Jason Scott Sadofsky, interview source",
+        "href": "https://archive.org/details/20040130-bbs-mthreat",
+        "license": "CC BY-SA 2.5",
+        "licenseHref": "https://creativecommons.org/licenses/by-sa/2.5/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      755
+    ]
+  },
+  {
+    "id": "T06-0047",
+    "family": "T06",
+    "level": "L2",
+    "brief": "Cut garden views to the phrasing of a shared music track.",
+    "note": "Each tick marks a detected cut across the full 148.8 s track. The densest edit earns the lowest score.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 45.13,
+        "detail": "25 cuts"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 50.77,
+        "detail": "37 cuts"
+      },
+      {
+        "system": "deepseek",
+        "score": 17.81,
+        "detail": "57 cuts"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Walking China, Exploring a Classic Chinese Garden in Shanghai",
+        "href": "https://commons.wikimedia.org/wiki/File:Walking_China_-_Exploring_a_Classic_Chinese_Garden_in_Shanghai_(4K_HDR).webm",
+        "license": "CC BY 3.0",
+        "licenseHref": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      661
+    ]
+  },
+  {
+    "id": "T07-0008",
+    "family": "T07",
+    "level": "L3",
+    "brief": "Follow the piano performance across synchronized cameras.",
+    "note": "Frames are sampled at the same performance times. The phrasing rating measures whether camera changes follow the music.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 68.23,
+        "detail": "Phrasing 0.900"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 80.29,
+        "detail": "Phrasing 1.000"
+      },
+      {
+        "system": "deepseek",
+        "score": 58.71,
+        "detail": "Phrasing 0.717"
+      }
+    ],
+    "credit": [
+      {
+        "text": "A. R. Jensenius, William Westney at the fourMs Lab",
+        "href": "https://doi.org/10.5281/zenodo.22134130",
+        "license": "CC BY 4.0",
+        "licenseHref": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      573
+    ]
+  },
+  {
+    "id": "T08-0001",
+    "family": "T08",
+    "level": "L3",
+    "brief": "Condense a feature film into a three- to five-minute story.",
+    "note": "Frames follow selected shots from each summary, including the banjo and the water tower. The resolution rating measures how well the ending is conveyed.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 44.25,
+        "detail": "Resolution 3"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 46.23,
+        "detail": "Resolution 3"
+      },
+      {
+        "system": "deepseek",
+        "score": 34.5,
+        "detail": "Resolution 2"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Kazoo Films, If I Had Wings to Fly",
+        "href": "https://archive.org/details/IfIHadWingsToFly",
+        "license": "CC BY 3.0",
+        "licenseHref": "https://creativecommons.org/licenses/by/3.0/"
+      }
+    ],
+    "stripSize": [
+      1600,
+      600
+    ]
+  },
+  {
+    "id": "T09-0011",
+    "family": "T09",
+    "level": "L3",
+    "brief": "Demonstrate a collapsible cup for commuters.",
+    "note": "The brief asks commuters to fully expand the cup before filling it and to empty it before folding. Manus 2.0 shows hands extending and collapsing the cup. GPT-6.2-sol illustrates the open cup and stresses the sequence in its closing instructions. DeepSeek-v4.1-Flash uses a small diagram of the cup beside a dispenser.",
+    "systems": [
+      {
+        "system": "manus",
+        "score": 64.62,
+        "detail": "Demonstration 4/5 · Call to action 3/5"
+      },
+      {
+        "system": "gpt-6.2-sol",
+        "score": 53.67,
+        "detail": "Demonstration 3/5 · Call to action 4/5"
+      },
+      {
+        "system": "deepseek",
+        "score": 46.94,
+        "detail": "Demonstration 3/5 · Call to action 3/5"
+      }
+    ],
+    "credit": [
+      {
+        "text": "Fictional product brief"
+      }
+    ],
+    "stripSize": [
+      1600,
+      650
+    ]
+  }
+]

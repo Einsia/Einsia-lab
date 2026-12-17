@@ -1,0 +1,108 @@
+---
+import { Icon } from "astro-icon/components";
+import ModelIcon from "./ModelIcon.astro";
+interface Props {
+  board: {systems: {system:string; macro:number; scores:Record<string,number>}[]};
+  names: Record<string,string>;
+  systems: Record<string,string>;
+}
+const { board, names, systems } = Astro.props;
+const colors: Record<string,string> = {
+  manus:'#32674f', 'gpt-6.3-astra':'#285fc2', 'gpt-6.2-astra':'#427aaf',
+  'gpt-6.2-sol':'#87539d', glm:'#855535', kimi:'#566c8c', deepseek:'#188096',
+  qwen:'#9c4767', chatcut:'#767041', hunyuan:'#587479',
+  gemini:'#a0741d', opus:'#b5603f', capcut:'#5b5f66',
+};
+---
+<figure id="score-chart">
+  <div class="toolbar">
+    <figcaption id="chart-label" aria-live="polite">Overall score · out of 100</figcaption>
+    <label hidden><span>Compare by</span>
+      <span class="metric-picker">
+        <Icon name="bx:slider-alt" class="metric-icon" />
+        <select><option value="overall">Overall score</option>
+          <optgroup label="Task families">{Object.entries(names).map(([f,name]) =>
+            <option value={f}>{name}</option>)}</optgroup>
+        </select>
+        <Icon name="bx:chevron-down" class="metric-chevron" />
+      </span>
+    </label>
+  </div>
+  <div class="plot" role="group" aria-labelledby="chart-label">
+    <div class="axis" aria-hidden="true">{[100,75,50,25,0].map(t=><span>{t}</span>)}</div>
+    <ol style={`--systems:${board.systems.length}`}>{board.systems.map(r => (
+      <li data-values={JSON.stringify({overall:r.macro,...r.scores})} style={`--score:${r.macro}%;--series:${colors[r.system] ?? 'var(--lab-plot-1)'}`}>
+        <div class="track"><div class="bar"><span class="fill" aria-hidden="true"></span><strong>{r.macro.toFixed(2)}</strong></div></div>
+        <span class="model"><ModelIcon system={r.system} /><span>{systems[r.system] ?? r.system}</span></span>
+      </li>
+    ))}</ol>
+  </div>
+</figure>
+<script>
+  const chart = document.querySelector<HTMLElement>('#score-chart')!;
+  const list = chart.querySelector('ol')!;
+  const rows = [...list.children].map(node => ({
+    node: node as HTMLElement, scores: JSON.parse((node as HTMLElement).dataset.values!) as Record<string,number>,
+  }));
+  chart.querySelector('label')!.hidden = false;
+  const select = chart.querySelector('select')!;
+  select.addEventListener('change', () => {
+    const key = select.value;
+    const ranked = [...rows].sort((a,b) => b.scores[key]-a.scores[key]);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scale = getComputedStyle(list).display === 'block' ? 'scaleX' : 'scaleY';
+    for (const [rank, {node,scores}] of ranked.entries()) {
+      node.style.setProperty('--score', scores[key]+'%');
+      node.querySelector('strong')!.textContent = scores[key].toFixed(2);
+      list.append(node);
+      const fill = node.querySelector<HTMLElement>('.fill')!;
+      fill.getAnimations().forEach(animation => animation.cancel());
+      if (!reducedMotion) {
+        fill.animate([
+          { transform: scale + '(0.35)', opacity: 0.55 },
+          { transform: scale + '(1)', opacity: 1, offset: 0.64 },
+          { transform: scale + '(0.96)', offset: 0.82 },
+          { transform: scale + '(1)' },
+        ], { duration: 320, delay: rank * 12, easing: 'ease-out', fill: 'backwards' });
+      }
+    }
+    chart.querySelector('figcaption')!.textContent = select.selectedOptions[0].text + ' · out of 100';
+  });
+</script>
+<style>
+  figure {padding-block:var(--lab-space-4);container-type:inline-size}
+  .toolbar {display:flex;align-items:center;justify-content:space-between;gap:var(--lab-space-2);flex-wrap:wrap;margin-bottom:var(--lab-space-8)}
+  label {display:flex;align-items:center;gap:var(--lab-space-3);max-width:100%;font-size:var(--lab-ui);color:var(--lab-muted)}
+  .metric-picker {position:relative;min-width:0;max-width:100%;color:var(--lab-text)}
+  select {appearance:none;display:block;width:100%;min-height:var(--lab-touch);padding-inline:40px 32px;border:1px solid var(--lab-control-border);border-radius:var(--lab-radius-panel);background:var(--lab-surface);font:inherit;font-weight:600;color:inherit;cursor:pointer}
+  select:hover, select:focus-visible {background:var(--lab-selected);border-color:var(--lab-accent)}
+  .metric-picker :global(svg) {position:absolute;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none}
+  .metric-icon {left:var(--lab-space-3)}
+  .metric-chevron {right:var(--lab-space-2)}
+  @media(max-width:390px) {
+    label, .metric-picker {width:100%}
+    .metric-picker select {padding-inline:29px 22px}
+    .metric-icon {left:6px}
+    .metric-chevron {right:3px}
+  }
+  .plot {display:grid;grid-template-columns:28px 1fr;gap:var(--lab-space-2);--height:195px}
+  .axis {height:var(--height);display:flex;flex-direction:column;justify-content:space-between;align-items:end;font-size:var(--lab-small);color:var(--lab-muted);line-height:1}
+  ol {display:grid;grid-template-columns:repeat(var(--systems),minmax(0,1fr));margin:0;padding:0;list-style:none}
+  .track {position:relative;height:var(--height);display:flex;align-items:end;justify-content:center;border-bottom:1px solid var(--lab-border)}
+  .bar {position:relative;width:48%;height:var(--score);border-radius:3px 3px 0 0}
+  .fill {position:absolute;inset:0;background:var(--series);border-radius:inherit;transform-origin:bottom}
+  .bar strong {position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:var(--lab-ui);font-variant-numeric:tabular-nums;line-height:1.5}
+  .model {display:flex;flex-direction:column;align-items:center;gap:var(--lab-space-1);text-align:center;line-height:var(--lab-small-leading);font-weight:600;font-size:var(--lab-ui);margin-top:var(--lab-space-3)}
+  /* Thirteen upright bars need about 1020px for their names; narrower charts list systems as rows. */
+  @container (max-width:1019px) {
+    .plot,ol {display:block}.axis {display:none}
+    ol li {display:grid;grid-template-columns:8rem 1fr;align-items:center;min-height:32px}
+    .model {grid-column:1;grid-row:1;flex-direction:row;text-align:left;margin:0}
+    /* The right padding keeps the value beside the bar, so bar lengths stay proportional. */
+    .track {grid-column:2;grid-row:1;height:16px;justify-content:start;align-items:stretch;border:0;padding-right:3.5rem;background:var(--lab-surface);background-clip:content-box}
+    .bar {width:var(--score);height:100%;border-radius:0}
+    .fill {transform-origin:left}
+    .bar strong {bottom:auto;left:100%;top:50%;transform:translateY(-50%);margin-left:4px;line-height:1.2}
+    .toolbar {margin-bottom:var(--lab-space-3)} label {flex-wrap:wrap}
+  }
+</style>

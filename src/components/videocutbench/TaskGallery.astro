@@ -1,0 +1,169 @@
+---
+import { projectPath } from "@/lib/project-paths";
+import { Icon } from "astro-icon/components";
+import { examples, familyCode, galleryPrograms } from "@/lib/videocutbench";
+interface Props { names: Record<string,string>; counts: Record<string,number> }
+const { names, counts } = Astro.props;
+const programs = galleryPrograms(names);
+const first = programs[0];
+const reference = (id: string) => projectPath('/videocutbench/examples/' + id + '.webp');
+---
+<div class="screening" id="screening">
+  <div class="film-player">
+    <video controls playsinline preload="none" src={first.video} poster={first.poster} aria-label={first.model + ' · ' + first.filmTitle}></video>
+    <p class="film-error" role="status" hidden>Playback unavailable. <a href={first.video}>Open this film ↗</a></p>
+  </div>
+  <div class="brief" aria-live="polite">
+    <span data-model>{first.model}</span>
+    <h3 data-title>{first.title}</h3>
+    <p data-brief>{examples[first.id]}</p>
+    <a class="reference" href={reference(first.id)} data-lab-preview={reference(first.id)}>View family reference ↗</a>
+  </div>
+</div>
+<div class="gallery">
+  <div class="lane" role="region" aria-label="Nine editing task families" tabindex="0">
+    {programs.map(({id,title,video,poster,filmTitle,model}) => (
+      <a class="item" href={video} data-id={id} data-title={title} data-brief={examples[id]} data-reference={reference(id)}
+         data-film-title={filmTitle} data-model={model} aria-label={`Play ${familyCode(id)} ${title}: ${filmTitle} by ${model}`}>
+        <div class="cover"><img src={poster} width="520" height="292" alt="" loading="lazy" /><i><Icon name="bx:play" /></i></div>
+        <div class="meta"><b>{model}</b><span>{counts[id]} tasks</span></div>
+        <h3><span class="family-code">{familyCode(id)}</span> {title}</h3>
+      </a>
+    ))}
+  </div>
+  <div class="controls" hidden>
+    <button type="button" data-motion aria-label="Pause automatic scrolling" title="Pause automatic scrolling"><Icon name="bx:pause" /><Icon name="bx:play" /></button>
+  </div>
+</div>
+<script>
+  const gallery=document.querySelector<HTMLElement>('.gallery')!;
+  const lane=gallery.querySelector<HTMLElement>('.lane')!;
+  const cards = [...lane.querySelectorAll<HTMLAnchorElement>('.item')];
+  const copies = cards.map(card => {
+    const copy = card.cloneNode(true) as HTMLAnchorElement;
+    copy.tabIndex = -1;
+    copy.setAttribute('aria-hidden', 'true');
+    lane.append(copy);
+    return copy;
+  });
+  lane.classList.add('looping');
+  const screening = document.querySelector<HTMLElement>('#screening')!;
+  const video = screening.querySelector('video')!;
+  const error = screening.querySelector<HTMLElement>('.film-error')!;
+  video.addEventListener('error', () => { error.hidden = !video.error; });
+  video.addEventListener('playing', () => { error.hidden = true; });
+  function playSelected() {
+    const src = video.src;
+    void video.play().catch(reason => {
+      if (src === video.src && reason.name === 'NotSupportedError') error.hidden = false;
+    });
+    video.focus({preventScroll:true});
+  }
+  document.querySelector('[data-watch-edits]')?.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    playSelected();
+  });
+  lane.addEventListener('click', event => {
+    const card = (event.target as Element).closest<HTMLAnchorElement>('a.item');
+    if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const film = card.dataset;
+    const ref = screening.querySelector<HTMLAnchorElement>('.reference')!;
+    ref.href = ref.dataset.labPreview = film.reference!;
+    screening.querySelector('[data-title]')!.textContent = film.title!;
+    screening.querySelector('[data-brief]')!.textContent = film.brief!;
+    screening.querySelector('[data-model]')!.textContent = film.model!;
+    error.hidden = true;
+    error.querySelector('a')!.href = card.href;
+    video.poster = card.querySelector('img')!.src;
+    video.setAttribute('aria-label', film.model + ' · ' + film.filmTitle);
+    if (video.src !== card.href) video.src = card.href;
+    playSelected();
+    screening.scrollIntoView({block:'center'});
+  });
+  const motionButton = gallery.querySelector<HTMLButtonElement>('[data-motion]')!;
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = preference.matches;
+  let visible = false;
+  let touching = false;
+  let resumeAfter = 0;
+  let cycle = 0;
+  let lastTime = 0;
+  let carry = 0;
+  let frame = 0;
+
+  function move(distance: number) {
+    if (!cycle) return;
+    const position = (lane.scrollLeft + distance) % cycle;
+    lane.scrollLeft = position < 0 ? position + cycle : position;
+  }
+  function tick(now: number) {
+    const elapsed = lastTime ? Math.min(now - lastTime, 64) : 0;
+    lastTime = now;
+    if (!touching && now >= resumeAfter && !lane.querySelector(':focus-visible') && !document.querySelector('dialog[open]')) {
+      // Keep fractional pixels between frames on browsers that round scrollLeft.
+      carry += elapsed * 0.04;
+      const pixels = Math.floor(carry);
+      if (pixels) { move(pixels); carry -= pixels; }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function syncMotion() {
+    cancelAnimationFrame(frame);
+    lastTime = 0;
+    if (visible && !document.hidden && !paused) frame = requestAnimationFrame(tick);
+    const label = paused ? 'Resume automatic scrolling' : 'Pause automatic scrolling';
+    motionButton.setAttribute('aria-label', label);
+    motionButton.title = label;
+    motionButton.dataset.paused = String(paused);
+  }
+  new ResizeObserver(() => {
+    cycle = copies[0].offsetLeft - cards[0].offsetLeft;
+  }).observe(lane);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncMotion(); }).observe(lane);
+  document.addEventListener('visibilitychange', syncMotion);
+  preference.addEventListener('change', () => { paused = preference.matches; syncMotion(); });
+  motionButton.addEventListener('click', () => {
+    paused = !paused;
+    resumeAfter = 0;
+    syncMotion();
+  });
+  lane.addEventListener('pointerdown', () => { touching = true; });
+  const release = () => { if (touching) resumeAfter = performance.now() + 700; touching = false; };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  lane.addEventListener('wheel', () => { resumeAfter = performance.now() + 700; }, { passive:true });
+  gallery.querySelector<HTMLElement>('.controls')!.hidden = false;
+  syncMotion();
+</script>
+<style>
+  .screening {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:var(--lab-space-10);margin-block:var(--lab-space-6) var(--lab-space-8);scroll-margin-top:70px}
+  .reference {display:inline-flex;align-items:center;min-height:44px;color:var(--lab-accent);font-weight:600;font-size:var(--lab-ui)}
+  .film-player {min-width:0}
+  video {display:block;width:100%;aspect-ratio:16/9;max-height:55dvh;object-fit:contain;background:#111714;border-radius:6px}
+  .film-error a {text-decoration:underline}
+  .brief [data-model], .family-code {font-size:var(--lab-ui);font-weight:600;color:var(--lab-accent)}
+  .family-code {font-variant-numeric:tabular-nums;margin-inline-end:4px}
+  .brief h3 {font:600 32px/1.12 var(--lab-font-title);margin:8px 0 12px}
+  .brief [data-brief] {font-size:var(--lab-body);line-height:1.6;max-width:37ch}
+  .meta b {color:var(--lab-accent);font-weight:600}
+  .cover {position:relative}
+  .cover i {position:absolute;bottom:9px;left:9px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#111d;color:white}
+  .cover :global(svg) {width:22px;height:22px}
+  .gallery {margin-top:var(--lab-space-5)}
+  .lane {position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:30%;gap:var(--lab-space-4);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px var(--lab-space-3)}
+  .item {scroll-snap-align:start;text-decoration:none;display:block}
+  .lane.looping {scroll-snap-type:none;scroll-behavior:auto}
+  img {width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--lab-radius-panel);border:1px solid var(--lab-border)}
+  .meta {display:flex;justify-content:space-between;align-items:center;color:var(--lab-muted);font-size:var(--lab-small);margin-top:var(--lab-space-3)}
+  h3 {margin-block:var(--lab-space-1);font-size:var(--lab-h3-mobile);line-height:var(--lab-h3-mobile-leading)}
+  .item:hover h3 {text-decoration:underline}
+  p {color:var(--lab-muted);font-size:var(--lab-ui);line-height:var(--lab-ui-leading)}
+  .controls {display:flex;justify-content:flex-end;margin-block:var(--lab-space-3)}
+  .controls[hidden] {display:none}
+  button {width:var(--lab-touch);height:var(--lab-touch);flex-shrink:0;display:grid;place-items:center;border:1px solid var(--lab-control-border);border-radius:var(--lab-radius-control);cursor:pointer}
+  button:hover {background:var(--lab-selected)}
+  button :global(svg) {width:20px;height:20px}
+  [data-motion][data-paused="true"] :global([data-icon="bx:pause"]), [data-motion][data-paused="false"] :global([data-icon="bx:play"]) {display:none}
+  @media(max-width:767px){.lane{grid-auto-columns:74%}.screening{grid-template-columns:1fr;gap:var(--lab-space-3)}.brief h3{font-size:25px}}
+</style>

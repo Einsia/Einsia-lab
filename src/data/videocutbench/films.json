@@ -1,0 +1,51 @@
+{
+  "T01": {
+    "task": "T01-0008",
+    "system": "gpt-6.2-astra",
+    "asset": "bde820eb315273e751a539c6984e72c71c4e7470f310b98d4d88200b0b1f3284"
+  },
+  "T02": {
+    "task": "T02-0006",
+    "system": "manus",
+    "asset": "d541faeb064041f9746040ad72f4c0972bb8a8a4f68ca34d2a5832913b2981e7"
+  },
+  "T03": {
+    "task": "T03-0027",
+    "system": "gpt-6.2-astra",
+    "asset": "8722b07090cc6fd1b560962f4f5896d850d71e6b4c641c5a0e958baee6a11098"
+  },
+  "T04": {
+    "task": "MVP T04 · LinkUTM",
+    "system": "opus",
+    "asset": "97ddfdba5d6739f9468ec2df8ac6ebff0a16cb0a4142f2d11b458e2204ccb434",
+    "file": "linkutm-opus.mp4",
+    "title": "LinkUTM brand animation"
+  },
+  "T05": {
+    "task": "T05-0047",
+    "system": "deepseek",
+    "asset": "4e3c2f299cea310a9617f71c659678332bb56bffe3efeb1099c0364d3107f63d"
+  },
+  "T06": {
+    "task": "T06-0002",
+    "system": "gpt-6.2-astra",
+    "asset": "9fa826a951948f18107b6d0eec7d709693b67aac861378d6ff92c737856e830d"
+  },
+  "T07": {
+    "task": "T07-0001",
+    "system": "gpt-6.2-astra",
+    "asset": "d0198189e39a0d5746d7847628fc72f2760f1eb9bda99d81c0a393030bc6ca65"
+  },
+  "T08": {
+    "task": "T08-0001",
+    "system": "manus",
+    "asset": "bc20473d3349761af1f183a146b1d9bb905f4e0ebc275e28608d1266391c2ac9"
+  },
+  "T09": {
+    "task": "Attention Is All You Need",
+    "system": "opus",
+    "title": "Attention Is All You Need explainer",
+    "file": "attention-explainer.mp4",
+    "poster": "attention-explainer.webp"
+  }
+}

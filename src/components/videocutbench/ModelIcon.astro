@@ -1,0 +1,25 @@
+---
+import { projectPath } from "@/lib/project-paths";
+
+interface Props { system: string }
+const { system } = Astro.props;
+const logos: Record<string, string> = {
+  manus: "/videocutbench/logos/manus.png",
+  chatcut: "/videocutbench/logos/chatcut.png",
+  capcut: "/videocutbench/logos/capcut.png",
+  "gpt-6.3-astra": "/programbench-pro/logos/openai.svg",
+  "gpt-6.2-astra": "/programbench-pro/logos/openai.svg",
+  "gpt-6.2-sol": "/programbench-pro/logos/openai.svg",
+  gemini: "/robouniverse/model-icons/gemini.png",
+  opus: "/programbench-pro/logos/claude.svg",
+  glm: "/programbench-pro/logos/glm.svg",
+  hunyuan: "/programbench-pro/logos/hunyuan.svg",
+  kimi: "/programbench-pro/logos/kimi.svg",
+  qwen: "/programbench-pro/logos/qwen.svg",
+  deepseek: "/programbench-pro/logos/deepseek.svg",
+};
+---
+{logos[system] && <img src={projectPath(logos[system])} alt="" width="16" height="16" data-no-lightbox />}
+<style>
+  img { width:16px; height:16px; flex:none; object-fit:contain; }
+</style>

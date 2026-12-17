@@ -1,0 +1,122 @@
+---
+/**
+ * FrontierCutBench project homepage (served at /finalcutbench/): leaderboard, scope and Figure 2, key
+ * findings, the paper's qualitative cases (hidden for now) and a gallery of
+ * one finished edit per category. Scores follow the main results
+ * table of the December 17, 2026 paper draft.
+ */
+import Layout from "@/layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+import board from "@/data/videocutbench/leaderboard.json";
+import FilmWall from "@/components/videocutbench/FilmWall.astro";
+import Leaderboard from "@/components/videocutbench/Leaderboard.astro";
+import Scope from "@/components/videocutbench/Scope.astro";
+import Findings from "@/components/videocutbench/Findings.astro";
+import Cases from "@/components/videocutbench/Cases.astro";
+import TaskGallery from "@/components/videocutbench/TaskGallery.astro";
+import { families, familyNames, systems } from "@/lib/videocutbench";
+import { projectPath } from "@/lib/project-paths";
+
+// Qualitative results stay hidden until the paper's case videos are supplied.
+const showCases = false;
+const [leader, runnerUp] = board.systems;
+const name = (id: string) => systems[id] ?? id;
+const links = {
+  github: "https://github.com/Einsia/FrontierCutBench",
+  dataset: "https://huggingface.co/datasets/Einsia/FrontierCutBench",
+};
+const facts = [
+  [board.tasks, "Tasks"], [families.length, "Categories"],
+];
+---
+
+<Layout title="FrontierCutBench" description="An end-to-end benchmark of 225 video editing and creation tasks across nine categories and three tiers, with results for 13 autonomous agents.">
+  <article>
+    <FilmWall names={familyNames}>
+      <a class="back" href={projectPath("/research/")}>← Research</a>
+      <p class="credit">Navers Lab · Einsia.AI</p>
+      <h1 class="project-title">FrontierCut<em>Bench</em></h1>
+      <p class="question">Can autonomous agents deliver end-to-end video editing and creation?</p>
+      <nav class="jumps" aria-label="FrontierCutBench links">
+        <a class="watch" href="#leaderboard"><Icon name="bx:bar-chart-alt-2" />Leaderboard</a>
+        <a href={links.github} target="_blank" rel="noopener noreferrer"><Icon name="bx:bxl-github" />GitHub</a>
+        <a href={links.dataset} target="_blank" rel="noopener noreferrer"><Icon name="bx:data" />Hugging Face</a>
+        {showCases && <a href="#results">See the edits</a>}
+      </nav>
+      <dl class="headline">{facts.map(([v, k]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </FilmWall>
+
+    <div class="lab-container">
+      <section id="leaderboard" aria-labelledby="leaderboard-heading">
+        <div class="section-heading split">
+          <h2 id="leaderboard-heading">Leaderboard</h2>
+          <p>Verified <time datetime={board.verifiedOn}>{board.verifiedOn}</time></p>
+        </div>
+        <p class="intro">{name(leader.system)} leads with {leader.macro.toFixed(2)} out of 100, {(leader.macro - runnerUp.macro).toFixed(2)} points ahead of {name(runnerUp.system)}. All {board.systems.length} systems ran the same {board.tasks} tasks with identical briefs and read-only source media.</p>
+        <Leaderboard />
+      </section>
+
+      <section id="scope" aria-labelledby="scope-heading">
+        <div class="section-heading"><h2 id="scope-heading">What FrontierCutBench covers</h2></div>
+        <p class="intro">Raw footage and a brief in, a finished video out. Agents may use any tools in between.</p>
+        <Scope />
+      </section>
+
+      <section id="findings" aria-labelledby="findings-heading">
+        <div class="section-heading"><h2 id="findings-heading">Key findings</h2></div>
+        <Findings />
+      </section>
+
+      {showCases && (
+        <section id="results" aria-labelledby="results-heading">
+          <div class="section-heading"><h2 id="results-heading">Qualitative results</h2></div>
+          <p class="intro">The paper compares Manus 2.0, GPT-6.2-sol and DeepSeek-v4.1-Flash (overall 56.82, 46.92 and 38.24) on one task from each category. Each strip samples the same moments from every output; scores are for the whole video.</p>
+          <Cases />
+        </section>
+      )}
+
+      <section id="gallery" aria-labelledby="gallery-heading">
+        <div class="section-heading"><h2 id="gallery-heading">Gallery</h2></div>
+        <p class="intro">One finished edit from each of the nine categories. Select a card to play it; a film loads only when it starts playing.</p>
+        <TaskGallery names={familyNames} counts={board.families} />
+      </section>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  article { padding-bottom:var(--lab-space-20); }
+  .back { display:inline-flex; align-items:center; min-height:44px; color:#e0e8e3; font-size:14px; }
+  .credit { margin:16px 0 6px; color:#b4d8ca; font-weight:600; }
+  .project-title { color:#fff; font:600 84px/1.04 var(--lab-font-title); letter-spacing:0; }
+  .project-title em { color:#a8ddc6; font-style:italic; }
+  /* Keep "FrontierCut" and "Bench" whole on narrow phones. */
+  .project-title, .project-title em { overflow-wrap:normal; word-break:keep-all; }
+  .question { font:600 27px/1.25 var(--lab-font-title); color:#f2f6f3; max-width:30ch; margin-top:16px; }
+  .jumps { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .jumps a { display:inline-flex; justify-content:center; align-items:center; gap:5px; padding:6px 15px; min-height:44px; background:#13201ed9; color:white; border:1px solid #ffffff70; border-radius:5px; font-weight:600; font-size:14px; text-decoration:none; }
+  .jumps .watch { background:#e8f6ed; border-color:#e8f6ed; color:#162e22; }
+  .jumps :global(svg) { width:18px; height:18px; }
+  .jumps a:hover { text-decoration:underline; }
+  .headline { display:flex; flex-wrap:wrap; gap:32px; margin-top:38px; }
+  .headline div { display:flex; flex-direction:column-reverse; }
+  .headline dd { font:600 34px/1.1 var(--lab-font-title); color:white; font-variant-numeric:tabular-nums; }
+  .headline dt { color:#dbe7e0; font-size:14px; margin-top:4px; }
+  section { margin-top:var(--lab-section-gap); }
+  section[id] { scroll-margin-top:var(--lab-space-6); }
+  section h2 { font:600 44px/1.08 var(--lab-font-title); }
+  .split { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--lab-space-2); }
+  .split p { color:var(--lab-muted); font-size:var(--lab-ui); }
+  .intro { max-width:68ch; margin-block:var(--lab-space-3) var(--lab-space-6); font-size:var(--lab-prose); line-height:var(--lab-prose-leading); }
+  @media (max-width: 767px) {
+    .project-title { font-size:46px; }
+    .question { font-size:22px; }
+    .credit { margin-top:14px; }
+    .headline { gap:12px 24px; margin-top:22px; display:grid; grid-template-columns:auto auto; justify-content:start; }
+    .headline dd { font-size:25px; }
+    .headline dt { font-size:13px; margin-top:0; }
+    .jumps a { padding:5px 10px; }
+    .jumps { margin-top:16px; }
+    section h2 { font-size:34px; }
+  }
+</style>
