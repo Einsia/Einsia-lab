@@ -271,3 +271,9 @@ The banner cards now use the nine category illustrations from the updated `workf
 ### FrontierCutBench served at /finalcutbench/ (2026-12-18)
 
 The homepage moved from `/frontiercutbench/` to `/finalcutbench/`, the production address. `/frontiercutbench`, `/videocutbench` and `/videocutbench/leaderboard` redirect to it. The Research entry links to `/finalcutbench/` and carries the release date. Four media files that no page or script referenced were removed (7.4 MB): the Manus LinkUTM film and poster, `motion-graphics.png` and `court.webp`.
+
+### FrontierCutBench Research entry (2026-12-18)
+
+The Research row uses the supplied teaser. Open, the title and the thumbnail lead to `/finalcutbench/`. GitHub and Hugging Face link to the public releases. arXiv and 机器之心 use the shared pending state.
+
+The design token check, production build (405 pages), asset checks and Pages size check (811.8 MB) passed. Local Chrome checks at 320, 390, 768, 1024 and 1440 CSS px covered delayed and failed thumbnails, resource destinations, the score table, chart selection, keyboard sorting, figure preview and page width. At 320px the title extends 9px into the right gutter and remains fully visible. The thumbnail checks also passed without JavaScript and at 720 CSS px with DPR 2. Native browser zoom and other platforms were outside this check. All nine films started on selection in the 390px preview, with no initial media requests. The three redirect routes resolved to the supplied destinations.

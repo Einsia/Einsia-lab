@@ -8,4 +8,17 @@ tags: [benchmark, video, editing]
 banner:
   src: "/videocutbench/figures/teaser.webp"
   alt: "FrontierCutBench overview: 225 tasks in nine categories (P01–P09) across three tiers, with example frames for each category and the overall leaderboard of 13 systems"
+links:
+  - label: "arXiv"
+    pending: true
+    style: "outline"
+  - label: "GitHub"
+    href: "https://github.com/Einsia/FrontierCutBench"
+    style: "outline"
+  - label: "Hugging Face"
+    href: "https://huggingface.co/datasets/Einsia/FrontierCutBench"
+    style: "outline"
+  - label: "机器之心"
+    pending: true
+    style: "outline"
 ---
