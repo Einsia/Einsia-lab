@@ -57,11 +57,10 @@ export default defineConfig({
     "/frontier-eng/contact.html": "/frontier-eng/contact",
     "/frontier-eng/leaderboard.html": "/frontier-eng/leaderboard",
     "/frontier-eng/problem.html": "/frontier-eng/tasks",
-    // The FrontierCutBench homepage is served at /finalcutbench/. Earlier
-    // addresses redirect there. Media stays under /videocutbench/.
-    "/videocutbench": "/finalcutbench/",
-    "/videocutbench/leaderboard": "/finalcutbench/#leaderboard",
-    "/frontiercutbench": "/finalcutbench/",
+    // Keep legacy project links working. Media stays under /videocutbench/.
+    "/finalcutbench": "/frontiercutbench/",
+    "/videocutbench": "/frontiercutbench/",
+    "/videocutbench/leaderboard": "/frontiercutbench/#leaderboard",
   },
   vite: {
     plugins: [tailwindcss(), publicDirectoryIndex()],

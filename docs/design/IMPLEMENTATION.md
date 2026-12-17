@@ -268,12 +268,12 @@ The Research teaser was replaced with the supplied `teaser.pdf`, which is titled
 
 The banner cards now use the nine category illustrations from the updated `workflow_overview.pdf`, in place of the film posters. Each card shows the illustration with a label strip carrying its P code and category name, matching Figure 2. The illustrations are re-encoded to 560×359 WebP (136 KB for all nine) in `public/videocutbench/figure2/`, with the white rounded corners filled to the card colour. On phones the top of the overlay is darker so the back link and eyebrow stay readable over the light cards. Figure 2 itself was re-rendered from the same PDF (2400×1355) and now reads P01–P09. The token check and build passed (801.7 MB). In local Chrome at 320, 390, 768, 1024 and 1440px there was no horizontal overflow and no truncated card label; all nine images loaded.
 
-### FrontierCutBench served at /finalcutbench/ (2026-12-18)
+### FrontierCutBench project URL (2026-12-18)
 
-The homepage moved from `/frontiercutbench/` to `/finalcutbench/`, the production address. `/frontiercutbench`, `/videocutbench` and `/videocutbench/leaderboard` redirect to it. The Research entry links to `/finalcutbench/` and carries the release date. Four media files that no page or script referenced were removed (7.4 MB): the Manus LinkUTM film and poster, `motion-graphics.png` and `court.webp`.
+The homepage, sitemap entry, canonical URL and Open Graph URL use `https://lab.einsia.ai/frontiercutbench/`. The aliases `/finalcutbench/` and `/videocutbench/` point directly to the homepage. The `/videocutbench/leaderboard/` alias targets its `#leaderboard` section. The production build and local Chrome checks passed for all four routes, including canonical and Open Graph metadata.
 
 ### FrontierCutBench Research entry (2026-12-18)
 
-The Research row uses the supplied teaser. Open, the title and the thumbnail lead to `/finalcutbench/`. GitHub and Hugging Face link to the public releases. arXiv and 机器之心 use the shared pending state.
+The Research row uses the supplied teaser. Open, the title and the thumbnail lead to `/frontiercutbench/`. GitHub and Hugging Face link to the public releases. arXiv and 机器之心 use the shared pending state.
 
 The design token check, production build (405 pages), asset checks and Pages size check (811.8 MB) passed. Local Chrome checks at 320, 390, 768, 1024 and 1440 CSS px covered delayed and failed thumbnails, resource destinations, the score table, chart selection, keyboard sorting, figure preview and page width. At 320px the title extends 9px into the right gutter and remains fully visible. The thumbnail checks also passed without JavaScript and at 720 CSS px with DPR 2. Native browser zoom and other platforms were outside this check. All nine films started on selection in the 390px preview, with no initial media requests. The three redirect routes resolved to the supplied destinations.

@@ -1,7 +1,7 @@
 ---
 title: "FrontierCutBench"
 snippet: "An end-to-end benchmark of 225 video editing and creation tasks in nine categories and three tiers, with results for 13 autonomous agents."
-url: "/finalcutbench/"
+url: "/frontiercutbench/"
 publishDate: "2026-12-18"
 category: "Benchmarks"
 tags: [benchmark, video, editing]
