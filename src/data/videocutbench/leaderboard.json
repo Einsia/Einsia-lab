@@ -1,5 +1,5 @@
 {
-  "verifiedOn": "2026-12-17",
+  "verifiedOn": "2026-12-18",
   "tasks": 225,
   "families": {
     "T01": 30,
@@ -159,7 +159,7 @@
     },
     {
       "system": "deepseek",
-      "harness": "ZCode",
+      "harness": "DSH",
       "macro": 38.24,
       "scores": {
         "T01": 15.78,

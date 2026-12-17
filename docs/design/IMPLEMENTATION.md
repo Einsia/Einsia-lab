@@ -277,3 +277,9 @@ The homepage, sitemap entry, canonical URL and Open Graph URL use `https://lab.e
 The Research row uses the supplied teaser. Open, the title and the thumbnail lead to `/frontiercutbench/`. GitHub and Hugging Face link to the public releases. arXiv and 机器之心 use the shared pending state.
 
 The design token check, production build (405 pages), asset checks and Pages size check (811.8 MB) passed. Local Chrome checks at 320, 390, 768, 1024 and 1440 CSS px covered delayed and failed thumbnails, resource destinations, the score table, chart selection, keyboard sorting, figure preview and page width. At 320px the title extends 9px into the right gutter and remains fully visible. The thumbnail checks also passed without JavaScript and at 720 CSS px with DPR 2. Native browser zoom and other platforms were outside this check. All nine films started on selection in the 390px preview, with no initial media requests. The three redirect routes resolved to the supplied destinations.
+
+### FrontierCutBench results and teaser (2026-12-18)
+
+The main results table in the supplied arXiv source (61347cc) matches the site across 13 system names, harnesses, ranks and 130 scores. DeepSeek-v4.1-Flash uses DSH. The Research teaser and P08 gallery brief describe 45–180 minutes of input and 1.5–10 minutes of output. The radar profiles use P01–P09 and the score–cost figure includes 95% confidence intervals.
+
+The token check, production build (405 pages), asset and size checks passed. Local Chrome checks covered the Research thumbnail, project navigation, sorting and layout at 320, 390, 768, 1024 and 1440 CSS px, plus 720 CSS px at DPR 2. The ten chart views matched the paper and both result images opened in the shared preview. Thumbnail failure and no-JavaScript checks passed.

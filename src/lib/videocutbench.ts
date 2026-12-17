@@ -10,7 +10,7 @@ export const examples: Record<string,string> = {
   T05:"Condense a long interview into chapters while preserving the speaker’s meaning.",
   T06:"Arrange travel footage to a supplied soundtrack and time the cuts to musical accents.",
   T07:"Cut between synchronized camera angles while keeping the program audio continuous. Choose a view that shows the speaker in a discussion, the musician in a performance or the cook’s hands during a recipe.",
-  T08:"Condense a 45- to 90-minute film, documentary or lecture into a short summary that keeps its story and causal links.",
+  T08:"Condense a film, documentary or lecture lasting 45–180 minutes into a 1.5–10 minute summary that preserves the story and its causal links.",
   T09:"Turn a research paper or product brief into a visual explainer, without voiceover, that presents its method, evidence or product use accurately.",
 };
 

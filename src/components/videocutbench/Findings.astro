@@ -75,9 +75,9 @@ const fig = (file: string) => projectPath(`/videocutbench/figures/${file}`);
       <p>Gemini 4 Neon scores within 1 point of GPT-6.3-astra at about half the API cost: <b>$5.43</b> vs <b>$10.34</b> per task.</p>
     </div>
     <figure>
-      <img src={fig("pareto.webp")} width="988" height="536" loading="lazy" decoding="async"
+      <img src={fig("pareto.webp")} width="1440" height="752" loading="lazy" decoding="async"
         alt="Overall score against mean official API cost per task on a log scale. The Pareto frontier runs from DeepSeek-v4.1-Flash ($0.52) through Qwen4-Max, GPT-6.2-sol, Claude Opus 5.5 and Gemini 4 Neon ($5.43) to GPT-6.3-astra ($10.34). Kimi-K3.1-Pro, Hunyuan-4, GLM-5.4 and GPT-6.2-astra lie below it. Dashed lines mark Manus 2.0 at 56.82, ChatCut at 32.48 and CapCut EditPilot at 4.03." />
-      <figcaption>Score vs. API cost per task (log scale). Orange line: Pareto frontier. Dashed lines: native apps.</figcaption>
+      <figcaption>The orange line traces the Pareto frontier for API cost per task (USD, log scale). Vertical bars show 95% bootstrap confidence intervals for scores. Dashed lines mark native apps.</figcaption>
     </figure>
   </li>
 </ol>
