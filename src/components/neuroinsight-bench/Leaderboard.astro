@@ -3,7 +3,7 @@
  * NeuroInsight-Bench leaderboard: one column per model, ordered as in the paper, in the shape of the
  * Visual Cipher Bench board. Bar height is the Score on a 0–50 % axis (the paper's results figure);
  * colour is the vendor. The row under the names carries the second headline metric, the critical safety
- * error rate, as a small bar on a 0–100 % scale with its value. Below the page's full 1120px width the 14
+ * error rate, as a small bar on a 0–100 % scale with its value. Below the page's full 1120px width the 16
  * official model names no longer fit side by side, so the same list becomes ranked rows. Rendered at build
  * time; no JS needed.
  */
@@ -34,7 +34,7 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
         <span></span>
         <div class="nibl-sflab">Critical safety errors (%) ↓</div>
       </div>
-      <ol class="nibl-list" aria-label="Score and critical safety error rate of the 14 models that answered all 208 questions">
+      <ol class="nibl-list" style={`--n:${results.length}`} aria-label={`Score and critical safety error rate of the ${results.length} models that answered all 208 questions`}>
         {results.map((m, i) => {
           const v = vendors[m.vendor];
           return (
@@ -60,7 +60,7 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
 <style>
   .nibl { --nibl-track: 240px; --nibl-danger: var(--lab-danger); }
   .nibl-key { margin: 0 0 10px; text-align: right; font-size: 14px; line-height: 22px; color: var(--color-ink-3); }
-  .nibl-panel { border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-paper-white); padding: 24px 16px 16px; }
+  .nibl-panel { border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-paper-white); padding: 24px 12px 16px; }
   .nibl-head { display: none; }
   .nibl-grid { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 8px; }
   .nibl-side, .nibl-m { display: grid; grid-template-rows: var(--nibl-track) 32px 52px 48px; }
@@ -68,7 +68,7 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
   .nibl-axis span { position: absolute; right: 0; transform: translateY(50%); font-size: 12px; line-height: 18px; color: var(--color-ink-3); font-variant-numeric: tabular-nums; }
   .nibl-sflab { align-self: center; text-align: right; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--nibl-danger); }
 
-  .nibl-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); column-gap: 4px; }
+  .nibl-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; }   /* 16 columns: 2px gap and 12px names keep "DeepSeek" inside its column */
   /* Gridlines at 0, 10, …, 50 % across the plot band only. */
   .nibl-list::before {
     content: ''; position: absolute; left: 0; right: 0; top: 0; height: var(--nibl-track); pointer-events: none;
@@ -92,7 +92,7 @@ const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
   }
   .nibl-rk { grid-area: rk; align-self: center; justify-self: end; font-weight: 600; font-size: 14px; line-height: 18px; color: var(--color-ink-4); font-variant-numeric: tabular-nums; }
   .nibl-lg { grid-area: lg; align-self: center; justify-self: start; width: 16px; height: 16px; object-fit: contain; }
-  .nibl-nm { padding-top: 2px; font-size: 12.8px; line-height: 16px; font-weight: 500; color: var(--color-ink); overflow-wrap: normal; hyphens: manual; }
+  .nibl-nm { padding-top: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-ink); overflow-wrap: normal; hyphens: manual; }
   .nibl-sf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-top: 1px solid var(--color-line); }
   .nibl-sbar { display: block; width: 72%; height: 6px; border-radius: 3px; background: rgb(158 55 48 / 0.14); overflow: hidden; }
   .nibl-sbar b { display: block; height: 100%; width: calc(var(--r) * 1%); background: var(--nibl-danger); border-radius: 3px; }

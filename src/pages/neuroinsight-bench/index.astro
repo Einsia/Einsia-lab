@@ -35,8 +35,8 @@ const steps = [
 
 // Key findings, paper §5: one headline number, a title and one sentence each.
 const findings = [
-  { v: '4.3%', t: 'Image-text questions are the hardest', p: 'Pooled Score on image-text questions, against 19.2% on text-only ones. The best model on images reaches 12.8%.' },
-  { v: '15.4–99.5%', t: 'Every model makes critical safety errors', p: 'Share of answers with a critical safety error, by model. A higher Score does not mean safer answers.', danger: true },
+  { v: '5.3%', t: 'Image-text questions are the hardest', p: 'Pooled Score on image-text questions, against 20.0% on text-only ones. The best model on images reaches 16.7%.' },
+  { v: '11.5–99.5%', t: 'Every model makes critical safety errors', p: 'Share of answers with a critical safety error, by model. A higher Score does not mean safer answers.', danger: true },
   { v: '79–88%', t: 'Failures are mostly omissions', p: 'Most failed criteria are a question not asked or a step not taken. Fabrications stay under 1.5%.' },
   { v: 'ρ = 0.91', t: 'Public questions reproduce the private failures', p: 'Failure-subtype shares match across public and private questions; 55 of 57 private subtypes reappear.' },
 ];
@@ -98,7 +98,7 @@ const citation = `@article{TBD,
       </p>
       <Leaderboard class="mt-7">
         <figcaption class="nib-caption">
-          <b>Figure 1.</b> Score (bars) and critical safety error rate (red) of 14 models on the 208 public questions.
+          <b>Figure 1.</b> Score (bars) and critical safety error rate (red) of 16 models on the 208 public questions.
         </figcaption>
       </Leaderboard>
     </section>
@@ -116,7 +116,7 @@ const citation = `@article{TBD,
       <figure class="mt-7">
         <img
           src={asset('overview.png')}
-          alt="Overview of NeuroInsight-Bench and the FDE paradigm. Top: private probe questions, model answers and failure patterns; insight cards cross the release boundary; the public side writes 208 synthetic questions; a fidelity check compares the two sides. Bottom: a five-round consultation, the tumor-type wheel, and the scores of 14 models."
+          alt="Overview of NeuroInsight-Bench and the FDE paradigm. Top: private probe questions, model answers and failure patterns; insight cards cross the release boundary; the public side writes 208 synthetic questions; a fidelity check compares the two sides. Bottom: a five-round consultation, the tumor-type wheel, and the scores of 16 models."
           width="2430"
           height="1269"
           loading="lazy"
@@ -174,13 +174,13 @@ const citation = `@article{TBD,
       <h2 class="font-serif text-3xl font-bold text-ink">Ablation study</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
         Without insight cards, the questions get much easier. The same question writer built 50 baseline questions at
-        the same topics without seeing the cards; six models score 24.0 points higher on them than on ours,
-        30.6 points higher on text-only questions and 14.2 on image-text ones.
+        the same topics without seeing the cards; six models score 23.0 points higher on them than on ours,
+        30.0 points higher on text-only questions and 12.5 on image-text ones.
       </p>
       <figure class="mt-7">
         <img
           src={asset('fig_ablation_insight.png')}
-          alt="Ablation of insight cards. Left: for each of six models, Score on baseline questions written without insight cards and on ours, written with them; every model scores lower on ours. Right: the Score drop is 24.0 points over all 50 pairs, 30.6 on 30 text-only pairs and 14.2 on 20 image-text pairs."
+          alt="Ablation of insight cards. Left: for each of six models, Score on baseline questions written without insight cards and on ours, written with them; every model scores lower on ours. Right: the Score drop is 23.0 points over all 50 pairs, 30.0 on 30 text-only pairs and 12.5 on 20 image-text pairs."
           width="2430"
           height="602"
           loading="lazy"
