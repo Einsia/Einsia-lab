@@ -186,3 +186,7 @@ Leaderboard 组件 `src/components/neuroinsight-bench/Leaderboard.astro` 在构�
 ## 项目页改为 InsightFDE（2026-12-17）
 
 论文改以 InsightFDE 为主，基准改叫 TNT-Bench，页面跟着改：网址从 `/neuroinsight-bench/` 改为 `/insightfde/`；页面、图片、组件和数据分别移到 `src/pages/insightfde/`、`public/insightfde/`、`src/components/insightfde/`、`src/data/insightfde/`，Research 列表条目为 `src/content/blog/insightfde.md`。页面顺序：Overview → How it works → Training on the public questions（新增，横条图在构建时渲染，数字取自论文的闭环训练表）→ Ablation study → TNT-Bench（Leaderboard、Key findings、例题）→ Citation。Overview 图换成论文图 1。数据集和 GitHub 仍指向现有的 NeuroInsight-Bench 名称。
+
+## Leaderboard 回到最前，资源名改为 TNT-Bench（2026-12-17）
+
+Leaderboard 从 TNT-Bench 一节挪到页头下面，和实验室其他 benchmark 页面一致，图号随之顺延（Leaderboard 为 Figure 1）。Dataset 链接和 GitHub 提示改用 TNT-Bench 的名字：`huggingface.co/datasets/Einsia/TNT-Bench`、`github.com/Einsia/TNT-Bench`。

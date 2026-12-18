@@ -1,10 +1,10 @@
 ---
 /**
- * InsightFDE — project page. Order follows the paper: the paradigm and its overview figure, how the public
- * questions are built, training on the public questions, the insight-card ablation, then TNT-Bench, the
- * benchmark it produces (leaderboard, findings, an example round), and the citation. Numbers come from the
- * paper via results.ts and the text below; nothing is computed here. Resources not yet public are shown as
- * status text, not links.
+ * InsightFDE — project page. The TNT-Bench leaderboard comes first, as on the lab's other benchmark pages; the
+ * rest follows the paper: the paradigm and its overview figure, how the public questions are built, training on
+ * the public questions, the insight-card ablation, then TNT-Bench itself (findings, an example round), and the
+ * citation. Numbers come from the paper via results.ts and the text below; nothing is computed here. Resources
+ * not yet public are shown as status text, not links.
  */
 import Layout from '@/layouts/Layout.astro';
 import { projectPath } from '@/lib/project-paths';
@@ -23,9 +23,9 @@ const headline = [
 // Resources that are not public yet; shown as visible status, never as links.
 const pending = [
   { k: 'Paper', why: 'arXiv link not available yet' },
-  { k: 'GitHub', why: 'Planned: github.com/Einsia/NeuroInsight-Bench (private for now)' },
+  { k: 'GitHub', why: 'Planned: github.com/Einsia/TNT-Bench (private for now)' },
 ];
-const datasetUrl = 'https://huggingface.co/datasets/Einsia/NeuroInsight-Bench';
+const datasetUrl = 'https://huggingface.co/datasets/Einsia/TNT-Bench';
 
 const steps = [
   { t: 'Find failures', p: 'Models answer 198 probe questions built from de-identified real records, and every miss is labeled by failure mode.' },
@@ -103,6 +103,18 @@ const citation = `@article{TBD,
       </dl>
     </header>
 
+    <section id="leaderboard" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Leaderboard</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        On the 208 public questions of TNT-Bench, Qwen4-Max leads with 28.8%: even the best model completes every key clinical action in fewer than three in ten of its answers.
+      </p>
+      <Leaderboard class="mt-7">
+        <figcaption class="ifde-caption">
+          <b>Figure 1.</b> Score (bars) and critical safety error rate (red) of 16 models on the 208 questions of TNT-Bench.
+        </figcaption>
+      </Leaderboard>
+    </section>
+
     <section id="overview" class="mt-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-ink">Overview</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
@@ -123,7 +135,7 @@ const citation = `@article{TBD,
           class="w-full rounded-xl border border-line bg-white"
         />
         <figcaption class="ifde-caption">
-          <b>Figure 1.</b> InsightFDE turns private failures into insight cards, then into the public questions of TNT-Bench (MRI: ReMIND, CC BY 4.0).
+          <b>Figure 2.</b> InsightFDE turns private failures into insight cards, then into the public questions of TNT-Bench (MRI: ReMIND, CC BY 4.0).
         </figcaption>
       </figure>
     </section>
@@ -152,7 +164,7 @@ const citation = `@article{TBD,
           class="w-full rounded-xl border border-line bg-white"
         />
         <figcaption class="ifde-caption">
-          <b>Figure 2.</b> An insight card: the failure pattern crosses the release boundary without any case facts.
+          <b>Figure 3.</b> An insight card: the failure pattern crosses the release boundary without any case facts.
         </figcaption>
       </figure>
     </section>
@@ -183,7 +195,7 @@ const citation = `@article{TBD,
           ))}
         </div>
         <figcaption class="ifde-caption">
-          <b>Figure 3.</b> Qwen3.8-27B on the 198 private questions after training on public questions. Round-level score: share of rounds in which all core criteria are met; S3 errors: share of rounds with an error that may cause severe or irreversible harm.
+          <b>Figure 4.</b> Qwen3.8-27B on the 198 private questions after training on public questions. Round-level score: share of rounds in which all core criteria are met; S3 errors: share of rounds with an error that may cause severe or irreversible harm.
         </figcaption>
       </figure>
     </section>
@@ -205,7 +217,7 @@ const citation = `@article{TBD,
           class="w-full rounded-xl border border-line bg-white"
         />
         <figcaption class="ifde-caption">
-          <b>Figure 4.</b> Score of six models on baseline questions (without insight cards) and on ours (with them).
+          <b>Figure 5.</b> Score of six models on baseline questions (without insight cards) and on ours (with them).
         </figcaption>
       </figure>
     </section>
@@ -218,16 +230,6 @@ const citation = `@article{TBD,
         against a rubric hidden from the model. 130 questions are text-only and 78 include public MRI slices, covering
         50 tumor types in 10 families; all are in Chinese with English translations.
       </p>
-
-      <h3 id="leaderboard" class="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-ink">Leaderboard</h3>
-      <p class="mt-3 text-base md:text-lg text-ink-2 leading-relaxed">
-        Qwen4-Max leads with 28.8%: even the best model completes every key clinical action in fewer than three in ten of its answers.
-      </p>
-      <Leaderboard class="mt-7">
-        <figcaption class="ifde-caption">
-          <b>Figure 5.</b> Score (bars) and critical safety error rate (red) of 16 models on the 208 questions of TNT-Bench.
-        </figcaption>
-      </Leaderboard>
 
       <h3 id="findings" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Key findings</h3>
       <div class="mt-5 grid gap-x-10 gap-y-9 border-t border-line pt-8 sm:grid-cols-3">
