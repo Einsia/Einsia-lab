@@ -189,4 +189,4 @@ Leaderboard 组件 `src/components/neuroinsight-bench/Leaderboard.astro` 在构�
 
 ## Leaderboard 回到最前，资源名改为 TNT-Bench（2026-12-17）
 
-Leaderboard 从 TNT-Bench 一节挪到页头下面，和实验室其他 benchmark 页面一致，图号随之顺延（Leaderboard 为 Figure 1）。Dataset 链接和 GitHub 提示改用 TNT-Bench 的名字：`huggingface.co/datasets/Einsia/TNT-Bench`、`github.com/Einsia/TNT-Bench`。
+Leaderboard 从 TNT-Bench 一节挪到页头下面，和实验室其他 benchmark 页面一致，图号随之顺延（Leaderboard 为 Figure 1）。Dataset 链接和 GitHub 提示改用 TNT-Bench 的名字：`huggingface.co/datasets/Einsia/TNT-Bench`；GitHub 仓库改名为 `github.com/Einsia/InsightFDE`。
