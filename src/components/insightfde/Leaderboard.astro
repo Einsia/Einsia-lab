@@ -7,7 +7,7 @@
  * official model names no longer fit side by side, so the same list becomes ranked rows. Rendered at build
  * time; no JS needed.
  */
-import { results, vendors } from '@/data/neuroinsight-bench/results';
+import { results, vendors } from '@/data/insightfde/results';
 import { projectPath } from '@/lib/project-paths';
 
 interface Props { class?: string }
@@ -16,7 +16,7 @@ const { class: klass = '' } = Astro.props;
 const top = 50;
 const ticks = [0, 10, 20, 30, 40, 50];
 const fmt = (v: number) => v.toFixed(1);
-const logo = (file: string) => projectPath(`/neuroinsight-bench/logos/${file}`);
+const logo = (file: string) => projectPath(`/insightfde/logos/${file}`);
 ---
 
 <figure class:list={['nibl not-prose', klass]}>

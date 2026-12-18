@@ -182,3 +182,7 @@ Guideline 第 5 节改为允许文章页在共享外层容器中使用居中阅�
 Leaderboard 组件 `src/components/neuroinsight-bench/Leaderboard.astro` 在构建时渲染，不依赖 JS。1120px 及以上是每个模型一列的柱状图：柱高为 Score，坐标轴 0–50%，与论文结果图一致；柱色和厂商图标沿用论文配色。柱下一行是重大安全错误率，用小红条加数值表示，颜色取自 `--lab-danger`。1120px 以下 14 个官方模型名放不进并排的列（最宽的词 "DeepSeek" 在 12.8px 下约 62px，1024px 时每列只有 53px），所以改为按名次排列的行；768px 以下 Score 条另起一行，占满中间宽度。这是该组件自己的断点，属于局部例外。
 
 实际验收：`npm run build` 通过，生成 403 页，设计 token、WorkflowArena、Visual Cipher Bench 校验通过。在本地生产预览（`dist/`，macOS 内置浏览器）的 320/390/768/1024/1440px 下测量：无页面横向溢出，无元素超出视口，正文没有小于 12px 的文字，模型名不溢出，Score 数值不压到名字或安全列；H1 在 320px 折成 2 行，其余宽度 1 行。在 1024px 下检查了图片预览：点击概览图会打开共享 dialog，四周各留 20px，按 Esc 关闭后焦点回到原图。390/1440px 截图已人工复核。未运行依赖 Playwright 的四个专项脚本（仓库依赖里没有 Playwright），也未验证线上部署、跨浏览器表现和浏览器原生 200% 缩放。
+
+## 项目页改为 InsightFDE（2026-12-17）
+
+论文改以 InsightFDE 为主，基准改叫 TNT-Bench，页面跟着改：网址从 `/neuroinsight-bench/` 改为 `/insightfde/`；页面、图片、组件和数据分别移到 `src/pages/insightfde/`、`public/insightfde/`、`src/components/insightfde/`、`src/data/insightfde/`，Research 列表条目为 `src/content/blog/insightfde.md`。页面顺序：Overview → How it works → Training on the public questions（新增，横条图在构建时渲染，数字取自论文的闭环训练表）→ Ablation study → TNT-Bench（Leaderboard、Key findings、例题）→ Citation。Overview 图换成论文图 1。数据集和 GitHub 仍指向现有的 NeuroInsight-Bench 名称。

@@ -22,7 +22,7 @@ export const results = [
   { model: 'Lingshu-32B', vendor: 'alibaba', score: 0.0, mser: 99.5 },
 ] as const;
 
-// Vendor logo (public/neuroinsight-bench/logos/: each vendor's official mark as used in the paper figures; Doubao keeps
+// Vendor logo (public/insightfde/logos/: each vendor's official mark as used in the paper figures; Doubao keeps
 // the icon of the paper's main results figure) and bar colour,
 // as in the paper's results figures. Lingshu-32B is from Alibaba DAMO Academy.
 export const vendors: Record<string, { name: string; logo: string; color: string }> = {

@@ -2,20 +2,20 @@
 draft: false
 title: "InsightFDE"
 snippet: "Turning private hospital data into public neuro-oncology benchmarks: only case-free insight cards leave the hospital. Training on the 208 public questions of TNT-Bench raises Qwen3.8-27B from 24.8% to 46.7% on the private questions."
-url: "/neuroinsight-bench/"
+url: "/insightfde/"
 publishDate: "2026-11-29"
 author: "Navers Lab · Einsia.AI"
 category: "Benchmarks"
 tags: [benchmark, medical, neuro-oncology, privacy, fde]
 banner:
-  src: "/neuroinsight-bench/overview.png"
+  src: "/insightfde/overview.png"
   alt: "InsightFDE overview: failures found on private hospital questions become case-free insight cards, from which the 208 public five-round consultation questions of TNT-Bench are rebuilt"
 links:
   - label: "Paper"
     pending: true
     style: "outline"
   - label: "Leaderboard"
-    href: "/neuroinsight-bench/#leaderboard"
+    href: "/insightfde/#leaderboard"
     style: "outline"
   - label: "GitHub"
     pending: true

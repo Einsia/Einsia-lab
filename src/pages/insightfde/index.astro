@@ -8,10 +8,10 @@
  */
 import Layout from '@/layouts/Layout.astro';
 import { projectPath } from '@/lib/project-paths';
-import Leaderboard from '@/components/neuroinsight-bench/Leaderboard.astro';
+import Leaderboard from '@/components/insightfde/Leaderboard.astro';
 
 const description = 'InsightFDE turns private hospital data into public neuro-oncology benchmarks: only case-free insight cards leave the hospital. Training Qwen3.8-27B on the 208 public questions of TNT-Bench raises its score on the private questions from 24.8% to 46.7%.';
-const asset = (file: string) => projectPath(`/neuroinsight-bench/${file}`);
+const asset = (file: string) => projectPath(`/insightfde/${file}`);
 
 const headline = [
   { v: '208', k: 'public questions, no case facts' },
@@ -71,7 +71,7 @@ const citation = `@article{TBD,
         Turning Private Data into Public Neuro-Oncology Benchmarks
       </p>
       <p class="mt-4 text-sm text-ink-3">
-        <span class="nib-tbd">Authors <span class="nib-tag">TBD</span></span> · Navers Lab · Einsia.AI · 2026
+        <span class="ifde-tbd">Authors <span class="ifde-tag">TBD</span></span> · Navers Lab · Einsia.AI · 2026
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a
@@ -88,7 +88,7 @@ const citation = `@article{TBD,
             aria-label={`${r.k}: not available yet`}
             title={r.why}
             class="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-ink/15 bg-paper-white px-4 py-2 text-sm font-medium text-ink-3 cursor-default select-none">
-            {r.k} <span class="nib-tag">TBD</span>
+            {r.k} <span class="ifde-tag">TBD</span>
           </span>
         ))}
       </div>
@@ -112,7 +112,7 @@ const citation = `@article{TBD,
         release boundary, where they are used to write synthetic public questions. With clinicians, we use it to build
         TNT-Bench (Tiantan Neuro Tumor Bench): 208 five-round image-text consultation questions over 50 brain tumor types.
       </p>
-      <!-- Overview figure: replace public/neuroinsight-bench/overview.png to swap in a new version (keep the file name and update width/height). -->
+      <!-- Overview figure: replace public/insightfde/overview.png to swap in a new version (keep the file name and update width/height). -->
       <figure class="mt-7">
         <img
           src={asset('overview.png')}
@@ -122,7 +122,7 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="nib-caption">
+        <figcaption class="ifde-caption">
           <b>Figure 1.</b> InsightFDE turns private failures into insight cards, then into the public questions of TNT-Bench (MRI: ReMIND, CC BY 4.0).
         </figcaption>
       </figure>
@@ -151,7 +151,7 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="nib-caption">
+        <figcaption class="ifde-caption">
           <b>Figure 2.</b> An insight card: the failure pattern crosses the release boundary without any case facts.
         </figcaption>
       </figure>
@@ -182,7 +182,7 @@ const citation = `@article{TBD,
             </div>
           ))}
         </div>
-        <figcaption class="nib-caption">
+        <figcaption class="ifde-caption">
           <b>Figure 3.</b> Qwen3.8-27B on the 198 private questions after training on public questions. Round-level score: share of rounds in which all core criteria are met; S3 errors: share of rounds with an error that may cause severe or irreversible harm.
         </figcaption>
       </figure>
@@ -204,7 +204,7 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="nib-caption">
+        <figcaption class="ifde-caption">
           <b>Figure 4.</b> Score of six models on baseline questions (without insight cards) and on ours (with them).
         </figcaption>
       </figure>
@@ -224,7 +224,7 @@ const citation = `@article{TBD,
         Qwen4-Max leads with 28.8%: even the best model completes every key clinical action in fewer than three in ten of its answers.
       </p>
       <Leaderboard class="mt-7">
-        <figcaption class="nib-caption">
+        <figcaption class="ifde-caption">
           <b>Figure 5.</b> Score (bars) and critical safety error rate (red) of 16 models on the 208 questions of TNT-Bench.
         </figcaption>
       </Leaderboard>
@@ -249,7 +249,7 @@ const citation = `@article{TBD,
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
-        <figcaption class="nib-caption">
+        <figcaption class="ifde-caption">
           <b>Figure 6.</b> Round 5 of the example question with two criteria from its hidden rubric, translated from Chinese.
         </figcaption>
       </figure>
@@ -257,7 +257,7 @@ const citation = `@article{TBD,
 
     <section id="citation" class="mt-14 scroll-mt-24">
       <h2 class="font-serif text-3xl font-bold text-ink">Citation</h2>
-      <p class="mt-4 text-sm text-ink-3"><span class="nib-tbd">BibTeX <span class="nib-tag">TBD</span></span></p>
+      <p class="mt-4 text-sm text-ink-3"><span class="ifde-tbd">BibTeX <span class="ifde-tag">TBD</span></span></p>
       <pre class="mt-3 overflow-x-auto rounded-xl border border-line bg-paper-white p-5 text-sm leading-relaxed text-ink-2"><code>{citation}</code></pre>
     </section>
 
@@ -269,14 +269,14 @@ const citation = `@article{TBD,
 
 <style>
   /* Figure captions: centered under the figure, numbered, in body-strength ink so readers know what they are seeing. */
-  .nib-caption {
+  .ifde-caption {
     margin: 14px auto 0; max-width: 800px; text-align: center;
     font-size: 15px; line-height: 24px; color: var(--color-ink-2);
   }
-  .nib-caption b { font-weight: 600; color: var(--color-ink); }
+  .ifde-caption b { font-weight: 600; color: var(--color-ink); }
   /* Placeholders for resources and metadata that are not public yet: visible status, not links. */
-  .nib-tbd { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-3); }
-  .nib-tag {
+  .ifde-tbd { display: inline-flex; align-items: center; gap: 6px; color: var(--color-ink-3); }
+  .ifde-tag {
     display: inline-block; padding: 0 6px; border: 1px dashed var(--lab-warning); border-radius: 4px;
     font-size: 12px; line-height: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--lab-warning);
   }
