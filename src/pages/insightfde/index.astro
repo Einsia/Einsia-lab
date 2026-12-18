@@ -175,7 +175,8 @@ const citation = `@article{TBD,
         The public questions also make the model better on the private ones. As the data holder, we train Qwen3.8-27B on
         the 208 public questions with supervised fine-tuning (SFT) and then reinforcement learning (GRPO), and test it on
         the 198 private questions, which shape the training questions only through the insight cards. Its round-level
-        score rises from 24.8% to 46.7% and its S3 error rate falls from 8.3% to 1.3%. The same training on questions
+        score (share of rounds meeting all core criteria) rises from 24.8% to 46.7% and its S3 error rate (share of
+        rounds with an error that may cause severe or irreversible harm) falls from 8.3% to 1.3%. The same training on questions
         written without insight cards reaches 38.6%, the level our questions reach after SFT alone.
       </p>
       <figure class="mt-7">
@@ -195,7 +196,7 @@ const citation = `@article{TBD,
           ))}
         </div>
         <figcaption class="ifde-caption">
-          <b>Figure 4.</b> Qwen3.8-27B on the 198 private questions after training on public questions. Round-level score: share of rounds in which all core criteria are met; S3 errors: share of rounds with an error that may cause severe or irreversible harm.
+          <b>Figure 4.</b> Qwen3.8-27B on the 198 private questions after training on public questions.
         </figcaption>
       </figure>
     </section>
