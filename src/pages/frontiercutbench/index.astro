@@ -21,6 +21,7 @@ const showCases = false;
 const [leader, runnerUp] = board.systems;
 const name = (id: string) => systems[id] ?? id;
 const links = {
+  paper: "https://arxiv.org/abs/2612.29424",
   github: "https://github.com/Einsia/FrontierCutBench",
   dataset: "https://huggingface.co/datasets/Einsia/FrontierCutBench",
 };
@@ -38,6 +39,7 @@ const facts = [
       <p class="question">Can autonomous agents deliver end-to-end video editing and creation?</p>
       <nav class="jumps" aria-label="FrontierCutBench links">
         <a class="watch" href="#leaderboard"><Icon name="bx:bar-chart-alt-2" />Leaderboard</a>
+        <a href={links.paper} target="_blank" rel="noopener noreferrer"><Icon name="bx:file" />arXiv</a>
         <a href={links.github} target="_blank" rel="noopener noreferrer"><Icon name="bx:bxl-github" />GitHub</a>
         <a href={links.dataset} target="_blank" rel="noopener noreferrer"><Icon name="bx:data" />Hugging Face</a>
         {showCases && <a href="#results">See the edits</a>}

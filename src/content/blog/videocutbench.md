@@ -2,7 +2,7 @@
 title: "FrontierCutBench"
 snippet: "An end-to-end benchmark of 225 video editing and creation tasks in nine categories and three tiers, with results for 13 autonomous agents."
 url: "/frontiercutbench/"
-publishDate: "2026-12-18"
+publishDate: "2026-12-17"
 category: "Benchmarks"
 tags: [benchmark, video, editing]
 banner:
@@ -10,7 +10,7 @@ banner:
   alt: "FrontierCutBench overview: 225 tasks in nine categories (P01–P09) across three tiers, with example frames for each category and the overall leaderboard of 13 systems"
 links:
   - label: "arXiv"
-    pending: true
+    href: "https://arxiv.org/abs/2612.29424"
     style: "outline"
   - label: "GitHub"
     href: "https://github.com/Einsia/FrontierCutBench"

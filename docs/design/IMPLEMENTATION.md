@@ -283,3 +283,9 @@ The design token check, production build (405 pages), asset checks and Pages siz
 The main results table in the supplied arXiv source (61347cc) matches the site across 13 system names, harnesses, ranks and 130 scores. DeepSeek-v4.1-Flash uses DSH. The Research teaser and P08 gallery brief describe 45–180 minutes of input and 1.5–10 minutes of output. The radar profiles use P01–P09 and the score–cost figure includes 95% confidence intervals.
 
 The token check, production build (405 pages), asset and size checks passed. Local Chrome checks covered the Research thumbnail, project navigation, sorting and layout at 320, 390, 768, 1024 and 1440 CSS px, plus 720 CSS px at DPR 2. The ten chart views matched the paper and both result images opened in the shared preview. Thumbnail failure and no-JavaScript checks passed.
+
+### FrontierCutBench publication links (2026-12-17)
+
+The Research date matches the arXiv submission date. The Research entry and project hero both link to arXiv:2612.29424, the GitHub repository and the Hugging Face dataset. 机器之心 is pending. The leaderboard date records score verification separately.
+
+The token check, production build, size check and Research image tests passed. Local Chrome verified the entry date, resource destinations, project navigation, table sorting and image previews at 320, 390, 768, 1024 and 1440 CSS px and 720 CSS px at DPR 2. The legacy routes resolve to the project and leaderboard.
