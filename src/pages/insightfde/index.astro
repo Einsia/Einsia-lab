@@ -32,7 +32,7 @@ const steps = [
   { t: 'Find failures', p: 'Models answer 198 private probe questions built from de-identified real records, and every miss is labeled by failure mode.' },
   { t: 'Distill insights', p: 'Repeated errors become 27 insight cards with no case facts. Only the cards and aggregate scores cross the release boundary.' },
   { t: 'Rebuild in public', p: '208 new questions are written from the cards, public textbooks and public MRI, with synthetic patients.' },
-  { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile (Spearman ρ = 0.91).' },
+  { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile.' },
 ];
 
 // Closed-loop check, paper table "fde_loop": Qwen3.8-27B on the 198 private probe questions after training on
@@ -51,7 +51,7 @@ const loopTop = 60;
 const findings = [
   { v: '5.3%', t: 'Image-text questions are the hardest', p: 'Pooled Score on image-text questions, against 20.0% on text-only ones. The best model on images reaches 16.7%.' },
   { v: '11.5–99.5%', t: 'Every model makes critical safety errors', p: 'Share of answers with a critical safety error, by model. A higher Score does not mean safer answers.', danger: true },
-  { v: '79–88%', t: 'Failures are omissions, not missing knowledge', p: 'Omissions among the failed criteria of three models on the private probe questions: a question not asked or a step not taken. Knowledge failures are only 3.5% (text-only) and 1.1% (image-text).' },
+  { v: '79–88%', t: 'Failures are omissions, not missing knowledge', p: 'Omissions among the failed criteria of three models on the private probe questions: a question not asked or a step not taken. Knowledge failures are only 3.5% (text-only) and 1.1% (image-text); fabrications stay under 1.5%.' },
 ];
 
 const citation = `@article{TBD,
@@ -122,8 +122,8 @@ const citation = `@article{TBD,
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
         Real cases best reveal where a model fails in the clinic, but patient privacy keeps them from being released.
         <b class="font-semibold text-ink">InsightFDE</b>, an insight-based Forward-Deployed Engineering (FDE) paradigm,
-        locates model failures on real cases inside the hospital and carries only insights with no case facts across the
-        release boundary, where they are used to write synthetic public questions. With clinicians, we use it to build
+        locates model failures on real cases inside the hospital and carries only case-free insights and aggregate scores
+        across the release boundary, where they are used to write synthetic public questions. With clinicians, we use it to build
         TNT-Bench (Tiantan Neuro Tumor Bench): 208 five-round image-text consultation questions over 50 brain tumor types.
         We hope InsightFDE enables more medical specialties whose data are hard to release to evaluate and improve large
         language models without releasing their cases, making these models more reliable and safe in real clinical settings.
@@ -238,8 +238,8 @@ const citation = `@article{TBD,
 
       <h3 id="ablation" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Necessity of insights</h3>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        Without insight cards, the questions get much easier. The same question writer built 50 baseline questions at
-        the same topics without seeing the cards; six models score 23.0 points higher on them than on ours,
+        Without insight cards, the questions get much easier. The same question-writing model wrote 50 baseline questions
+        without the cards, each paired with one of ours on the same tumor type; six models score 23.0 points higher on them than on ours,
         30.0 points higher on text-only questions and 12.5 on image-text ones.
       </p>
       <figure class="mt-7">
