@@ -6,9 +6,9 @@ Reused from public/robouniverse/institutions/ (see SOURCES.md there):
 1. thu.webp: Tsinghua University, from thu.svg
 2. pku.webp: Peking University, from pku-wordmark.png
 6. uiuc.svg: University of Illinois Urbana-Champaign
-7. ucl.svg: University College London
-9. unc.svg: University of North Carolina at Chapel Hill
-11. einsia.svg: Einsia.AI, from this repository's logo_einsia.svg
+8. ucl.svg: University College London
+10. unc.svg: University of North Carolina at Chapel Hill
+12. einsia.svg: Einsia.AI, from this repository's logo_einsia.svg
 
 Downloaded on 2026-12-11 from the institutions' own sites:
 
@@ -28,8 +28,13 @@ Downloaded on 2026-12-11. Each file is the mark shown in the institution's
 English Wikipedia infobox:
 
 4. cuhk.webp: The Chinese University of Hong Kong, from https://upload.wikimedia.org/wikipedia/en/4/41/CUHK_banner.svg
-8. bristol.svg: University of Bristol, from https://upload.wikimedia.org/wikipedia/en/d/d5/University_of_Bristol_logo.svg
-10. ucas.webp: University of Chinese Academy of Sciences, from https://upload.wikimedia.org/wikipedia/en/6/64/University_of_the_Chinese_Academy_of_Sciences_logo.svg
+7. bristol.svg: University of Bristol, from https://upload.wikimedia.org/wikipedia/en/d/d5/University_of_Bristol_logo.svg
+11. ucas.webp: University of Chinese Academy of Sciences, from https://upload.wikimedia.org/wikipedia/en/6/64/University_of_the_Chinese_Academy_of_Sciences_logo.svg
+
+Downloaded on 2026-12-21, also the mark in the institution's English Wikipedia infobox
+(the crest with the full name, credited there to https://www.ntu.edu.sg/):
+
+9. ntu.webp: Nanyang Technological University, from https://upload.wikimedia.org/wikipedia/en/c/c6/Nanyang_Technological_University.svg
 
 The .webp files are made with sharp at most 168 px tall (four times the display height),
 WebP quality 90; the vector sources are 50 to 400 KB each. The files from the
