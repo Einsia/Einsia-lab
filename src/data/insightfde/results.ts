@@ -1,7 +1,7 @@
 // Transcribed from the InsightFDE paper (TNT-Bench), appendix table "Scores and safety review results on the
 // public questions" (DeepSeek V4.1 Flash grader and safety reviewer). The 16 models that answered all 208
-// questions, in the paper's order: Score, ties broken by the lower major safety error rate.
-// score: Score (%) on all 208 questions. mser: major safety error rate (%), whole response.
+// questions, in the paper's order: Score, ties broken by the lower critical safety error rate.
+// score: Score (%) on all 208 questions. mser: critical safety error rate (%), whole response.
 // All values are the paper's rounded percentages, not live leaderboard results.
 export const results = [
   { model: 'Qwen4-Max', vendor: 'qwen', score: 28.8, mser: 32.7 },

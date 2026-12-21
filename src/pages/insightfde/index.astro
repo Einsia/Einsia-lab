@@ -1,22 +1,23 @@
 ---
 /**
  * InsightFDE — project page. The TNT-Bench leaderboard comes first, as on the lab's other benchmark pages; the
- * rest follows the paper: the paradigm and its overview figure, how the public questions are built, training on
- * the public questions, the insight-card ablation, then TNT-Bench itself (findings, an example round), and the
- * citation. Numbers come from the paper via results.ts and the text below; nothing is computed here. Resources
- * not yet public are shown as status text, not links.
+ * rest follows the paper: the paradigm and its overview figure, how the public questions are built, TNT-Bench
+ * itself (an example round, key findings), then the validation of InsightFDE (fidelity of the public questions,
+ * necessity of insights, improving models with the public questions), and the citation. Numbers come from the
+ * paper via results.ts and the text below; nothing is computed here. Resources not yet public are shown as
+ * status text, not links.
  */
 import Layout from '@/layouts/Layout.astro';
 import { projectPath } from '@/lib/project-paths';
 import Leaderboard from '@/components/insightfde/Leaderboard.astro';
 
-const description = 'InsightFDE turns private hospital data into public neuro-oncology benchmarks: only case-free insight cards leave the hospital. Training Qwen3.8-27B on the 208 public questions of TNT-Bench raises its score on the private questions from 24.8% to 46.7%.';
+const description = 'InsightFDE turns private hospital data into public neuro-oncology benchmarks: only case-free insight cards and aggregate scores leave the hospital. Training Qwen3.8-27B on the 208 public questions of TNT-Bench raises its round-level score on the private probe questions from 24.8% to 46.7%.';
 const asset = (file: string) => projectPath(`/insightfde/${file}`);
 
 const headline = [
   { v: '208', k: 'public questions, no case facts' },
   { v: 'ρ = 0.91', k: 'failure profile, private vs. public' },
-  { v: '24.8 → 46.7%', k: 'private-question score after training on public ones' },
+  { v: '24.8 → 46.7%', k: 'round-level score on private probe questions after training on public ones' },
   { v: '28.8%', k: 'best Score of 16 models on TNT-Bench' },
 ];
 
@@ -28,14 +29,14 @@ const pending = [
 const datasetUrl = 'https://huggingface.co/datasets/Einsia/TNT-Bench';
 
 const steps = [
-  { t: 'Find failures', p: 'Models answer 198 probe questions built from de-identified real records, and every miss is labeled by failure mode.' },
-  { t: 'Distill insights', p: 'Repeated errors become 27 insight cards with no case facts. Only the cards cross the release boundary.' },
+  { t: 'Find failures', p: 'Models answer 198 private probe questions built from de-identified real records, and every miss is labeled by failure mode.' },
+  { t: 'Distill insights', p: 'Repeated errors become 27 insight cards with no case facts. Only the cards and aggregate scores cross the release boundary.' },
   { t: 'Rebuild in public', p: '208 new questions are written from the cards, public textbooks and public MRI, with synthetic patients.' },
   { t: 'Check fidelity', p: 'The public questions reproduce the private failure profile (Spearman ρ = 0.91).' },
 ];
 
-// Closed-loop check, paper table "fde_loop": Qwen3.8-27B on the 198 private questions after training on public
-// questions. v = round-level score (%), s3 = S3 error rate (%); the bar axis runs 0–60 %.
+// Closed-loop check, paper table "fde_loop": Qwen3.8-27B on the 198 private probe questions after training on
+// public questions. v = round-level score (%), s3 = S3 error rate (%); the bar axis runs 0–60 %.
 const loop = [
   { group: 'Qwen3.8-27B', stage: 'Base model', v: 24.8, s3: 8.3, kind: 'base' },
   { group: 'Baseline (w/o insight)', stage: 'SFT', v: 32.3, s3: 4.4, kind: 'baseline' },
@@ -50,7 +51,7 @@ const loopTop = 60;
 const findings = [
   { v: '5.3%', t: 'Image-text questions are the hardest', p: 'Pooled Score on image-text questions, against 20.0% on text-only ones. The best model on images reaches 16.7%.' },
   { v: '11.5–99.5%', t: 'Every model makes critical safety errors', p: 'Share of answers with a critical safety error, by model. A higher Score does not mean safer answers.', danger: true },
-  { v: '79–88%', t: 'Failures are mostly omissions', p: 'Most failed criteria are a question not asked or a step not taken. Fabrications stay under 1.5%.' },
+  { v: '79–88%', t: 'Failures are omissions, not missing knowledge', p: 'Omissions among the failed criteria of three models on the private probe questions: a question not asked or a step not taken. Knowledge failures are only 3.5% (text-only) and 1.1% (image-text).' },
 ];
 
 const citation = `@article{TBD,
@@ -107,6 +108,7 @@ const citation = `@article{TBD,
       <h2 class="font-serif text-3xl font-bold text-ink">Leaderboard</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
         On the 208 public questions of TNT-Bench, Qwen4-Max leads with 28.8%: even the best model completes every key clinical action in fewer than three in ten of its answers.
+        Baichuan-M3 does not accept images and answered only the 130 text-only questions, so it is not ranked.
       </p>
       <Leaderboard class="mt-7">
         <figcaption class="ifde-caption">
@@ -123,19 +125,21 @@ const citation = `@article{TBD,
         locates model failures on real cases inside the hospital and carries only insights with no case facts across the
         release boundary, where they are used to write synthetic public questions. With clinicians, we use it to build
         TNT-Bench (Tiantan Neuro Tumor Bench): 208 five-round image-text consultation questions over 50 brain tumor types.
+        We hope InsightFDE enables more medical specialties whose data are hard to release to evaluate and improve large
+        language models without releasing their cases, making these models more reliable and safe in real clinical settings.
       </p>
       <!-- Overview figure: replace public/insightfde/overview.png to swap in a new version (keep the file name and update width/height). -->
       <figure class="mt-7">
         <img
           src={asset('overview.png')}
-          alt="Overview of InsightFDE and TNT-Bench. Top: private probe questions, model answers and failure patterns; insight cards cross the release boundary; the public side writes 208 synthetic questions; a fidelity check compares the two sides. Bottom: a five-round consultation, the tumor-type wheel of TNT-Bench, and the scores of 16 models."
+          alt="Overview of InsightFDE and TNT-Bench. Top: private probe questions, model answers and failure patterns; insight cards cross the release boundary; the public side writes 208 synthetic questions; closed-loop checks test fidelity (failure shares on the two sides, ρ = 0.91) and training (score on the private probe questions after training on public questions: base model 24.8, w/o insight 38.6, w/ insight 46.7). Bottom: a five-round consultation, the tumor-type wheel of TNT-Bench, and the scores of 16 models."
           width="2430"
           height="1269"
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
         <figcaption class="ifde-caption">
-          <b>Figure 2.</b> InsightFDE turns private failures into insight cards, then into the public questions of TNT-Bench (MRI: ReMIND, CC BY 4.0).
+          <b>Figure 2.</b> InsightFDE turns private failures into insight cards, then into the public questions of TNT-Bench; closed-loop checks test fidelity and training (MRI: ReMIND, CC BY 4.0).
         </figcaption>
       </figure>
     </section>
@@ -159,7 +163,7 @@ const citation = `@article{TBD,
           src={asset('fig_insight_card.png')}
           alt="An insight card: the failure pattern crosses the release boundary without any case facts."
           width="2025"
-          height="777"
+          height="778"
           loading="lazy"
           class="w-full rounded-xl border border-line bg-white"
         />
@@ -169,39 +173,70 @@ const citation = `@article{TBD,
       </figure>
     </section>
 
-    <section id="training" class="mt-14 scroll-mt-24">
-      <h2 class="font-serif text-3xl font-bold text-ink">Training on the public questions</h2>
+    <section id="benchmark" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">TNT-Bench</h2>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        The public questions also make the model better on the private ones. As the data holder, we train Qwen3.8-27B on
-        the 208 public questions with supervised fine-tuning (SFT) and then reinforcement learning (GRPO), and test it on
-        the 198 private questions, which shape the training questions only through the insight cards. Its round-level
-        score rises from 24.8% to 46.7% and its severe-harm (S3) error rate falls from 8.3% to 1.3%. The same training on questions
-        written without insight cards reaches 38.6%, the level our questions reach after SFT alone.
+        TNT-Bench is the public benchmark InsightFDE produces. Each question is a five-round consultation: history,
+        imaging, diagnosis, treatment and an emergency. Each round adds information and asks one open question, graded
+        against a rubric hidden from the model. 130 questions are text-only and 78 include public MRI slices, covering
+        50 tumor types in 10 families; all are in Chinese with English translations.
       </p>
       <figure class="mt-7">
-        <div class="fde-panel" role="img" aria-label="Qwen3.8-27B on the 198 private questions. Round-level score: base model 24.8%; trained on baseline questions without insight 32.3% after SFT and 38.6% after SFT and GRPO; trained on our questions with insight 38.6% after SFT and 46.7% after SFT and GRPO; GPT-5.6-sol, not trained, 52.5%. S3 error rate: 8.3, 4.4, 3.7, 3.0, 1.3 and 0.3%.">
-          <div class="fde-row fde-head" aria-hidden="true">
-            <span>Training questions · stage</span><span>Round-level score (%) ↑</span><span class="fde-s3">S3 errors (%) ↓</span>
-          </div>
-          {loop.map(r => (
-            <div class:list={['fde-row', r.kind === 'ref' && 'fde-refrow']} aria-hidden="true">
-              <span class="fde-label"><span class="fde-group">{r.group}</span><span class="fde-stage">{r.stage}</span></span>
-              <span class="fde-track">
-                <span class:list={['fde-bar', `fde-${r.kind}`]} style={`width:${(r.v / loopTop) * 100}%`}></span>
-                <span class:list={['fde-val', r.best && 'fde-best']}>{r.v.toFixed(1)}</span>
-              </span>
-              <span class:list={['fde-s3', r.best && 'fde-best']}>{r.s3.toFixed(1)}</span>
-            </div>
-          ))}
-        </div>
+        <img
+          src={asset('fig_question_round5.png')}
+          alt="Round 5 of the example question: the prompt shown to the model, two criteria of the hidden rubric, and the two results reported per question"
+          width="2025"
+          height="510"
+          loading="lazy"
+          class="w-full rounded-xl border border-line bg-white"
+        />
         <figcaption class="ifde-caption">
-          <b>Figure 4.</b> Qwen3.8-27B on the 198 private questions after training on public questions.
+          <b>Figure 4.</b> Round 5 of the example question with two criteria from its hidden rubric, translated from Chinese.
         </figcaption>
       </figure>
+
+      <h3 id="findings" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Key findings</h3>
+      <div class="mt-5 grid gap-x-10 gap-y-9 border-t border-line pt-8 sm:grid-cols-3">
+        {findings.map(f => (
+          <article>
+            <p class:list={['font-serif text-3xl font-bold leading-none tabular-nums', f.danger ? 'text-[var(--lab-danger)]' : 'text-ink']}>{f.v}</p>
+            <h4 class="mt-3 font-serif text-xl font-bold text-ink">{f.t}</h4>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{f.p}</p>
+          </article>
+        ))}
+      </div>
     </section>
 
-    <section id="ablation" class="mt-14 scroll-mt-24">
-      <h2 class="font-serif text-3xl font-bold text-ink">Ablation study</h2>
+    <section id="validation" class="mt-14 scroll-mt-24">
+      <h2 class="font-serif text-3xl font-bold text-ink">Validating InsightFDE</h2>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        We check three steps of the loop: whether the public questions reproduce the failures found on the private probe
+        questions, whether insights are needed to expose them, and whether the public questions can make models better on
+        real cases.
+      </p>
+
+      <h3 id="fidelity" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Fidelity of the public questions</h3>
+      <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
+        The public questions reproduce the failures that three models make on the private probe questions. The shares of
+        failure-mode subtypes among their failed criteria correlate at Spearman ρ = 0.91 between the two sides, 55 of the
+        57 subtypes seen on the private side reappear on the public questions, and the three models rank in the same
+        order on both.
+      </p>
+      <figure class="mt-7">
+        <img
+          src={asset('fig_failure_fidelity.png')}
+          alt="Failed criteria of Claude Opus 5.5, GPT-5.6-sol and Qwen3.8-27B. (a) Error types on the private probe questions: omissions are the large majority on both text-only and image-text questions. (b) Share of each of the seven failure modes among the failed criteria on the private probe questions and on the public questions, for text-only and image-text questions."
+          width="2421"
+          height="1035"
+          loading="lazy"
+          class="w-full rounded-xl border border-line bg-white"
+        />
+        <figcaption class="ifde-caption">
+          <b>Figure 5.</b> Failed criteria of three models: error types on the private probe questions (a) and failure-mode shares on the private probe and public questions (b).
+        </figcaption>
+      </figure>
+
+      <h3 id="ablation" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Necessity of insights</h3>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
         Without insight cards, the questions get much easier. The same question writer built 50 baseline questions at
         the same topics without seeing the cards; six models score 23.0 points higher on them than on ours,
@@ -217,42 +252,37 @@ const citation = `@article{TBD,
           class="w-full rounded-xl border border-line bg-white"
         />
         <figcaption class="ifde-caption">
-          <b>Figure 5.</b> Score of six models on baseline questions (without insight cards) and on ours (with them).
+          <b>Figure 6.</b> Score of six models on baseline questions (without insight cards) and on ours (with them).
         </figcaption>
       </figure>
-    </section>
 
-    <section id="benchmark" class="mt-14 scroll-mt-24">
-      <h2 class="font-serif text-3xl font-bold text-ink">TNT-Bench</h2>
+      <h3 id="training" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Improving models with InsightFDE</h3>
       <p class="mt-4 text-base md:text-lg text-ink-2 leading-relaxed">
-        TNT-Bench is the public benchmark InsightFDE produces. Each question is a five-round consultation: history,
-        imaging, diagnosis, treatment and an emergency. Each round adds information and asks one open question, graded
-        against a rubric hidden from the model. 130 questions are text-only and 78 include public MRI slices, covering
-        50 tumor types in 10 families; all are in Chinese with English translations.
+        The public questions also make models better on the private probe questions. As the data holder, we train
+        Qwen3.8-27B on the 208 public questions with supervised fine-tuning (SFT) and then reinforcement learning (GRPO),
+        and test it on the 198 private probe questions, which shape the training questions only through the insight
+        cards. Its round-level score rises from 24.8% to 46.7% and its severe-harm (S3) error rate falls from 8.3% to 1.3%.
+        The same training on questions written without insight cards reaches 38.6%, the level our questions reach after
+        SFT alone.
       </p>
-
-      <h3 id="findings" class="mt-12 scroll-mt-24 font-serif text-2xl font-bold text-ink">Key findings</h3>
-      <div class="mt-5 grid gap-x-10 gap-y-9 border-t border-line pt-8 sm:grid-cols-3">
-        {findings.map(f => (
-          <article>
-            <p class:list={['font-serif text-3xl font-bold leading-none tabular-nums', f.danger ? 'text-[var(--lab-danger)]' : 'text-ink']}>{f.v}</p>
-            <h4 class="mt-3 font-serif text-xl font-bold text-ink">{f.t}</h4>
-            <p class="mt-2 text-[15px] leading-relaxed text-ink-2">{f.p}</p>
-          </article>
-        ))}
-      </div>
-
-      <figure class="mt-10">
-        <img
-          src={asset('fig_question_round5.png')}
-          alt="Round 5 of the example question: the prompt shown to the model, two criteria of the hidden rubric, and the two results reported per question"
-          width="2025"
-          height="509"
-          loading="lazy"
-          class="w-full rounded-xl border border-line bg-white"
-        />
+      <figure class="mt-7">
+        <div class="fde-panel" role="img" aria-label="Qwen3.8-27B on the 198 private probe questions. Round-level score: base model 24.8%; trained on baseline questions without insight 32.3% after SFT and 38.6% after SFT and GRPO; trained on our questions with insight 38.6% after SFT and 46.7% after SFT and GRPO; GPT-5.6-sol, not trained, 52.5%. S3 error rate: 8.3, 4.4, 3.7, 3.0, 1.3 and 0.3%.">
+          <div class="fde-row fde-head" aria-hidden="true">
+            <span>Training questions · stage</span><span>Round-level score (%) ↑</span><span class="fde-s3">S3 errors (%) ↓</span>
+          </div>
+          {loop.map(r => (
+            <div class:list={['fde-row', r.kind === 'ref' && 'fde-refrow']} aria-hidden="true">
+              <span class="fde-label"><span class="fde-group">{r.group}</span><span class="fde-stage">{r.stage}</span></span>
+              <span class="fde-track">
+                <span class:list={['fde-bar', `fde-${r.kind}`]} style={`width:${(r.v / loopTop) * 100}%`}></span>
+                <span class:list={['fde-val', r.best && 'fde-best']}>{r.v.toFixed(1)}</span>
+              </span>
+              <span class:list={['fde-s3', r.best && 'fde-best']}>{r.s3.toFixed(1)}</span>
+            </div>
+          ))}
+        </div>
         <figcaption class="ifde-caption">
-          <b>Figure 6.</b> Round 5 of the example question with two criteria from its hidden rubric, translated from Chinese.
+          <b>Figure 7.</b> Qwen3.8-27B on the 198 private probe questions after training on public questions.
         </figcaption>
       </figure>
     </section>
