@@ -23,6 +23,9 @@ links:
   - label: "Demo"
     href: "https://insightpro-demo.einsia.ai/"
     style: "outline"
+  - label: "机器之心"
+    href: "https://mp.weixin.qq.com/s/BKvRPkptSv2n2ShyJwd0lQ"
+    style: "outline"
 ---
 
 **InsightPro** condenses the AI literature of the past decade into reusable research

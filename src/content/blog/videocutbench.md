@@ -19,6 +19,6 @@ links:
     href: "https://huggingface.co/datasets/Einsia/FrontierCutBench"
     style: "outline"
   - label: "机器之心"
-    pending: true
+    href: "https://mp.weixin.qq.com/s/ixYcQqEFFtIENvTC2Al0SQ"
     style: "outline"
 ---

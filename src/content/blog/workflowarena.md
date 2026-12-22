@@ -20,6 +20,9 @@ links:
   - label: "Cases"
     href: "/workflowarena/cases.html"
     style: "outline"
+  - label: "机器之心"
+    href: "https://mp.weixin.qq.com/s/h1sWVA9j9L7auQvjpX3H8w"
+    style: "outline"
 ---
 
 WorkflowArena evaluates workflow orchestration through integrated deliverables

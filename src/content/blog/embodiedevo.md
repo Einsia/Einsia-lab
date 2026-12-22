@@ -20,6 +20,9 @@ links:
   - label: "GitHub"
     href: "https://github.com/Einsia/EmbodiedEvo"
     style: "primary"
+  - label: "机器之心"
+    href: "https://mp.weixin.qq.com/s/eRUBxlDFxuEXfdRp4PNYBQ"
+    style: "outline"
 ---
 
 EmbodiedEvo studies how coding agents turn physical feedback into reusable control

@@ -24,6 +24,7 @@ const links = {
   paper: "https://arxiv.org/abs/2612.29424",
   github: "https://github.com/Einsia/FrontierCutBench",
   dataset: "https://huggingface.co/datasets/Einsia/FrontierCutBench",
+  jiqizhixin: "https://mp.weixin.qq.com/s/ixYcQqEFFtIENvTC2Al0SQ",
 };
 const facts = [
   [board.tasks, "Tasks"], [families.length, "Categories"],
@@ -42,6 +43,7 @@ const facts = [
         <a href={links.paper} target="_blank" rel="noopener noreferrer"><Icon name="bx:file" />arXiv</a>
         <a href={links.github} target="_blank" rel="noopener noreferrer"><Icon name="bx:bxl-github" />GitHub</a>
         <a href={links.dataset} target="_blank" rel="noopener noreferrer"><Icon name="bx:data" />Hugging Face</a>
+        <a href={links.jiqizhixin} target="_blank" rel="noopener noreferrer"><Icon name="bx:news" />机器之心</a>
         {showCases && <a href="#results">See the edits</a>}
       </nav>
       <dl class="headline">{facts.map(([v, k]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
