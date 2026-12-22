@@ -17,17 +17,11 @@ links:
   - label: "Leaderboard"
     href: "/programbench-pro/#leaderboard"
     style: "outline"
-  - label: "Applications"
-    href: "/programbench-pro/#applications"
-    style: "outline"
   - label: "GitHub"
     href: "https://github.com/Einsia/ProgramBench-Pro"
     style: "outline"
   - label: "Hugging Face"
     href: "https://huggingface.co/datasets/Einsia/ProgramBench-Pro"
-    style: "outline"
-  - label: "Trajectories"
-    href: "https://huggingface.co/datasets/Einsia/ProgramBench-Pro-Trajectories"
     style: "outline"
 ---
 
