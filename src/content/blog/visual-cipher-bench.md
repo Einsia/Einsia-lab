@@ -23,6 +23,9 @@ links:
   - label: "GitHub"
     href: "https://github.com/Einsia/Visual-Cipher-Bench"
     style: "outline"
+  - label: "机器之心"
+    href: "https://mp.weixin.qq.com/s/0fiR58Vo2TSu6lTOGGAiRw"
+    style: "outline"
 ---
 
 Visual Cipher Bench asks coding agents to infer a puzzle's rules from fixed images and solve it with offline tools, without feedback on correctness.

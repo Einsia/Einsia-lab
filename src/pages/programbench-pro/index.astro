@@ -14,7 +14,7 @@ import ScoreCost from '@/components/programbench-pro/ScoreCost.astro';
 import TaskCatalog from '@/components/programbench-pro/TaskCatalog.astro';
 import { projectPath } from '@/lib/project-paths';
 import {
-  benchmark, repoUrl, hfUrl, trajectoriesUrl, paperUrl, title, question, description, asset, authors, affiliations, contacts,
+  benchmark, repoUrl, hfUrl, trajectoriesUrl, paperUrl, jiqizhixinUrl, title, question, description, asset, authors, affiliations, contacts,
   citation, categoryColor, fmt, thousands,
 } from '@/lib/programbench-pro';
 import '@/styles/programbench-pro.css';
@@ -88,6 +88,7 @@ const count = (v: number) => thousands(Math.round(v));
           </a>
           <a class="pbp-btn pbp-btn-primary" href={hfUrl} target="_blank" rel="noopener">Hugging Face</a>
           <a class="pbp-btn pbp-btn-primary" href={trajectoriesUrl} target="_blank" rel="noopener">Trajectories</a>
+          <a class="pbp-btn pbp-btn-primary" href={jiqizhixinUrl} target="_blank" rel="noopener">机器之心</a>
           <a class="pbp-btn pbp-btn-ghost" href="#leaderboard">Leaderboard</a>
           <a class="pbp-btn pbp-btn-ghost" href="#applications">The 37 apps</a>
         </div>

@@ -20,6 +20,9 @@ links:
   - label: "Hugging Face"
     href: "https://huggingface.co/datasets/Einsia/RoboUniverse-10K"
     style: "outline"
+  - label: "机器之心"
+    href: "https://mp.weixin.qq.com/s/TpJApawOZHicY7usy84SyQ"
+    style: "outline"
 ---
 
 Explore manipulation task families, watch reference replays, and access the

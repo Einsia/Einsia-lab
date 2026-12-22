@@ -16,6 +16,7 @@ export const repoUrl = 'https://github.com/Einsia/ProgramBench-Pro';
 export const hfUrl = 'https://huggingface.co/datasets/Einsia/ProgramBench-Pro';
 export const trajectoriesUrl = 'https://huggingface.co/datasets/Einsia/ProgramBench-Pro-Trajectories';
 export const paperUrl = 'https://arxiv.org/abs/2612.33947';
+export const jiqizhixinUrl = 'https://mp.weixin.qq.com/s/ZpsG87oZP7zyxvU39ztKTA';
 
 export const title = 'ProgramBench Pro';
 export const question = 'Can coding agents rebuild real-world GUI applications?';
