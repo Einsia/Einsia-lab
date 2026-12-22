@@ -12,7 +12,7 @@ banner:
   alt: "ProgramBench Pro overview: 37 applications across five categories; a coding agent explores reference software with hidden source and rebuilds it from scratch; every frontend and backend checkpoint must pass"
 links:
   - label: "Paper"
-    pending: true
+    href: "https://arxiv.org/abs/2612.33947"
     style: "outline"
   - label: "Leaderboard"
     href: "/programbench-pro/#leaderboard"
