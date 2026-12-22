@@ -203,9 +203,12 @@ if (fs.existsSync(dist)) {
   assert(html.includes('href="https://github.com/Einsia/ProgramBench-Pro"'), 'Project page should link the GitHub release');
   assert(html.includes('href="https://huggingface.co/datasets/Einsia/ProgramBench-Pro"'), 'Project page should link the Hugging Face dataset');
   assert(html.includes('href="https://huggingface.co/datasets/Einsia/ProgramBench-Pro-Trajectories"'), 'Project page should link the Hugging Face trajectories dataset');
+  assert(html.includes('href="https://arxiv.org/abs/2612.33947"'), 'Project page should link the arXiv paper');
   assert(/@article\{hong2026programbenchpro,/.test(html), 'Citation entry missing');
+  assert(html.includes('arXiv preprint arXiv:2612.33947'), 'Citation should carry the arXiv number');
   assert(html.includes('69.1'), 'Best score missing');
   const research = read('dist/research/index.html');
+  assert(research.includes('href="https://arxiv.org/abs/2612.33947"'), 'Research card should link the arXiv paper');
   // Research cards show thumbnails derived from each entry's banner (scripts/build-research-images.mjs).
   const thumbnails = JSON.parse(fs.readFileSync(path.join(dist, 'research/thumbnails/manifest.json'), 'utf8'));
   const card = thumbnails['/programbench-pro/framework.webp'] ?? [];

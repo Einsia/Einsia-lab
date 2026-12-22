@@ -15,8 +15,7 @@ export type CategoryId = (typeof benchmark.categories)[number]['id'];
 export const repoUrl = 'https://github.com/Einsia/ProgramBench-Pro';
 export const hfUrl = 'https://huggingface.co/datasets/Einsia/ProgramBench-Pro';
 export const trajectoriesUrl = 'https://huggingface.co/datasets/Einsia/ProgramBench-Pro-Trajectories';
-/** No public paper yet; the hero and Research card show it as coming soon. */
-export const paperUrl: string | null = null;
+export const paperUrl = 'https://arxiv.org/abs/2612.33947';
 
 export const title = 'ProgramBench Pro';
 export const question = 'Can coding agents rebuild real-world GUI applications?';
@@ -101,17 +100,18 @@ export const affiliations: { name: string; logo: string; width: number; height: 
 export const contacts = ['hongdy22@mails.tsinghua.edu.cn', 'nana@einsia.ai'];
 
 export const citation = `@article{hong2026programbenchpro,
-  title  = {ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},
-  author = {Deyao Hong and Yixuan Shi and Yuchun Chen and Jiayi Jiang and
-            Chengxing Xie and Wenyi Li and Zheng Jiang and Erle Zhu and
-            Junxiao Yang and Bo Zhang and Mingyu Su and Mingju Gao and
-            Yizhe Chi and Xiangyang Wang and Youjie Zheng and Kaicheng Yang and
-            Tianwei Luo and Xinyu Liu and Hengchang Liu and Junhao Wang and
-            Yuchen Fan and Bingxiang He and Cheng Qian and Shulin Tian and
-            Sitian Tu and Haonian Ji and Huichi Zhou and Mengyue Yang and
-            Lingrui Mei and Huaxiu Yao and Kaisen Yang and Calvin Xiao and
-            Huan-ang Gao},
-  year   = {2026}
+  title   = {ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?},
+  author  = {Deyao Hong and Yixuan Shi and Yuchun Chen and Jiayi Jiang and
+             Chengxing Xie and Wenyi Li and Zheng Jiang and Erle Zhu and
+             Junxiao Yang and Bo Zhang and Mingyu Su and Mingju Gao and
+             Yizhe Chi and Xiangyang Wang and Youjie Zheng and Kaicheng Yang and
+             Tianwei Luo and Xinyu Liu and Hengchang Liu and Junhao Wang and
+             Yuchen Fan and Bingxiang He and Cheng Qian and Shulin Tian and
+             Sitian Tu and Haonian Ji and Huichi Zhou and Mengyue Yang and
+             Lingrui Mei and Huaxiu Yao and Kaisen Yang and Calvin Xiao and
+             Huan-ang Gao},
+  journal = {arXiv preprint arXiv:2612.33947},
+  year    = {2026}
 }`;
 
 export const fmt = (v: number, d = 1) => v.toFixed(d);
