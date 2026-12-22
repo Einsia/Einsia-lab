@@ -24,7 +24,7 @@ export const heroLinks = [
   { label: "Live Arena", href: ARENA_URL, style: "primary", external: true },
   { label: "Leaderboard", href: "/quant-arena/leaderboard/", style: "outline" },
   { label: "arXiv", href: "https://arxiv.org/abs/2610.30113", style: "outline", external: true },
-  { label: "机器之心", href: "", style: "outline", external: true },
+  { label: "机器之心", href: "https://mp.weixin.qq.com/s/IREBxIiJmch_QiU4UKhYPw", style: "outline", external: true },
 ];
 
 export { teaser, teaserBanner } from './quant-arena-teaser.js';

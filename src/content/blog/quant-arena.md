@@ -19,6 +19,9 @@ links:
   - label: "Leaderboard"
     href: "/quant-arena/leaderboard/"
     style: "outline"
+  - label: "机器之心"
+    href: "https://mp.weixin.qq.com/s/IREBxIiJmch_QiU4UKhYPw"
+    style: "outline"
 ---
 
 **Quant Arena** measures whether a language model can act as a quantitative
