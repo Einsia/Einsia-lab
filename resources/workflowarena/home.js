@@ -3,7 +3,7 @@
   const A=window.ARENA, $=s=>document.querySelector(s);
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fixed=n=>n.toFixed(2);
-  const resources=[['arxiv','arXiv'],['code','Code'],['jiqizhixin','机器之心'],['cases','Cases']];
+  const resources=[['arxiv','arXiv'],['code','Code'],['cases','Cases'],['jiqizhixin','机器之心']];
   $('#project-resources').replaceChildren(...resources.map(([key,label])=>{
     const href=A.links[key],item=document.createElement(href?'a':'span');
     item.className='resource-link'+(href?'':' pending');

@@ -1,6 +1,6 @@
 {
   "budget_bytes": 21000000,
-  "file_bytes": 19951305,
+  "file_bytes": 19951310,
   "files": [
     {
       "path": "3d/cases/palace/agent-hammers.js",
@@ -319,13 +319,13 @@
     },
     {
       "path": "home.html",
-      "bytes": 19093,
-      "sha256": "6fd4bab930b46e29d017467806927c6d0a6c0ac80832943303a119525cd95a8b"
+      "bytes": 19098,
+      "sha256": "ee3ed6c4f47239f32e4d473dc71f9d4d135b01ac04bcebcfd435e54394ffe84f"
     },
     {
       "path": "home.js",
       "bytes": 6258,
-      "sha256": "20de471a6be5773343adbd5f759a28b2be04030c9620d0c876e527c128eab127"
+      "sha256": "38fcdb2abbb1f7d63b467a822fdf7216c720e7a986bd35f1c1c7e029bdf1a30a"
     },
     {
       "path": "index.html",
